@@ -1,0 +1,14 @@
+# a six-sided die, 0.30 m, bevelled, with recessed black pips. +z = 1, -z = 6, +x = 2, -x = 5, +y = 3, -y = 4. Origin at the centre.
+_h = 0.15
+_d = 0.075
+_r = 0.034
+body = box(0.30,0.30,0.30) | bevel(all,0.035,segs=2)
+  | cut(cyl(_r,0.03,axis=z), at=[(0,0,_h),(-_d,-_d,-_h),(_d,-_d,-_h),(-_d,0,-_h),(_d,0,-_h),(-_d,_d,-_h),(_d,_d,-_h)])
+  | cut(cyl(_r,0.03,axis=x), at=[(_h,-_d,-_d),(_h,_d,_d),(-_h,-_d,-_d),(-_h,_d,-_d),(-_h,-_d,_d),(-_h,_d,_d),(-_h,0,0)])
+  | cut(cyl(_r,0.03,axis=y), at=[(-_d,_h,-_d),(0,_h,0),(_d,_h,_d),(-_d,-_h,-_d),(_d,-_h,-_d),(-_d,-_h,_d),(_d,-_h,_d)])
+  | mat("die_white", color=(0.96,0.96,0.97), metallic=0, roughness=0.4)
+_pz = _h - 0.0095
+_pm = -_h + 0.0095
+pips_z = cyl(_r,0.012,axis=z, at=(0,0,_pz)) | add(cyl(_r,0.012,axis=z), at=[(-_d,-_d,_pm),(_d,-_d,_pm),(-_d,0,_pm),(_d,0,_pm),(-_d,_d,_pm),(_d,_d,_pm)]) | mat("pip_black", color=(0.04,0.04,0.05), metallic=0, roughness=0.5)
+pips_x = cyl(_r,0.012,axis=x, at=(_pz,-_d,-_d)) | add(cyl(_r,0.012,axis=x), at=[(_pz,_d,_d),(_pm,-_d,-_d),(_pm,_d,-_d),(_pm,-_d,_d),(_pm,_d,_d),(_pm,0,0)]) | mat("pip_black", color=(0.04,0.04,0.05), metallic=0, roughness=0.5)
+pips_y = cyl(_r,0.012,axis=y, at=(-_d,_pz,-_d)) | add(cyl(_r,0.012,axis=y), at=[(0,_pz,0),(_d,_pz,_d),(-_d,_pm,-_d),(_d,_pm,-_d),(-_d,_pm,_d),(_d,_pm,_d)]) | mat("pip_black", color=(0.04,0.04,0.05), metallic=0, roughness=0.5)

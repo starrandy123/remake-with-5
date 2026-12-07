@@ -1,0 +1,2 @@
+# the same tile with no studs (LOD past ~60 m)
+tile = box(2, 2, 0.3, at=(0,0,0.15)) | bevel(all, 0.03) | mat("white", color=(1,1,1), metallic=0, roughness=0.55)

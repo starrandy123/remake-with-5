@@ -1,0 +1,4 @@
+# 16 thin wedges radiating from the centre (9 deg wide on a 22.5 deg pitch), radius 4, lying in the glb XY plane (facing +Z). White.
+def wedge(a) = extrude2d([(0.25*cos(a), 0.25*sin(a)), (4.0*cos(a), 4.0*sin(a)), (4.0*cos(a + 0.157), 4.0*sin(a + 0.157)), (0.25*cos(a + 0.157), 0.25*sin(a + 0.157))], -0.01, 0.01)
+_w = wedge(0.0) | radial(16, axis=z)
+rays = _w | rot(90,0,0) | mat("ray_white", color=(1,1,1), metallic=0, roughness=0.5)

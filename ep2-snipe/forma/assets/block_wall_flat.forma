@@ -1,0 +1,2 @@
+# the same block with no studs (LOD)
+block = box(4, 4, 4, at=(0,0,2)) | bevel(sharp, 0.06) | mat("white", color=(1,1,1), metallic=0, roughness=0.55)

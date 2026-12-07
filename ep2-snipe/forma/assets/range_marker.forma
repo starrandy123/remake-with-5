@@ -1,0 +1,9 @@
+# red crosshair ring: stepped octagon ring + 4 ticks, flat, 3 m across. Stood up facing the viewer (-y).
+def oct(r) = [(r*cos(pi/8 + i*pi/4), r*sin(pi/8 + i*pi/4)) for i in range(8)]
+def octcw(r) = [(r*cos(pi/8 - i*pi/4), r*sin(pi/8 - i*pi/4)) for i in range(8)]
+marker = extrude2d(oct(1.2), -0.15, 0.15, holes=[octcw(0.85)]) | rot(90,0,0)
+  | add(box(0.2,0.3,0.55, at=(0,0,1.25)))
+  | add(box(0.2,0.3,0.55, at=(0,0,-1.25)))
+  | add(box(0.55,0.3,0.2, at=(1.25,0,0)))
+  | add(box(0.55,0.3,0.2, at=(-1.25,0,0)))
+  | mat("marker_red", color=(0.95,0.12,0.1), metallic=0, roughness=0.5)
