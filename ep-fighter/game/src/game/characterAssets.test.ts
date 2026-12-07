@@ -1,0 +1,346 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { FIGHTER_IDS } from "./contracts";
+import type { FighterSnapshot } from "./engine";
+import { getFighterDefinition } from "./roster";
+import {
+  CHARACTER_ATLAS_REVISION,
+  firstHitFrame,
+  moveAnimationFrame,
+  CHARACTER_PORTRAITS,
+  CharacterSpriteLibrary,
+  FIGHTER_VISUAL_MANIFESTS,
+  REMOTE_ANIMATION_CONFIG,
+  REMOTE_ANIMATION_SLOTS,
+  remoteAnimationSetForFighter,
+  remoteAnimationSlotForFighter,
+} from "./characterAssets";
+
+const loadedSources: string[] = [];
+
+class FakeImage {
+  decoding = "auto";
+  referrerPolicy = "";
+  complete = true;
+  naturalWidth = 320;
+  private source = "";
+
+  get src(): string {
+    return this.source;
+  }
+
+  set src(value: string) {
+    this.source = value;
+    loadedSources.push(value);
+  }
+
+  addEventListener(): void {}
+}
+
+class SelectivelyPendingImage extends FakeImage {
+  override set src(value: string) {
+    super.src = value;
+    if (value.includes("/jab.webp")) {
+      this.complete = false;
+      this.naturalWidth = 0;
+    }
+  }
+
+  override get src(): string {
+    return super.src;
+  }
+}
+
+let retryDecodeAttempts = 0;
+
+class RetryDecodeImage extends FakeImage {
+  decode(): Promise<void> {
+    retryDecodeAttempts += 1;
+    return retryDecodeAttempts === 1
+      ? Promise.reject(new Error("transient decode failure"))
+      : Promise.resolve();
+  }
+}
+
+const fighter = (
+  overrides: Partial<FighterSnapshot> = {},
+): FighterSnapshot => {
+  const fighterId = overrides.fighter ?? "hob";
+  const definition = getFighterDefinition(fighterId);
+  return {
+    slot: 0,
+    dodgeCooldownFrames: 0,
+    hitTint: null,
+    fighter: fighterId,
+    skin: "00",
+    name: definition.displayName,
+    position: { x: 0, y: 0 },
+    velocity: { x: 0, y: 0 },
+    facing: 1,
+    percent: 0,
+    stocks: 3,
+    state: "idle",
+    grounded: true,
+    fastFalling: false,
+    jumpsRemaining: 2,
+    shield: 100,
+    maxShield: 100,
+    invulnerableFrames: 0,
+    intangible: false,
+    armored: false,
+    currentMove: null,
+    moveFrame: 0,
+    specialPhase: null,
+    visualRotation: 0,
+    hitstunFrames: 0,
+    respawnFrames: 0,
+    charge: 0,
+    grabTarget: null,
+    grabbedBy: null,
+    grabFrames: 0,
+    dodgeKind: null,
+    throwAnimation: null,
+    ledge: null,
+    size: definition.size,
+    heldItem: null,
+    itemAction: null,
+    activeEffects: {
+      damageMultiplier: 1,
+      speedMultiplier: 1,
+      jumpMultiplier: 1,
+      defenseMultiplier: 1,
+      projectileShieldFrames: 0,
+    },
+    ...overrides,
+  };
+};
+
+afterEach(() => {
+  loadedSources.length = 0;
+  retryDecodeAttempts = 0;
+  vi.unstubAllGlobals();
+});
+
+describe("open fighter atlases", () => {
+  it("declares a complete clean atlas set for every runtime fighter", () => {
+    // the six packs: each fighter, then its `-cleaver` and `-mallet` packs (round 2)
+    expect(Object.keys(REMOTE_ANIMATION_CONFIG.fighters)).toEqual([...FIGHTER_IDS, ...FIGHTER_IDS.flatMap((f) => [`${f}-cleaver`, `${f}-mallet`])]);
+    for (const fighter of FIGHTER_IDS) {
+      const manifest = FIGHTER_VISUAL_MANIFESTS[fighter];
+      expect(manifest.sourceKind).toMatch(/^open-/);
+      // Skin 00 is the rendered art; 01–03 are palette swaps of it.
+      const palettes = Object.keys(manifest.skinPalettes);
+      expect(manifest.availableSkins).toEqual(["00", ...palettes]);
+      expect(palettes).toEqual(["01", "02", "03"].slice(0, palettes.length));
+      expect(CHARACTER_PORTRAITS[fighter]).toBe(
+        `/assets/ui/fighters/${fighter}/select/00.png`,
+      );
+
+      const resolved = remoteAnimationSetForFighter(fighter, "03");
+      expect(resolved.skin).toBe(palettes.includes("03") ? "03" : "00");
+      expect(Object.keys(resolved.animations)).toEqual([...REMOTE_ANIMATION_SLOTS]);
+      for (const definition of Object.values(resolved.animations)) {
+        // Palette skins download the 00 atlas; the fragment only separates cache keys.
+        expect(definition.mediaUrl).toContain(`/assets/characters/open/${fighter}/00/`);
+        expect(Boolean(definition.palette)).toBe(resolved.skin !== "00");
+        if (definition.palette) {
+          expect(definition.mediaUrl).toMatch(/#skin-03$/);
+          expect(definition.palette).toEqual(manifest.skinPalettes["03"]?.swaps);
+        }
+        expect(definition.mediaUrl).toContain(CHARACTER_ATLAS_REVISION);
+        expect(definition.containsHitboxOverlay).toBe(false);
+        expect(definition.frameCount).toBeGreaterThan(0);
+        expect(definition.columns).toBeGreaterThan(0);
+        expect(definition.cellSize).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("uses atlas animation rendering by default", () => {
+    const library = new CharacterSpriteLibrary();
+    expect(library.usesAtlasAnimations()).toBe(true);
+    library.destroy();
+  });
+
+
+  it("keeps the last resolved frame while the next open atlas is pending", () => {
+    vi.stubGlobal("Image", SelectivelyPendingImage);
+    const library = new CharacterSpriteLibrary();
+
+    const idle = library.frameFor(fighter(), 0);
+    const pendingJab = library.frameFor(
+      fighter({ state: "attack", currentMove: "jab", moveFrame: 1 }),
+      0.1,
+    );
+
+    expect(idle?.source).toBe("remote");
+    expect(pendingJab).toBe(idle);
+    expect(pendingJab?.image.src).toContain("/idle.webp");
+    library.destroy();
+  });
+
+  it("retries a rejected atlas decode instead of wedging the animation", async () => {
+    vi.stubGlobal("Image", RetryDecodeImage);
+    const library = new CharacterSpriteLibrary();
+
+    expect(library.frameFor(fighter(), 0)).toBeNull();
+    await Promise.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(library.frameFor(fighter(), 0.05)).toBeNull();
+    await Promise.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(library.frameFor(fighter(), 0.1)?.source).toBe("remote");
+    expect(retryDecodeAttempts).toBe(2);
+    library.destroy();
+  });
+
+  it("keeps cached atlases only for the selected open fighters", () => {
+    vi.stubGlobal("Image", FakeImage);
+    const library = new CharacterSpriteLibrary();
+    const george = fighter({ fighter: "hob" });
+    const knight = fighter({ fighter: "wren" });
+
+    library.frameFor(george, 0);
+    library.frameFor(knight, 0.1);
+    library.prepareMatch([{ fighter: "wren", skin: "00" }]);
+    library.frameFor(knight, 0.2);
+    expect(loadedSources).toHaveLength(2);
+
+    library.frameFor(george, 0.3);
+    expect(loadedSources).toHaveLength(3);
+    library.destroy();
+  });
+
+});
+
+describe("remoteAnimationSlotForFighter", () => {
+  it.each([
+    [fighter(), "idle"],
+    [fighter({ state: "crouch" }), "crouch"],
+    [fighter({ state: "walk", velocity: { x: 80, y: 0 } }), "walk"],
+    [fighter({ velocity: { x: 80, y: 0 } }), "run"],
+    [fighter({ grounded: false, velocity: { x: 0, y: 120 } }), "jump"],
+    [fighter({ grounded: false, jumpsRemaining: 0, velocity: { x: 0, y: 120 } }), "double_jump"],
+    [fighter({ grounded: false, velocity: { x: 0, y: -120 } }), "fall"],
+    [fighter({ grounded: false, fastFalling: true, velocity: { x: 0, y: -600 } }), "fast_fall"],
+    [fighter({ state: "attack", currentMove: "jab" }), "jab"],
+    [fighter({ state: "attack", currentMove: "dash-attack" }), "dash_attack"],
+    [fighter({ state: "attack", currentMove: "forward-tilt" }), "forward_tilt"],
+    [fighter({ state: "attack", currentMove: "up-tilt" }), "up_tilt"],
+    [fighter({ state: "attack", currentMove: "down-tilt" }), "down_tilt"],
+    [fighter({ state: "attack", currentMove: "forward-smash" }), "forward_smash"],
+    [fighter({ state: "attack", currentMove: "up-smash" }), "up_smash"],
+    [fighter({ state: "attack", currentMove: "down-smash" }), "down_smash"],
+    [fighter({ state: "attack", currentMove: "neutral-air" }), "neutral_air"],
+    [fighter({ state: "attack", currentMove: "forward-air" }), "forward_air"],
+    [fighter({ state: "attack", currentMove: "back-air" }), "back_air"],
+    [fighter({ state: "attack", currentMove: "up-air" }), "up_air"],
+    [fighter({ state: "attack", currentMove: "down-air" }), "down_air"],
+    [fighter({ state: "attack", currentMove: "neutral-special" }), "neutral_special"],
+    [fighter({ state: "attack", currentMove: "side-special" }), "side_special"],
+    [fighter({ state: "attack", currentMove: "up-special" }), "up_special"],
+    [fighter({ state: "attack", currentMove: "down-special" }), "down_special"],
+    [fighter({ state: "grab" }), "grab"],
+    [fighter({ state: "grab", grabTarget: 1, grabFrames: 11 }), "grab_hold"],
+    [fighter({ state: "grabbed", grabbedBy: 1 }), "grabbed"],
+    [fighter({ state: "grab", throwAnimation: "forward" }), "forward_throw"],
+    [fighter({ state: "grab", throwAnimation: "back" }), "back_throw"],
+    [fighter({ state: "grab", throwAnimation: "up" }), "up_throw"],
+    [fighter({ state: "grab", throwAnimation: "down" }), "down_throw"],
+    [fighter({ state: "dodge", dodgeKind: "spot" }), "spot_dodge"],
+    [fighter({ state: "dodge", dodgeKind: "forward" }), "roll_forward"],
+    [fighter({ state: "dodge", dodgeKind: "back" }), "roll_back"],
+    [fighter({ state: "dodge", grounded: false, dodgeKind: "air" }), "air_dodge"],
+    [fighter({ state: "shield" }), "shield"],
+    [fighter({ heldItem: { kind: "plasma-blade", charges: 3 } }), "item_hold"],
+    [fighter({ heldItem: { kind: "plasma-blade", charges: 3 }, itemAction: "pickup" }), "item_pickup"],
+    [fighter({ state: "attack", heldItem: { kind: "plasma-blade", charges: 2 }, itemAction: "attack" }), "item_attack"],
+    [fighter({ state: "jump-squat" }), "jump_squat"],
+    [fighter({ state: "dash" }), "dash"],
+    [fighter({ state: "turn" }), "turn"],
+    [fighter({ state: "ledge" }), "ledge"],
+    // the drop-in (round 3): in the air it falls, on the platform it stands (the grounded `fighter()` default)
+    [fighter({ state: "entrance" }), "idle"],
+    [fighter({ state: "entrance", grounded: false }), "fall"],
+    [fighter({ state: "respawn" }), "entrance"],
+    [fighter({ state: "taunt" }), "taunt"],
+    [fighter({ state: "hitstun" }), "hurt"],
+    [fighter({ state: "hitstun", statusEffect: "bury" }), "downed"],
+    [fighter({ state: "hitstun", velocity: { x: 300, y: 240 } }), "knockback"],
+    [fighter({ state: "ko" }), "knockback"],
+    [fighter({ state: "victory" }), "victory"],
+  ] as const)("maps an open fighter snapshot to %s", (snapshot, expected) => {
+    expect(remoteAnimationSlotForFighter(snapshot)).toBe(expected);
+  });
+});
+
+describe("move animation key frames", () => {
+  const move = { startup: 6, active: 4, recovery: 10 };
+
+  it("keeps the even stretch when no key frame is authored", () => {
+    const legacy = (frame: number, count: number) => {
+      const total = move.startup + move.active + move.recovery;
+      return Math.min(count - 1, Math.floor(Math.min(1, frame / (total - 1)) * count));
+    };
+    for (let frame = 0; frame < 20; frame += 1) {
+      expect(moveAnimationFrame(frame, move, 8)).toBe(legacy(frame, 8));
+    }
+  });
+
+  it("lands the key frame exactly on the first active frame", () => {
+    for (const keyFrame of [0, 1, 3, 7]) {
+      expect(moveAnimationFrame(move.startup, move, 8, keyFrame)).toBe(keyFrame);
+      expect(moveAnimationFrame(move.startup - 1, move, 8, keyFrame)).toBeLessThanOrEqual(keyFrame);
+    }
+    expect(moveAnimationFrame(0, move, 8, 3)).toBe(0);
+    expect(moveAnimationFrame(19, move, 8, 3)).toBe(7);
+  });
+
+  it("never runs backwards through the clip", () => {
+    for (const keyFrame of [0, 2, 5, 7]) {
+      let previous = 0;
+      for (let frame = 0; frame < 20; frame += 1) {
+        const index = moveAnimationFrame(frame, move, 8, keyFrame);
+        expect(index).toBeGreaterThanOrEqual(previous);
+        expect(index).toBeLessThan(8);
+        previous = index;
+      }
+    }
+  });
+
+  it("waits for authored hitboxes that come out after the first active frame", () => {
+    const delayed = {
+      ...move,
+      hitboxes: [
+        { offset: { x: 0, y: 0 }, radius: 10, activeStart: 3 },
+        { offset: { x: 0, y: 0 }, radius: 10, activeStart: 2 },
+      ],
+    };
+    expect(firstHitFrame(move)).toBe(move.startup);
+    expect(firstHitFrame(delayed)).toBe(move.startup + 2);
+    expect(moveAnimationFrame(move.startup + 2, delayed, 8, 4)).toBe(4);
+    expect(moveAnimationFrame(move.startup + 1, delayed, 8, 4)).toBeLessThan(4);
+    // An activeStart past the active window clamps to its last frame.
+    expect(firstHitFrame({ ...move, hitboxes: [{ offset: { x: 0, y: 0 }, radius: 10, activeStart: 99 }] }))
+      .toBe(move.startup + move.active - 1);
+  });
+
+  it("ignores a key frame outside the clip instead of freezing", () => {
+    expect(moveAnimationFrame(10, move, 8, 12)).toBe(moveAnimationFrame(10, move, 8));
+  });
+
+  it("only declares key frames that exist in each fighter's atlases", () => {
+    for (const fighter of FIGHTER_IDS) {
+      const { animations } = remoteAnimationSetForFighter(fighter, "00");
+      for (const [slot, keyFrame] of Object.entries(FIGHTER_VISUAL_MANIFESTS[fighter].keyFrames)) {
+        const definition = animations[slot as keyof typeof animations];
+        expect(definition, `${fighter}.${slot}`).toBeDefined();
+        expect(keyFrame, `${fighter}.${slot}`).toBeLessThan(definition.frameCount);
+      }
+    }
+    // our unarmed packs strike on frames 2 / 3 / 3 (jab, forward tilt, neutral air); the signature heavy side belongs to the weapon packs (packArt strike data)
+    expect(Object.keys(FIGHTER_VISUAL_MANIFESTS.wren.keyFrames)).toEqual(expect.arrayContaining(["jab", "forward_tilt", "neutral_air"]));
+  });
+});

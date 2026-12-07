@@ -1,0 +1,915 @@
+{
+  "generatedBy": "scripts/import_knockoff_art.mjs",
+  "files": {
+    "characters/open/wren/00/idle.webp": {
+      "source": "art/packs/wren/sprites/idle.png",
+      "sourceSha256": "f018db2caaffd2de26e2cb158ce852c817d2fbf23fbec71a4ef43a6bf5f335b3",
+      "sha256": "abe9bcb76288d25996d59ab4325574b5f36cbf67f80d4d9d0ad425977c031ea3"
+    },
+    "characters/open/wren/00/run.webp": {
+      "source": "art/packs/wren/sprites/mv_run.png",
+      "sourceSha256": "e4d2e3005046b3003a27f6b8d8f9b1b8ebf56b2a22350ab69b010b172b8ee591",
+      "sha256": "0381c4468dbf334866fc8521c76e34aea027cf7af89809f313a112a6f5615fad"
+    },
+    "characters/open/wren/00/jump_squat.webp": {
+      "source": "art/packs/wren/sprites/mv_jump_squat.png",
+      "sourceSha256": "16828a75dd52fed867f3c85148f5184387ca9dccbc6e0811e89ade59ddfd6b61",
+      "sha256": "28b1ab8e5d0082c02923f87277c247d41283cc6f4bf9044f35af987f8b1c4b65"
+    },
+    "characters/open/wren/00/jump.webp": {
+      "source": "art/packs/wren/sprites/mv_jump.png",
+      "sourceSha256": "3fbe0d33ed5a8a1fbfb115d39be07160f24ece569217a258c79261a37c24f181",
+      "sha256": "861caacda74e8cfdc4dea55e00d31150aab5e070b27af9e3f6ac8980e8dafc74"
+    },
+    "characters/open/wren/00/fall.webp": {
+      "source": "art/packs/wren/sprites/mv_fall.png",
+      "sourceSha256": "129ea84ebb0076b9c8f5c2dc712b0ed412565294345599af2549e66125d65f26",
+      "sha256": "e01b059a9f7489592ceb981103eefd425d38d3e3c1e0604b16fc5410e6d54949"
+    },
+    "characters/open/wren/00/fast_fall.webp": {
+      "source": "art/packs/wren/sprites/mv_fast_fall.png",
+      "sourceSha256": "33bf53406f636715f96b9b2f4979e956b128f2b80cf24ea979293a015926354e",
+      "sha256": "9090547d20b53056e89d51e15c8b05a9c97b9ad67b40e5bf798a17e3cc37d577"
+    },
+    "characters/open/wren/00/double_jump.webp": {
+      "source": "art/packs/wren/sprites/mv_double_jump.png",
+      "sourceSha256": "d3288cc04873506c14609e4d4701f63e64fb10468ee99a3ee9c0d24d1374d1ad",
+      "sha256": "ad41a50cc29d7dc089ff258c26fcc76717b089d7595f2d6ee4d21df504907e5f"
+    },
+    "characters/open/wren/00/crouch.webp": {
+      "source": "art/packs/wren/sprites/crouch.png",
+      "sourceSha256": "90e72f48b2e2e06b337f873c64a90866c220674a73ac04bf29728e246f46d233",
+      "sha256": "f38aaeb443b6d0ccc7b31bc65898af2583a76b0fd79b3df80b6c856e79c53de1"
+    },
+    "characters/open/wren/00/spot_dodge.webp": {
+      "source": "art/packs/wren/sprites/spot_dodge.png",
+      "sourceSha256": "07a6f904fbc363c8778fce61bdc616e8af2ba12c4b132044b39050d3c62bae47",
+      "sha256": "f387f3d750049498d25804a371eede25f036c53e02c38db1a1335ec4c3233108"
+    },
+    "characters/open/wren/00/air_dodge.webp": {
+      "source": "art/packs/wren/sprites/air_dodge.png",
+      "sourceSha256": "7c6b8c579e47d374df98c90fb70ab15830045bc2987a13cd778bb7c2e885dff2",
+      "sha256": "03bbba3a274aa0aff7882a8fab05571ed261ea8948879f8590e068134bb30477"
+    },
+    "characters/open/wren/00/roll_forward.webp": {
+      "source": "art/packs/wren/sprites/roll_forward.png",
+      "sourceSha256": "fb77c258669bee88cb7fac383fe7c1b11a1cc2f92c43d51ad4b58acf93972725",
+      "sha256": "cdbdb164bb428533eed75c6b506752c28fbc6ca19e4b937facd9f465a00a225e"
+    },
+    "characters/open/wren/00/hurt.webp": {
+      "source": "art/packs/wren/sprites/mv_hurt.png",
+      "sourceSha256": "1384185d156a412105ed5140c4cfb25cf8325322fcc6017f61f974b0f0f3c1d6",
+      "sha256": "cc5bea5f934d545302c41cced9abf5ac00c93251f4613040ce4a528118619933"
+    },
+    "characters/open/wren/00/knockback.webp": {
+      "source": "art/packs/wren/sprites/mv_knockback.png",
+      "sourceSha256": "1972f2b4f6053929679e1a8bda3fadee6b176af737869de4185052afe4252022",
+      "sha256": "1e6f50747be9e87f28de29b9102d36f4fb9e0f4e2e1d215bc1c4857961cb909d"
+    },
+    "characters/open/wren/00/item_pickup.webp": {
+      "source": "art/packs/wren/sprites/item_pickup.png",
+      "sourceSha256": "e95fbc5cb951ccf67e3ed3f0b576c50ed94b0747daed5a60498aa907f3699de9",
+      "sha256": "be77e88d5ac87494ac9090835f85176c7b6fa523e06bcd29d284670acb5cf7b5"
+    },
+    "characters/open/wren/00/item_attack.webp": {
+      "source": "art/packs/wren/sprites/item_attack.png",
+      "sourceSha256": "d56b5335444ee562021c3f0ef8f98fe4f904e2e34aa892adb38aae6efc5302eb",
+      "sha256": "4aa1713b1d07a5f1db85a47c4f765c30e905882ab394f4c10bd6179375392965"
+    },
+    "characters/open/wren/00/jab.webp": {
+      "source": "art/packs/wren/sprites/jab.png",
+      "sourceSha256": "f37ecb1c3b32934496d8b37b39a0b8ccf99163e15de00c1aaf71bca45b66133b",
+      "sha256": "e3151849d02f47a287661e6d7fd829a31c07deb06532e69e61d7cf595f9cb7f9"
+    },
+    "characters/open/wren/00/forward_tilt.webp": {
+      "source": "art/packs/wren/sprites/forward_tilt.png",
+      "sourceSha256": "eaf91a4ab6ff79e1557d29c9814b6da8208d37c898a40353832893bf3bdc2956",
+      "sha256": "764e66d03698d13fb18ebe8fc9dd0d93d6fb9f74c05994463c4b1055be332554"
+    },
+    "characters/open/wren/00/neutral_air.webp": {
+      "source": "art/packs/wren/sprites/neutral_air.png",
+      "sourceSha256": "c300416507a89ccaa802c3f0ac0c66ab2f8749ea37caffdd20448e2c9c007aa9",
+      "sha256": "845eb2c5cd54f216579214e372028f33e9e6597f5519677e29ca61c73eace1a0"
+    },
+    "characters/open/wren/00/victory.webp": {
+      "source": "art/packs/wren/sprites/victory.png",
+      "sourceSha256": "6e84972fb0b82ca01f7ec1734552c7dade197739390a415251b2d7887b0a8afb",
+      "sha256": "56ab0b2eb01bb188a3fa62889274355aecbce8ad41f2c10c7a6599586db0142c"
+    },
+    "characters/open/wren/00/down_tilt.webp": {
+      "source": "art/packs/wren/sprites/down_tilt.png",
+      "sourceSha256": "825dea78f65089ad4271906af26661adabfb3c105bc1f5b7490d0262b4f69803",
+      "sha256": "479a1149b196196a6e06b4984656675fc11075f45cfd5258db64ae7592c6b0dd"
+    },
+    "characters/open/wren/00/forward_air.webp": {
+      "source": "art/packs/wren/sprites/forward_air.png",
+      "sourceSha256": "3c081bb320328e28fbed562d1e69b4c105a827afa4f1e84e4e58b466415e7ecb",
+      "sha256": "ec6c7c20b9db13eb4379af10a65546f525970f59403fc82b09d950c407e215f1"
+    },
+    "characters/open/wren/00/down_air.webp": {
+      "source": "art/packs/wren/sprites/down_air.png",
+      "sourceSha256": "37a2c7edfcfe3f71e76a163325e4879dedf9768b4bf97af0d64f2e9369d5ec67",
+      "sha256": "668a8a5648317fd75e7055388498c8fce606f093eff4f40385fd585c9c7df2e0"
+    },
+    "characters/open/wren/00/up_special.webp": {
+      "source": "art/packs/wren/sprites/up_special.png",
+      "sourceSha256": "c004a2a6a1a3de7fa69d32b2c67a891d64e5639014f0328b54a2923b0eea5fb5",
+      "sha256": "2fcce9f6e75801a2ac4b06322b301ef44e7fc687a30b5b338433d8abbc4689d4"
+    },
+    "characters/open/wren/00/down_special.webp": {
+      "source": "art/packs/wren/sprites/down_special.png",
+      "sourceSha256": "9f7a604740c58e9022baf3aabac1a0c10cd3494551f3a4412c001cdc63a8aaf4",
+      "sha256": "3ddb0df6d591c54fb0787986f57dfdc1bcd23a0e59ff5c224bb666da7ee1066e"
+    },
+    "characters/open/wren/00/up_smash.webp": {
+      "source": "art/packs/wren/sprites/up_smash.png",
+      "sourceSha256": "eda886bde1bd80f6ce1719518722b91a3c1b2040e2f8aab47935fc05dfec049e",
+      "sha256": "36e3189327089f70bbf3d5dee00b3d5e5f34c0ec28f30884fb0231294cea9c26"
+    },
+    "characters/open/wren/00/forward_smash.webp": {
+      "source": "art/packs/wren/sprites/forward_smash.png",
+      "sourceSha256": "26622ef234e6150bb85e1a19606230e1dab25d51d41acc95b3e064302d257005",
+      "sha256": "2ee50eacbd79b502cdf5b26395143d900bc7cecd2e6b093bda24ddd5af0e5cb2"
+    },
+    "characters/open/wren/00/down_smash.webp": {
+      "source": "art/packs/wren/sprites/down_smash.png",
+      "sourceSha256": "006cdd35c71d677f21da6b6bb44f46aedfda58b4c1524e18c7e75a15ae1d4b43",
+      "sha256": "129eca46305754a7d46375321406b36427af01a4161859172195890ccc284fad"
+    },
+    "characters/open/wren/00/apex.webp": {
+      "source": "art/packs/wren/sprites/mv_apex.png",
+      "sourceSha256": "41c8b90917e1dba275cf663782243288b8c24554dd457428337217c54a03f8f9",
+      "sha256": "dd164987ab016adce7710d7b87574da046d6ea46f6609553d05dfbe29ea496d0"
+    },
+    "characters/open/wren/00/land.webp": {
+      "source": "art/packs/wren/sprites/mv_land.png",
+      "sourceSha256": "352e2d2a3ea284b3126fb01d8e6de32b0c88c2d7eaac113f563140c968008d62",
+      "sha256": "8384006486d217c1558c0c0076ebf6c3195584812026ece52d4d3a399e1364d7"
+    },
+    "characters/open/wren-cleaver/00/idle.webp": {
+      "source": "art/packs/wren-cleaver/sprites/idle.png",
+      "sourceSha256": "f71624064ae737329e6cb31bd11af098b7f7962988a305ece7dac9595bf7ef67",
+      "sha256": "1e6fefbdc14ee4cbae4ee9b9e2337be7bafe91d0bdb07facd9b61d4558bc2725"
+    },
+    "characters/open/wren-cleaver/00/run.webp": {
+      "source": "art/packs/wren-cleaver/sprites/mv_run.png",
+      "sourceSha256": "0c6696cd0073970b61124855fd9da69f7c36a9bf6af65620597b33d0a4667b3a",
+      "sha256": "ad9af4083a0b90582e6c18bf5765b824f7f2f0c49ce6224810a74dbd5d92c5fa"
+    },
+    "characters/open/wren-cleaver/00/jump_squat.webp": {
+      "source": "art/packs/wren-cleaver/sprites/mv_jump_squat.png",
+      "sourceSha256": "c7b686abcef597aec891c00772f49044be81011ff8d5ea68d5f4a7876b924771",
+      "sha256": "70766f54a3b66f5e92014da0c4e00fa8ac721225a3d8a2c42bfed42b6d751ddd"
+    },
+    "characters/open/wren-cleaver/00/jump.webp": {
+      "source": "art/packs/wren-cleaver/sprites/mv_jump.png",
+      "sourceSha256": "06913343e00f0b895e4eb08aafcd0dbf63c116b85c4f69dc5c90666aab773524",
+      "sha256": "484a807de039773e67f8985cddd3193ea32d400560ac5b31ddde99cc9ec7dd12"
+    },
+    "characters/open/wren-cleaver/00/fall.webp": {
+      "source": "art/packs/wren-cleaver/sprites/mv_fall.png",
+      "sourceSha256": "7f2f8256336d2da46b13c804b15b41036f77c0af7020a4b23eee791116507481",
+      "sha256": "0a7bcaddc954f93e01e4b510b84300bf2d68a52f9286515a66db78f96839c8cb"
+    },
+    "characters/open/wren-cleaver/00/fast_fall.webp": {
+      "source": "art/packs/wren-cleaver/sprites/mv_fast_fall.png",
+      "sourceSha256": "10d9aee987914a6087fe0a34fb8272fd4a25b4540ffe8a26b7266e71fce28b67",
+      "sha256": "c6f111b3827d7a4f62d8d4bac557809c2c957b32db4373cc32f4cab148bfa4fe"
+    },
+    "characters/open/wren-cleaver/00/double_jump.webp": {
+      "source": "art/packs/wren-cleaver/sprites/mv_double_jump.png",
+      "sourceSha256": "63ec54e16a5c6166a0b15fcd01ab305394579e115c43d30c32d4115dfbb29233",
+      "sha256": "db2ecbe647f9f56c79f8e9a9b9988e1d6ddeed98c33bf660d592e5e9d2126d33"
+    },
+    "characters/open/wren-cleaver/00/crouch.webp": {
+      "source": "art/packs/wren-cleaver/sprites/crouch.png",
+      "sourceSha256": "f1d950881fdbfca2e84ef4932a0845ce2e85f94e6605935c7aeca6f6f5dc1737",
+      "sha256": "c542ff0b17f9e2ef73964bcd640efa7cc48491a01f798a86674f657444f1c7c9"
+    },
+    "characters/open/wren-cleaver/00/spot_dodge.webp": {
+      "source": "art/packs/wren-cleaver/sprites/spot_dodge.png",
+      "sourceSha256": "7af16b85b6fd592ea9164e3cc997d55978b5f8f4701576400458e16ca1b7be50",
+      "sha256": "f71839010b14b804370e5769237361decedf125a9c1d74eb6cae34f21beadcd9"
+    },
+    "characters/open/wren-cleaver/00/air_dodge.webp": {
+      "source": "art/packs/wren-cleaver/sprites/air_dodge.png",
+      "sourceSha256": "9e8c071dc187ef7ce1e0c8f2514867fd2afec8fd2ab85c0ac79cf300bc46a0b5",
+      "sha256": "af373a46f0cf8a07debc9b65fca0d68c321347f485287024a6e03950af37dee2"
+    },
+    "characters/open/wren-cleaver/00/roll_forward.webp": {
+      "source": "art/packs/wren-cleaver/sprites/roll_forward.png",
+      "sourceSha256": "3bc2c9830e57a954e98ba609468896ed1990b49c28b5efc76801bcccee18e064",
+      "sha256": "a5208c2044bf949f9a1c3a27c5553eaf71aa30e9201e138069ce3c92222220a7"
+    },
+    "characters/open/wren-cleaver/00/hurt.webp": {
+      "source": "art/packs/wren-cleaver/sprites/mv_hurt.png",
+      "sourceSha256": "c3f9a9fdecdef8ccf2a32f5605f7af6d3bee547e2993bba7454f7e3f222c2bfe",
+      "sha256": "1110c2bf79d1f23dd99c29f32a96e98b34c336ea330d778973033df75d3915a1"
+    },
+    "characters/open/wren-cleaver/00/knockback.webp": {
+      "source": "art/packs/wren-cleaver/sprites/mv_knockback.png",
+      "sourceSha256": "20485e3a2c5b745ac9f581e1595efa295ceda5ddd7a44b5770dbab65e8b02048",
+      "sha256": "51c4a396f53a75a8539c4c1e520a6e4439c87bda12b5db052134c4ae6d1cc829"
+    },
+    "characters/open/wren-cleaver/00/item_pickup.webp": {
+      "source": "art/packs/wren-cleaver/sprites/item_pickup.png",
+      "sourceSha256": "711468bd450ef9069c8da2f93239f653884c104090497742955b4e33a2f3ed61",
+      "sha256": "8eb89852c237fa2a5454c34d998e1e2b96137f5bc7a36a88fda269ad9396785a"
+    },
+    "characters/open/wren-cleaver/00/item_attack.webp": {
+      "source": "art/packs/wren-cleaver/sprites/item_attack.png",
+      "sourceSha256": "1800b27cc995b5f93c23fd798449fb08d52ed2b956dbd2df3611b33ede473972",
+      "sha256": "0015bacc943e9863ed3d2772a2dcfd0043e00e54ae35d226874a0e62e621b8dc"
+    },
+    "characters/open/wren-cleaver/00/jab.webp": {
+      "source": "art/packs/wren-cleaver/sprites/jab.png",
+      "sourceSha256": "1fe7ca710fc4c4fdc362682b848ec58417ee3512eb40020cb8eebc0c726adf2d",
+      "sha256": "dab845151c85f1c2aa0dc72964e9e9a0f39dfbbf97a35d5dc4be445c407b5d87"
+    },
+    "characters/open/wren-cleaver/00/forward_tilt.webp": {
+      "source": "art/packs/wren-cleaver/sprites/forward_tilt.png",
+      "sourceSha256": "5cf6e2267ba096e2e91b44b795d056f1d0aaf6fb33a2e5a557b84e80981b8b5c",
+      "sha256": "b775968a55a2ce1f539cc1ee67858d3fc3f7f67e4ce095b2de418d07acda1bd7"
+    },
+    "characters/open/wren-cleaver/00/neutral_air.webp": {
+      "source": "art/packs/wren-cleaver/sprites/neutral_air.png",
+      "sourceSha256": "ddee3a2c548ae1fa8abefa3e964445e8287fda0bc7e0980300c08aad73a74b0c",
+      "sha256": "b7ee20dd859ab05e5b215e69a5a423cf0010a1be3adde646645d1fde7fc1dac8"
+    },
+    "characters/open/wren-cleaver/00/down_air.webp": {
+      "source": "art/packs/wren-cleaver/sprites/down_air.png",
+      "sourceSha256": "bf3736b37024cea0d747de1e2a08a511a58c136a9bf62a7507fad78fb25e48cf",
+      "sha256": "aa417e7dd90982b6607d6449880b112fc05767d3b59dec38e85af012b5e478a6"
+    },
+    "characters/open/wren-cleaver/00/forward_smash.webp": {
+      "source": "art/packs/wren-cleaver/sprites/forward_smash.png",
+      "sourceSha256": "cce248f42bccb6cb14f934a29c8789c499823f118bfebf5eda5a4152100e4068",
+      "sha256": "406743f552686a16b30c779ff123a50210da41ce8f2e11ed0accc21e86c5682d"
+    },
+    "characters/open/wren-cleaver/00/victory.webp": {
+      "source": "art/packs/wren-cleaver/sprites/victory.png",
+      "sourceSha256": "a06c476787ce4993d69577065f98c10c0bad44d73b8a69724f65e222530badcf",
+      "sha256": "5edff47d29ebeb2065fa113e793072d41818578f974691eec3574b14a3d8163e"
+    },
+    "characters/open/wren-cleaver/00/down_tilt.webp": {
+      "source": "art/packs/wren-cleaver/sprites/down_tilt.png",
+      "sourceSha256": "d5e9feab9ff95ced15e2379f9fd343a9f495fdb47dfc655faa3765b6167be669",
+      "sha256": "9be52379a37b33595b6d280f40bb9c96c42b2a4d47a6f19c8744d978e4f7c3d1"
+    },
+    "characters/open/wren-cleaver/00/forward_air.webp": {
+      "source": "art/packs/wren-cleaver/sprites/forward_air.png",
+      "sourceSha256": "4602f864a0ecced99add591b9048b5c45a802fa742409c16175ba9707d3ff0bb",
+      "sha256": "bd4bf775190c206f7f7938f7f3c292e5fd67b41a8eade90f0d1663cba41090e4"
+    },
+    "characters/open/wren-cleaver/00/up_special.webp": {
+      "source": "art/packs/wren-cleaver/sprites/up_special.png",
+      "sourceSha256": "60c3da0eb48bd61df25923f2019a71f90af12fed2aecb409e5c51c6cfca41b5f",
+      "sha256": "d5e3b9e022e1c7218dcb14f43836fb4cafea67ac17a684b32471e71c28be2533"
+    },
+    "characters/open/wren-cleaver/00/down_special.webp": {
+      "source": "art/packs/wren-cleaver/sprites/down_special.png",
+      "sourceSha256": "27c76697b670c0dc0e3af12e0e1c0612ce9f8f78372a5e4ae2eba0076a98f40a",
+      "sha256": "5334efed575e66c33d0c61b954d1702a449cb3f9f292c3a184be0ff7dce9591a"
+    },
+    "characters/open/wren-cleaver/00/up_smash.webp": {
+      "source": "art/packs/wren-cleaver/sprites/up_smash.png",
+      "sourceSha256": "eb6377559d14dee9cc56686993e078719a3949f4ab43c6d541c4c3b883c07a1e",
+      "sha256": "182306b87eb86aad7004e43c7993230c169489b485c921e55179e6fa16df8fb9"
+    },
+    "characters/open/wren-cleaver/00/down_smash.webp": {
+      "source": "art/packs/wren-cleaver/sprites/down_smash.png",
+      "sourceSha256": "fadd49dbedd26633bb796e6e0b3c03573c363d67cab715e8419e4bee699b88d0",
+      "sha256": "c4b6ca0b92edec6d153ed804c7c593b2e5e67dd1d44992cd3684edea0ce34c3a"
+    },
+    "characters/open/wren-cleaver/00/apex.webp": {
+      "source": "art/packs/wren-cleaver/sprites/mv_apex.png",
+      "sourceSha256": "23dc9fe1f6b58770f89f838c3b68d4c633d12c1082f6a47b98311f35ee794a3e",
+      "sha256": "6d95e20d6a8f954a46f729a415116c1c2b9df9f0cd8be1103889c7eb3ba9abae"
+    },
+    "characters/open/wren-cleaver/00/land.webp": {
+      "source": "art/packs/wren-cleaver/sprites/mv_land.png",
+      "sourceSha256": "a542e90827b51d7d14ac12f1dc31286e99f2b22c95ee3b1e58220f523426b861",
+      "sha256": "00ef598f23598589c34870e9fd0d42f5086e1520f5c3421918d56c3813115d71"
+    },
+    "characters/open/wren-mallet/00/idle.webp": {
+      "source": "art/packs/wren-mallet/sprites/idle.png",
+      "sourceSha256": "4655ff6584688e0fc8c76a54052ff28dd2042a40af747c720a657f5f664eaf30",
+      "sha256": "017d97af21b0a428b3e48a4ed5fccdd7ee79f988297d466bfd5844f8d25d0c3c"
+    },
+    "characters/open/wren-mallet/00/run.webp": {
+      "source": "art/packs/wren-mallet/sprites/mv_run.png",
+      "sourceSha256": "f41432699261914b5be08c7a38fd1614334350c5088dbf360f6a4e354e12e8e3",
+      "sha256": "99f723f715ebfb1aab701fb62ee37ca8186fc9c4e01f80130717926575c49d6b"
+    },
+    "characters/open/wren-mallet/00/jump_squat.webp": {
+      "source": "art/packs/wren-mallet/sprites/mv_jump_squat.png",
+      "sourceSha256": "2743b6542d37616c6deb7320cd0c7473cf5496133f26f84620128947cff33837",
+      "sha256": "3c4321fb21dbe0e7d7068307a5608accbe2651ce600a668cd5bab267b7b738d7"
+    },
+    "characters/open/wren-mallet/00/jump.webp": {
+      "source": "art/packs/wren-mallet/sprites/mv_jump.png",
+      "sourceSha256": "c85fa313cb679183fcf00760f04afae5925734c8ed2ac0231a1ce9d473988677",
+      "sha256": "2d8eb314300955b32467672a904ec77699d7ded4bfdafea70a99f5b9cc790f61"
+    },
+    "characters/open/wren-mallet/00/fall.webp": {
+      "source": "art/packs/wren-mallet/sprites/mv_fall.png",
+      "sourceSha256": "cda62b6c5fa4906ef00d12eec7750ae8868a0eee8452ce86f8b1105bc4c94554",
+      "sha256": "485df72cb981849c9a32f4af916d42c0b92415340ef975126e7304856b6ec23b"
+    },
+    "characters/open/wren-mallet/00/fast_fall.webp": {
+      "source": "art/packs/wren-mallet/sprites/mv_fast_fall.png",
+      "sourceSha256": "bb0f392a512b3070496b61c0a77f7a0a859d7c7c7cd0a87cde4a7466ca4ca9f6",
+      "sha256": "fbde04ae591ad5c883971edfdd167c0871149047b54df274f19448e393bf2b4b"
+    },
+    "characters/open/wren-mallet/00/double_jump.webp": {
+      "source": "art/packs/wren-mallet/sprites/mv_double_jump.png",
+      "sourceSha256": "51a65d1652a477c035751dc85db5a9a5c41f892e3e1be8f07d02686bb724b44f",
+      "sha256": "4a17151ab3cda00ff7278bc537aa5217806da9556feed7bf91d04539d26e196f"
+    },
+    "characters/open/wren-mallet/00/crouch.webp": {
+      "source": "art/packs/wren-mallet/sprites/crouch.png",
+      "sourceSha256": "199b23731c8c1e3383cf604afa79ffd0e9e7f7e763d05d8711880172537bc1ce",
+      "sha256": "fe22b460047abc8ddf472d6bbd170fa5a1898f5826895268f44b54624dd8866b"
+    },
+    "characters/open/wren-mallet/00/spot_dodge.webp": {
+      "source": "art/packs/wren-mallet/sprites/spot_dodge.png",
+      "sourceSha256": "5e127110069660636a36545cb7470bec2996ad9e90395b250e48f4cc6fee928e",
+      "sha256": "b9bf132133882f45601ad83a64d7d2e1c0c1133bf1d8d562187e4d45980d0bd1"
+    },
+    "characters/open/wren-mallet/00/air_dodge.webp": {
+      "source": "art/packs/wren-mallet/sprites/air_dodge.png",
+      "sourceSha256": "3409a569e0d98a38f761f63795ee81d7018367e86b38745ea321692a88f6fed5",
+      "sha256": "02afcf26db48bda7a8a836219173416fc02d56a85a49cdd9e33f68603a84566d"
+    },
+    "characters/open/wren-mallet/00/roll_forward.webp": {
+      "source": "art/packs/wren-mallet/sprites/roll_forward.png",
+      "sourceSha256": "951dfc1296597784ccc983102f79f941b4023dc2fa0035aee71e45195fcb2ed9",
+      "sha256": "b580b8366fb70e762204b43e379f53ac4d4e30028a69ab0e9b842d478e5f5631"
+    },
+    "characters/open/wren-mallet/00/hurt.webp": {
+      "source": "art/packs/wren-mallet/sprites/mv_hurt.png",
+      "sourceSha256": "bc970370cd330938e46d9e615b7234739b3da5edaca502c6fa08680ba494a0dc",
+      "sha256": "bb3ad59aebc6be70828883286b0af7e5c13c72f3fd63b1f5b723e3ac48158be6"
+    },
+    "characters/open/wren-mallet/00/knockback.webp": {
+      "source": "art/packs/wren-mallet/sprites/mv_knockback.png",
+      "sourceSha256": "ccdc7f1c310a1935ab2050172ee7d6f588d95cccce49fbc12d87bad5996a593d",
+      "sha256": "f925b77212bd4be4fe6a56a1c553ec62d60423e369117e5bc99f5c504492b23a"
+    },
+    "characters/open/wren-mallet/00/item_pickup.webp": {
+      "source": "art/packs/wren-mallet/sprites/item_pickup.png",
+      "sourceSha256": "6df347645f59818aedb50266dd118cf042b3d7bf07db5193ed78427e1407e36f",
+      "sha256": "b310fa2c079b3aded142e61b2a2c6f0865ee5d3ec1c968fa7ee8dc59cb075d8b"
+    },
+    "characters/open/wren-mallet/00/item_attack.webp": {
+      "source": "art/packs/wren-mallet/sprites/item_attack.png",
+      "sourceSha256": "0d00e6bf7555bbab516e1b1f6c7d37fa9d6bfd643348c2ffef1a8a75f531d0cd",
+      "sha256": "7b77d79148d7b11d03ba1df26a967a63d15a8fdda593038014883a262a09c82d"
+    },
+    "characters/open/wren-mallet/00/jab.webp": {
+      "source": "art/packs/wren-mallet/sprites/jab.png",
+      "sourceSha256": "f23d8164f72b2fc259ec43ed80f26be77299df5028f4865bc9186a847bcb8cdc",
+      "sha256": "8a31c03aed292402ab3d0ae2b595535fe9f7421bf868a65908327b1a0194578f"
+    },
+    "characters/open/wren-mallet/00/forward_tilt.webp": {
+      "source": "art/packs/wren-mallet/sprites/forward_tilt.png",
+      "sourceSha256": "f46956c0f856786d26259fc8962f0bd394c7a2babc5d9a520262560f99292dae",
+      "sha256": "cc7eac50be24f0249dba1c0e0ac4eaf36829c726dbdca41b4f8c533fc090c680"
+    },
+    "characters/open/wren-mallet/00/neutral_air.webp": {
+      "source": "art/packs/wren-mallet/sprites/neutral_air.png",
+      "sourceSha256": "e09cb5a84b35ed2fc369aa90e2cb4b250d39119e31c392b1bccca7c50678e50d",
+      "sha256": "d021aba1b57fc3e439541a509018fab06a5734be7c93891ee1663a2fd800e721"
+    },
+    "characters/open/wren-mallet/00/down_air.webp": {
+      "source": "art/packs/wren-mallet/sprites/down_air.png",
+      "sourceSha256": "178b7079c8e67d38b995d274941501d2d6011ae2becb507b21654df5601e1ca1",
+      "sha256": "c553c729b076d59761b789e4fb3a364e89f07345ff66920bb519f3b0d70513ca"
+    },
+    "characters/open/wren-mallet/00/forward_smash.webp": {
+      "source": "art/packs/wren-mallet/sprites/forward_smash.png",
+      "sourceSha256": "bb9f2904eec23184998b9a2e0e54a206d3739ba1ce07bd21eb786afb53fffba2",
+      "sha256": "645f126b76faab89e1126801d44116af9a2dcef3491161d66e89e71ddfbdd8fb"
+    },
+    "characters/open/wren-mallet/00/victory.webp": {
+      "source": "art/packs/wren-mallet/sprites/victory.png",
+      "sourceSha256": "ddf677f8b145f47b86f1272de989fd4b57aed377c22eeac7d2791bd378768d45",
+      "sha256": "27fb697f6934f5cba5a470246d8a4877fbfffead9ce1d87a2d8c96bf3bce4a50"
+    },
+    "characters/open/wren-mallet/00/down_tilt.webp": {
+      "source": "art/packs/wren-mallet/sprites/down_tilt.png",
+      "sourceSha256": "6fffcbe2939e911cdcd2aa77257fa47892245dde1a5237e158dd6bc7c991313b",
+      "sha256": "38e018da692b9723a370dc811fc11a38df6ddb0d62a7fc1cebe73fed33d47e04"
+    },
+    "characters/open/wren-mallet/00/forward_air.webp": {
+      "source": "art/packs/wren-mallet/sprites/forward_air.png",
+      "sourceSha256": "48e40081e732ff0f5067dddc493c80ad836f6cd4778bbafe34d48249c74598cd",
+      "sha256": "02288f9a36bcc2421d23b9fac477fdfadb71989a3e120c83e7b87a546a09e34b"
+    },
+    "characters/open/wren-mallet/00/up_special.webp": {
+      "source": "art/packs/wren-mallet/sprites/up_special.png",
+      "sourceSha256": "b82584af7bcbdf7f44e13a1003f4767ffa6a452e5e7d24b0482093876747af51",
+      "sha256": "4d3cdac1833424ced1727cae90618479931e9cfbe433cf8db5467f9b9d56191f"
+    },
+    "characters/open/wren-mallet/00/down_special.webp": {
+      "source": "art/packs/wren-mallet/sprites/down_special.png",
+      "sourceSha256": "51f390c894a372973f4bb2a92ee9017f76fe51b3b18e6aa2293629bd8888590d",
+      "sha256": "5711d0a1ad66b46726f58438cb9d88bb84d943a374adc287cceae3ca39c423c2"
+    },
+    "characters/open/wren-mallet/00/up_smash.webp": {
+      "source": "art/packs/wren-mallet/sprites/up_smash.png",
+      "sourceSha256": "21c1f23a22d8a5a14ee7c3762b05f40a7b10f63cb2fad3633b200cd71a71c394",
+      "sha256": "2811c29cd7ec7b9e0ce588203aeb2456053ed8a99e6d4d97de189d44dadd1a9e"
+    },
+    "characters/open/wren-mallet/00/down_smash.webp": {
+      "source": "art/packs/wren-mallet/sprites/down_smash.png",
+      "sourceSha256": "7634009ce74223b2e9b61306e511b13fdd4ebaa82238b42c8755a1858d08fa24",
+      "sha256": "417b3807ebde0595ad238b001344538c764a093a83df6e93add11b28f4c6a8e4"
+    },
+    "characters/open/wren-mallet/00/apex.webp": {
+      "source": "art/packs/wren-mallet/sprites/mv_apex.png",
+      "sourceSha256": "5195fe4772f1736387e75d0f281473c9ddfa651838cb70e8720aa413570b5029",
+      "sha256": "dab1fdcdd26b37ff2dc9afc5f14bc15dc5886dfe2c821736f5f689551f3c67ad"
+    },
+    "characters/open/wren-mallet/00/land.webp": {
+      "source": "art/packs/wren-mallet/sprites/mv_land.png",
+      "sourceSha256": "26801a0f67ff9bce1b07cf53d87e3c1bf4b0467272b0c8d1a838c54975c0af05",
+      "sha256": "ef2526f47fc39528c1560a269fda48658ccb1a9bf7758a6a4c5c87008de242f1"
+    },
+    "characters/open/hob/00/idle.webp": {
+      "source": "art/packs/hob/sprites/idle.png",
+      "sourceSha256": "45ef20fd8221d51f5e8c463510bb5a6ef485fbdc202a19b7b2ad28a4202b7f01",
+      "sha256": "9139469aa42d3732ab3b8a03c44652d0b5c7cde0d99804017aa6da401a6e7c5f"
+    },
+    "characters/open/hob/00/run.webp": {
+      "source": "art/packs/hob/sprites/mv_run.png",
+      "sourceSha256": "98d0b2fc23dbac0c64d49f61b6a3e0fd2b84fdd66b9778ff03827ca78540d84c",
+      "sha256": "5fadab1ef2ecf57d15bc6cfd72f981f2ffddede777e0d5c2bf3abaa5c5f7768c"
+    },
+    "characters/open/hob/00/jump_squat.webp": {
+      "source": "art/packs/hob/sprites/mv_jump_squat.png",
+      "sourceSha256": "c29e4d86fce2d88366574f993874fa708d805ed76e2a2f0508b13c9b93441361",
+      "sha256": "860661e2448a8847734765ac312c25da5eaf7269c46622686b15c9bb25517b17"
+    },
+    "characters/open/hob/00/jump.webp": {
+      "source": "art/packs/hob/sprites/mv_jump.png",
+      "sourceSha256": "4fb85164b665c3cb81ed68b2054924cff0adfeddf6f34374341e2fa145ac0f24",
+      "sha256": "a6377c4376ec891ebbded6ca9228bcf9db741cf061a464c8608ca20d8dd95c27"
+    },
+    "characters/open/hob/00/fall.webp": {
+      "source": "art/packs/hob/sprites/mv_fall.png",
+      "sourceSha256": "6107d6d7b22785620dc2d62391a46ec4f4771801ed51c37a02478e054bec0d9b",
+      "sha256": "8d5e249f04a475117f97aaf324bd7818668ee4388245d6be9276ead96b795850"
+    },
+    "characters/open/hob/00/fast_fall.webp": {
+      "source": "art/packs/hob/sprites/mv_fast_fall.png",
+      "sourceSha256": "68e0b1e476406d3058d7e525b776358021cb6b652403d5e04b1af4566bb13f88",
+      "sha256": "9a9443c5680cd34ab95ef68f1d64b497cb3a0aa0fb480c283c5066b2b603d4a2"
+    },
+    "characters/open/hob/00/double_jump.webp": {
+      "source": "art/packs/hob/sprites/mv_double_jump.png",
+      "sourceSha256": "e9edb46db2619acb8b1c1a65c44f45d695d2872e348ab5428a5a50354045fbe2",
+      "sha256": "7bad13b30517d67ab978bb342f30896e445c6b1421ae3250035ae13aacbc269c"
+    },
+    "characters/open/hob/00/crouch.webp": {
+      "source": "art/packs/hob/sprites/crouch.png",
+      "sourceSha256": "5aa79951329c99d0178e50d62c642cbad03d4ac3eda8c8bd6fb35d695e755c58",
+      "sha256": "1426e0049ac01c840484c81b8498157b985d7c534216ccceb5e8800415c46355"
+    },
+    "characters/open/hob/00/spot_dodge.webp": {
+      "source": "art/packs/hob/sprites/spot_dodge.png",
+      "sourceSha256": "b7467b2267cbacba38489bb7b96ee5cad4153cc2351390a8524c44be66347268",
+      "sha256": "95381e1473e7d60b80cbd8f7edcea8eecdb6dd31bf5a5fdca5d2256babf9b0f6"
+    },
+    "characters/open/hob/00/air_dodge.webp": {
+      "source": "art/packs/hob/sprites/air_dodge.png",
+      "sourceSha256": "d061990fc62c54913e46d10f41b363aa3c967c1dcb96a5afda39700b1cfffdea",
+      "sha256": "bac13bb7d14c3779f060fd2fbe97f3a98e65514ff254d0c0b121baf5b2efaada"
+    },
+    "characters/open/hob/00/roll_forward.webp": {
+      "source": "art/packs/hob/sprites/roll_forward.png",
+      "sourceSha256": "3e6a285605bc0b504db626aceb712a6f42bcacf448cab936a8ccb58b5b43cc53",
+      "sha256": "feaa408ffd5e46f93c94b7ec3cb1cb9ca4297ace0018ccf18d94ab0741f342ec"
+    },
+    "characters/open/hob/00/hurt.webp": {
+      "source": "art/packs/hob/sprites/mv_hurt.png",
+      "sourceSha256": "87e7928f7ffa07c25ff77760c28248681e334db70b4a4ba43ecdffad5fce1e19",
+      "sha256": "21ad0b6c61d13c97f4cc2c5003e38448b320b04b640e55613a341950445b8445"
+    },
+    "characters/open/hob/00/knockback.webp": {
+      "source": "art/packs/hob/sprites/mv_knockback.png",
+      "sourceSha256": "bb29c9d1aea3ff919f00becd0a113715865956aaa821acb9ff54deb9c16eaf74",
+      "sha256": "7e9fd06d7adcd68721d65c0df85633f7670147a201dbc0feed128688ec878473"
+    },
+    "characters/open/hob/00/item_pickup.webp": {
+      "source": "art/packs/hob/sprites/item_pickup.png",
+      "sourceSha256": "1a44b67f3150babbdbea95451483c2175f3cbc30d8555b8d87cc197fcbe7af4d",
+      "sha256": "2cfa4859e563c56992155156ab0276f80040acdea4a4f55642cfc3de7ddae536"
+    },
+    "characters/open/hob/00/item_attack.webp": {
+      "source": "art/packs/hob/sprites/item_attack.png",
+      "sourceSha256": "757b235852329101d55251468bf68ba02352c2d69d5bb5dd03efdf180e44e716",
+      "sha256": "f6575fbe5ee091ad6122e044008378741dbec084405937c44baddfaf2afa13f5"
+    },
+    "characters/open/hob/00/jab.webp": {
+      "source": "art/packs/hob/sprites/jab.png",
+      "sourceSha256": "ef8d899d2533818807db6a0f3a5d23fff3e2178c8e160583c97185829b10eb74",
+      "sha256": "6b5af2e1c553d86203e02408b634e4d61b454097d243a3eb733a262787e27a8d"
+    },
+    "characters/open/hob/00/forward_tilt.webp": {
+      "source": "art/packs/hob/sprites/forward_tilt.png",
+      "sourceSha256": "7dc71beb6806b7f4ec94735e9d93a6bac1fc7245fe8bd19ce242dbefdccccddf",
+      "sha256": "a1aaf8a655e127094d4fb1a7ddaa8071892cb00b8ffb3be761cba19519b07160"
+    },
+    "characters/open/hob/00/neutral_air.webp": {
+      "source": "art/packs/hob/sprites/neutral_air.png",
+      "sourceSha256": "14d9777ad7aeece2fc6c89a0c2662a7da087f48f64b7f2e417ab27bdb97899ec",
+      "sha256": "1b9f28f168348274e493f25081a568ea4d08b02e888a395c1feb0b8fc7323cad"
+    },
+    "characters/open/hob/00/victory.webp": {
+      "source": "art/packs/hob/sprites/victory.png",
+      "sourceSha256": "ea8cffa4c6c1ca4e9e89a895ff3da92ab6ee8411e946d478c0852d8635b28679",
+      "sha256": "a403879a056bb9a52b37d70ce31859c1486e2b6f299ae495dccec29250591526"
+    },
+    "characters/open/hob/00/down_tilt.webp": {
+      "source": "art/packs/hob/sprites/down_tilt.png",
+      "sourceSha256": "cf57b2e7271a26b67a9f7f2d168e7a45899bc55bebb32f8c7a3111e7121d68fe",
+      "sha256": "0399115d635008ee4cf8718be8326f1c33dc3534a88780fc2d1ad4253631c409"
+    },
+    "characters/open/hob/00/forward_air.webp": {
+      "source": "art/packs/hob/sprites/forward_air.png",
+      "sourceSha256": "553a4a512a912272a9eefede1b65f8cef373add554d36ab30dbac4fee7af6134",
+      "sha256": "3657320733e138e269cde2c0cca0cdfa7b3d7482936a132ea979d11375da3574"
+    },
+    "characters/open/hob/00/down_air.webp": {
+      "source": "art/packs/hob/sprites/down_air.png",
+      "sourceSha256": "24df9344b74021b1e870f0a3ef5e37aa3bc1af57a4ff8ab3b29640d0fc4899ca",
+      "sha256": "0da743059a1058b326ba99f030d1320ff0a498551d3d5635b9d9ba90da354463"
+    },
+    "characters/open/hob/00/up_special.webp": {
+      "source": "art/packs/hob/sprites/up_special.png",
+      "sourceSha256": "53b8c0ac01ed4b334211388082ee0fdaa8ab34f79da59c3b834e79ec0cd3fd3b",
+      "sha256": "00a0783b349a3a6e2f51de587490d57743444c6672a191a24762897210e1d63a"
+    },
+    "characters/open/hob/00/down_special.webp": {
+      "source": "art/packs/hob/sprites/down_special.png",
+      "sourceSha256": "84cb1c96b0156238edadd35cdf75828ab4106bff9ee75519b044c2fdd580832b",
+      "sha256": "b8f945d45233188e105f203658efe6b45ad2b76736d76bc29455a01af3924278"
+    },
+    "characters/open/hob/00/up_smash.webp": {
+      "source": "art/packs/hob/sprites/up_smash.png",
+      "sourceSha256": "f8591bd6d60dcaef65dcd3426075e007c8c604c3f1a0ec1352aa7ea4120cdc47",
+      "sha256": "365f9b7a94c68f09ef0020b3fb9b347ba3b80f6ad44f7ead4d20185cd3ab4652"
+    },
+    "characters/open/hob/00/forward_smash.webp": {
+      "source": "art/packs/hob/sprites/forward_smash.png",
+      "sourceSha256": "0073d02a4cf645833c10a0e44021e70c6b3cf1e57ff5ac4e80c7479c147e0332",
+      "sha256": "8bf14164ebceab1b260995a8fb89b928051e86342f934fc34cdaf62e404678b0"
+    },
+    "characters/open/hob/00/down_smash.webp": {
+      "source": "art/packs/hob/sprites/down_smash.png",
+      "sourceSha256": "0739382b98699c619ddd931df356dee8f440b71419d69d39bd40e1c3c003a9e4",
+      "sha256": "8e98fa9cee3fe57dfdc64c4d18a47bbaf8b41c8073950305126d116b4a82c203"
+    },
+    "characters/open/hob/00/apex.webp": {
+      "source": "art/packs/hob/sprites/mv_apex.png",
+      "sourceSha256": "b186da4dd7649d233d59fafd1e4f2bac563a7c6e2336743f995b51b4a935a46f",
+      "sha256": "b270c0ad8178b2765874a9ad1b5bc8c64825460e5cc2cb2818008f984df6837d"
+    },
+    "characters/open/hob/00/land.webp": {
+      "source": "art/packs/hob/sprites/mv_land.png",
+      "sourceSha256": "a7068665411dfa7367385bab717d742aa80d1879e578e9a6805fd22c44f444d2",
+      "sha256": "84e6e004f5bd58a11885718a2f91b82777e72865f25a5c06ccb656bb9f8d71dc"
+    },
+    "characters/open/hob-cleaver/00/idle.webp": {
+      "source": "art/packs/hob-cleaver/sprites/idle.png",
+      "sourceSha256": "38b76a08f7a4606a311946404b20480f063531d009796c441c53ab276444231c",
+      "sha256": "32839acb941909c75d544882ff912382eca535a72aa5787209d254b8895d87ee"
+    },
+    "characters/open/hob-cleaver/00/run.webp": {
+      "source": "art/packs/hob-cleaver/sprites/mv_run.png",
+      "sourceSha256": "8cc7b3346702a4349f7ffeea53e291c1f79dfba905214760bbd207dd1fd72ae5",
+      "sha256": "d1a180afa255784b3313dd2b86081c98f1ae8bf990a3b1c4b6911b2431a64d33"
+    },
+    "characters/open/hob-cleaver/00/jump_squat.webp": {
+      "source": "art/packs/hob-cleaver/sprites/mv_jump_squat.png",
+      "sourceSha256": "01a8adce6dd528e23e4f9847b770f1b1a58bd5ecdc0d831e811a4096de043d90",
+      "sha256": "73050e6bdcaba7e09042988c4c207880b1621399f04c2ca98cfba2a3a729449f"
+    },
+    "characters/open/hob-cleaver/00/jump.webp": {
+      "source": "art/packs/hob-cleaver/sprites/mv_jump.png",
+      "sourceSha256": "bfabe0f9e560da6ff4629f247736c8bf91d2c9521f4e350c9648f76dc983008f",
+      "sha256": "05068ec7c082aa52bfecc36d00cd134bc6abd0ca30539e01991e2ecc72794b35"
+    },
+    "characters/open/hob-cleaver/00/fall.webp": {
+      "source": "art/packs/hob-cleaver/sprites/mv_fall.png",
+      "sourceSha256": "ca1359c85219070c52a2cab7990508d85b3713509a300915bf80158716a8a3e3",
+      "sha256": "68213cb982d800903c762f0eb42a07237639107e2cded4dccd384bfdfa776d39"
+    },
+    "characters/open/hob-cleaver/00/fast_fall.webp": {
+      "source": "art/packs/hob-cleaver/sprites/mv_fast_fall.png",
+      "sourceSha256": "7aff37271d7426bb058584f5981b02f487fdd334cca1ad5ef46abee10e9e51a3",
+      "sha256": "e1df236d46b31749adb72f18acfb3b8ef9624ab922c2d01670399a39dfffd490"
+    },
+    "characters/open/hob-cleaver/00/double_jump.webp": {
+      "source": "art/packs/hob-cleaver/sprites/mv_double_jump.png",
+      "sourceSha256": "2c7292170c79e24845a47682dc5a1d32651d07bad098e3f838eb4f939a7ac934",
+      "sha256": "0f1fb7634aa874a833cbb3634b782898e5dac6c9809c16c552e00bb936801945"
+    },
+    "characters/open/hob-cleaver/00/crouch.webp": {
+      "source": "art/packs/hob-cleaver/sprites/crouch.png",
+      "sourceSha256": "4d2d7444aaa3a9640477cefec8810f79c86a5cf839e1eeec7b3059818915dc35",
+      "sha256": "01c97a91ab26a5d5ecf11dc54c7f256843c8abf6a8026216d13fd98be6ee3041"
+    },
+    "characters/open/hob-cleaver/00/spot_dodge.webp": {
+      "source": "art/packs/hob-cleaver/sprites/spot_dodge.png",
+      "sourceSha256": "6220c6e687697e6adc00badade762b2ea894ee2e8e6b82721a67899f5944e9d7",
+      "sha256": "796a082ee834b6eea303af6b64213c50640f2d5df9b511c69bcfbcd349419179"
+    },
+    "characters/open/hob-cleaver/00/air_dodge.webp": {
+      "source": "art/packs/hob-cleaver/sprites/air_dodge.png",
+      "sourceSha256": "c0f831092d13454273392e8227858e68b64519497e32b7f63ea39dbee4061e54",
+      "sha256": "1c0e301b493de4337c5ea825281915f859631da290bda38533dc946e389727dd"
+    },
+    "characters/open/hob-cleaver/00/roll_forward.webp": {
+      "source": "art/packs/hob-cleaver/sprites/roll_forward.png",
+      "sourceSha256": "12b5a2a302107274e2e432216f9e92afb5c590d06012887f6ec8c9b6f6bce29f",
+      "sha256": "fb82ede0a1f0250d961ed0ff7162e699cfb206bbf3f62fe5c1ff5018a9615bf6"
+    },
+    "characters/open/hob-cleaver/00/hurt.webp": {
+      "source": "art/packs/hob-cleaver/sprites/mv_hurt.png",
+      "sourceSha256": "322219d3ee6cf1d5ee1c9d02ca2affa804384c6742f5057427529ac04524fd94",
+      "sha256": "87ffb1d61c24848168d7b122ec46671fb81b3575abc906a048fe439b9856e4ac"
+    },
+    "characters/open/hob-cleaver/00/knockback.webp": {
+      "source": "art/packs/hob-cleaver/sprites/mv_knockback.png",
+      "sourceSha256": "5f42e4341131859eaebd7e4bf9a826c653674accdaf86938f10014d4afc2f460",
+      "sha256": "fcc605b2c2d7e22ae5f2d2c0977a15b2bf5018da1c2c3fd6df4dfba742cd0a59"
+    },
+    "characters/open/hob-cleaver/00/item_pickup.webp": {
+      "source": "art/packs/hob-cleaver/sprites/item_pickup.png",
+      "sourceSha256": "5d13ab4d6605ca5b90c6de9bd2220347faea96eaaaf04e617cc42ea681445bcf",
+      "sha256": "a6e55f3a8339342058b7f61cb012742f4a9fea6d2a8a51877ef0edf7a1d09fb7"
+    },
+    "characters/open/hob-cleaver/00/item_attack.webp": {
+      "source": "art/packs/hob-cleaver/sprites/item_attack.png",
+      "sourceSha256": "1a034b165968c72643b23e6711d198b6a9d9db33ec68dc2eb46a275fa1ab08f9",
+      "sha256": "325d89f7d24c341c143143e76d7760f21bba61dd47bb5a5eea0d9c9bc04b4a3e"
+    },
+    "characters/open/hob-cleaver/00/jab.webp": {
+      "source": "art/packs/hob-cleaver/sprites/jab.png",
+      "sourceSha256": "e2767eda4ff4f8e57be35304eadfdf72aed24bd3ac6f3c04f89bb7ad764362e1",
+      "sha256": "6eb1d87e89d2e430a4bd3428304b8b04245b0d4893c78ac4d9ac3cb9a37106b7"
+    },
+    "characters/open/hob-cleaver/00/forward_tilt.webp": {
+      "source": "art/packs/hob-cleaver/sprites/forward_tilt.png",
+      "sourceSha256": "f1f1db137486850c6ca7d65b6cd31090845eb638ac91b4d7905faaf9e4abb7ab",
+      "sha256": "a5c3b047faf53d1e6a8aaf2845624a45529f924dbfd439b1cf5581ad4dd1893f"
+    },
+    "characters/open/hob-cleaver/00/neutral_air.webp": {
+      "source": "art/packs/hob-cleaver/sprites/neutral_air.png",
+      "sourceSha256": "00e9da375e9f47730b3aff774b4e7d9f143b7b97d13caa5777221fbc1f7453ff",
+      "sha256": "f345d460f99a51905c501ecadf5e4c6208d8341ce69ccbbd295b260036bd5262"
+    },
+    "characters/open/hob-cleaver/00/down_air.webp": {
+      "source": "art/packs/hob-cleaver/sprites/down_air.png",
+      "sourceSha256": "766933e874e8f3b6b627821d16d3a5e8e6a8f29b8ab370cd931c71e1e28b2b50",
+      "sha256": "6bc7efedbeaa78bc6a4138752afb91cbad285db0bfee25b844407d3b191a07b5"
+    },
+    "characters/open/hob-cleaver/00/forward_smash.webp": {
+      "source": "art/packs/hob-cleaver/sprites/forward_smash.png",
+      "sourceSha256": "8c8b5504ca8a2fcb8bb77161d51be20c3349b7e0b61c176f05240f72969d6b4c",
+      "sha256": "c5b3406894be3d2318f3433cbf8eb87913353be0cbcf3dced17e7143b95f5d64"
+    },
+    "characters/open/hob-cleaver/00/victory.webp": {
+      "source": "art/packs/hob-cleaver/sprites/victory.png",
+      "sourceSha256": "3951b95df13fe6d919e383cb23bff29c18173051b4e18b51e2dcadbb14f5ca56",
+      "sha256": "c91201ee23ed3421fbd48d190828f12cb351adc471e7eed57968a2545ff6414e"
+    },
+    "characters/open/hob-cleaver/00/down_tilt.webp": {
+      "source": "art/packs/hob-cleaver/sprites/down_tilt.png",
+      "sourceSha256": "e5efdfba839e4a09974b3f48b04cf771f0ff4afe02d566ead6c22e29b7ec2bcd",
+      "sha256": "e7ad4c24abf0ef57574aa13139b225cd159a58f804a2319aa19a5dbf982ff800"
+    },
+    "characters/open/hob-cleaver/00/forward_air.webp": {
+      "source": "art/packs/hob-cleaver/sprites/forward_air.png",
+      "sourceSha256": "935d60a31b598e551575c70c240bb86171a3605f506e1963b08fc7e0dcf651ce",
+      "sha256": "9f38ec686c34b08c9fa293eb7044f9fbd52403ad39f72b6400bd255cfcc5d0b3"
+    },
+    "characters/open/hob-cleaver/00/up_special.webp": {
+      "source": "art/packs/hob-cleaver/sprites/up_special.png",
+      "sourceSha256": "6c193f4bdc21608f4425277d497c7fcdce813a42634ce36d3d9410bd173686c2",
+      "sha256": "feca0540512297a3cf7101d4076013ebcfed74914c0fcaeabd8b4c7b6f0cfd3f"
+    },
+    "characters/open/hob-cleaver/00/down_special.webp": {
+      "source": "art/packs/hob-cleaver/sprites/down_special.png",
+      "sourceSha256": "998d79aff20dbbbf08b25e8d8ba6a4a88ca46df997293fa8617621e040f57ac0",
+      "sha256": "13e515c86f9b7c52ac1ae821c5d293780adae48e6701508ea9c3417ddb7095b5"
+    },
+    "characters/open/hob-cleaver/00/up_smash.webp": {
+      "source": "art/packs/hob-cleaver/sprites/up_smash.png",
+      "sourceSha256": "69e86da519e8dab54105867733082b802d9a077910abc412b2f472d42a76c164",
+      "sha256": "06dec9148c97d14e62d9778fc23c62909d5813909b116084689361819ff75e91"
+    },
+    "characters/open/hob-cleaver/00/down_smash.webp": {
+      "source": "art/packs/hob-cleaver/sprites/down_smash.png",
+      "sourceSha256": "bf239675f378849d6b64e440327175f2c758be676a41b8695ae73b6dc1e6b99b",
+      "sha256": "ac90dddc4daf3687c81837ca806cd7732b24a44f5dbe9198db9a516f2dec9ae1"
+    },
+    "characters/open/hob-cleaver/00/apex.webp": {
+      "source": "art/packs/hob-cleaver/sprites/mv_apex.png",
+      "sourceSha256": "9c2f7cb04fb40ccea55076e5ff076c167e1e609da4debc99ac8a47acb4119593",
+      "sha256": "5825e1bcd49f6709009fb57278107ac61656b48580d19530d2b9b0b702d95304"
+    },
+    "characters/open/hob-cleaver/00/land.webp": {
+      "source": "art/packs/hob-cleaver/sprites/mv_land.png",
+      "sourceSha256": "5641ab08262aced5d51e6d86310ac9a69cccb7880118a4f3fb3acc8186648988",
+      "sha256": "a6d8549eb92312927dcbedef18d94737bb07f35a99e5897f74861baca341fe8c"
+    },
+    "characters/open/hob-mallet/00/idle.webp": {
+      "source": "art/packs/hob-mallet/sprites/idle.png",
+      "sourceSha256": "a8795d0bc121429b1a8f01d1e8191d121be324bc8c5d6dc961b2c90008335d6f",
+      "sha256": "53d94ae461b23f2a47156de75696be29b02c26df93ed0cec2692a95d5be3b276"
+    },
+    "characters/open/hob-mallet/00/run.webp": {
+      "source": "art/packs/hob-mallet/sprites/mv_run.png",
+      "sourceSha256": "1984a133a01bc923c9f707a21c7a2c50c81adee26173334ed76b611bb5d8456d",
+      "sha256": "2c211046d5af45076abd082c2105ed03c5512aef50c5d7d16795a13f1cf65222"
+    },
+    "characters/open/hob-mallet/00/jump_squat.webp": {
+      "source": "art/packs/hob-mallet/sprites/mv_jump_squat.png",
+      "sourceSha256": "be3552ac5720955fed4d0d0cc8bfb2d8ce1fc91801a2785f3c48256521e8d0f3",
+      "sha256": "d93455d2d58232ab727cec2d6dee3473307b80972bd2b47aa03ae4e4d00fecef"
+    },
+    "characters/open/hob-mallet/00/jump.webp": {
+      "source": "art/packs/hob-mallet/sprites/mv_jump.png",
+      "sourceSha256": "6612f4496d21dc206727492f2852f42d5948f523f286d8a2eac724ab576aceff",
+      "sha256": "05f360836737352cdeca3c49b30a9e19de4383a64c4d3863b1e27c5be1d0aef5"
+    },
+    "characters/open/hob-mallet/00/fall.webp": {
+      "source": "art/packs/hob-mallet/sprites/mv_fall.png",
+      "sourceSha256": "d33860249ec6156001567ac0bb62289be87b4bb36c9d01cebaeaa8331d6f5e08",
+      "sha256": "f085e8034888f062e2306f542334aa7820932603562b6aa2f4ce7504960edc89"
+    },
+    "characters/open/hob-mallet/00/fast_fall.webp": {
+      "source": "art/packs/hob-mallet/sprites/mv_fast_fall.png",
+      "sourceSha256": "6db5431c93b256536627704a6308f022f2e6b97c7d2efa3f0907ba7e55112255",
+      "sha256": "c120b13872744a6ae4a2b8bb9f1e5a66dc808a0447c2a7014f44a8450cb9252d"
+    },
+    "characters/open/hob-mallet/00/double_jump.webp": {
+      "source": "art/packs/hob-mallet/sprites/mv_double_jump.png",
+      "sourceSha256": "67d4cf981f0f4fd170234dbc49d0106fd4328f2817435511044905a62a1fb9b2",
+      "sha256": "aa16de4492e364834165ff70ee98998d13cbb3c28adc1aa16bd94ba2f42a0de8"
+    },
+    "characters/open/hob-mallet/00/crouch.webp": {
+      "source": "art/packs/hob-mallet/sprites/crouch.png",
+      "sourceSha256": "2165b7383dab93141b626e75c3c411bb334785471095a6965d7cdadc2ab9ea3f",
+      "sha256": "c48c72cf56507e7ba8d73ef363d98118751bfd9049dcb5e80cabd787a7af04ee"
+    },
+    "characters/open/hob-mallet/00/spot_dodge.webp": {
+      "source": "art/packs/hob-mallet/sprites/spot_dodge.png",
+      "sourceSha256": "c1a2f3989d77f9fe14b8594552cceb10886ef561dace9b41c9b97e91fba2554e",
+      "sha256": "b0f635f288da55a2cd8f634e09c4de57f731c1cfa94fc7fd39d1d4078bb3d5c5"
+    },
+    "characters/open/hob-mallet/00/air_dodge.webp": {
+      "source": "art/packs/hob-mallet/sprites/air_dodge.png",
+      "sourceSha256": "f34a11ea9d0d87055709b4d603ddc88368e3b3a23f7d969e37cd0b75138c5e48",
+      "sha256": "d46a6947510480471bfb27ad7d5eda1fa936813cbd923dcfbd4c09d6359ce31c"
+    },
+    "characters/open/hob-mallet/00/roll_forward.webp": {
+      "source": "art/packs/hob-mallet/sprites/roll_forward.png",
+      "sourceSha256": "725d4e129076f241e30eeffa6054526858cc764c51986b437dc5b2eca6fff6ba",
+      "sha256": "8b4b0a25a6c0e48b0ff5515ecc2c51c5f7bd4bbecf048401cd8d89116647e159"
+    },
+    "characters/open/hob-mallet/00/hurt.webp": {
+      "source": "art/packs/hob-mallet/sprites/mv_hurt.png",
+      "sourceSha256": "449dc11b6f297f9bc2f58c16ad09e44171547765463dc01d16018986c25d511a",
+      "sha256": "3c02513138f0f18cabfec5eede08de921761c505bb8f222edfa95f630efb9bdc"
+    },
+    "characters/open/hob-mallet/00/knockback.webp": {
+      "source": "art/packs/hob-mallet/sprites/mv_knockback.png",
+      "sourceSha256": "cecc533a8f79594165e034bc222dac6df269630f2facae3d7c6f0993dd02ca53",
+      "sha256": "5dbb56aaf50d71c533f1ea0a08994e697e06fdfba81f3a2ae5be305eee616af4"
+    },
+    "characters/open/hob-mallet/00/item_pickup.webp": {
+      "source": "art/packs/hob-mallet/sprites/item_pickup.png",
+      "sourceSha256": "6686f6fd33ba8de7f58c6fc2a33ebc09ac8ca0615881b7423fad75237924680a",
+      "sha256": "c2a4b37912d17ca8060872f27431eac4b632360f37fc04b42e0e293d04e7ba87"
+    },
+    "characters/open/hob-mallet/00/item_attack.webp": {
+      "source": "art/packs/hob-mallet/sprites/item_attack.png",
+      "sourceSha256": "f745f952abbeecf3b1533868d3949e7d9f670e86728d28da259ff78ae65ece51",
+      "sha256": "a92f94880086e68ea2f3ff3f40f56bc39db79db5ecb17cc43cb7777a55cc926b"
+    },
+    "characters/open/hob-mallet/00/jab.webp": {
+      "source": "art/packs/hob-mallet/sprites/jab.png",
+      "sourceSha256": "6ae7b63652a6e3e3a8f36318843b9656b68072deb927ebd1f3e3b5b6ba2c5934",
+      "sha256": "c3b4963c59f8dbe0e156e91383d1cae90314c137c3da38a3f6594d3432066635"
+    },
+    "characters/open/hob-mallet/00/forward_tilt.webp": {
+      "source": "art/packs/hob-mallet/sprites/forward_tilt.png",
+      "sourceSha256": "a0ded7b01f6d1f3fe35d859c8c2f02b5af7b47a4fe02d32e5f2ef175b9cabf83",
+      "sha256": "3d9baff82e792d319a9e639c0b421b49e788c3557ecc8a9037e8aa554c87b050"
+    },
+    "characters/open/hob-mallet/00/neutral_air.webp": {
+      "source": "art/packs/hob-mallet/sprites/neutral_air.png",
+      "sourceSha256": "81fb8b170ce7a93e9ab56ff8678d25b24153a9324da63d7b1fdc866910e34727",
+      "sha256": "679f31cf1ca700d3fd7bd90db286d0c54069113cd1fea86607db432512789a7e"
+    },
+    "characters/open/hob-mallet/00/down_air.webp": {
+      "source": "art/packs/hob-mallet/sprites/down_air.png",
+      "sourceSha256": "d65e788173388081187a2c4de3eaa6eb6129593b048952ef5dbc8b439425236f",
+      "sha256": "d0f41b0302360a097e051d68dab8aa18c1375b377c55bf2f5a4a235b5a66631a"
+    },
+    "characters/open/hob-mallet/00/forward_smash.webp": {
+      "source": "art/packs/hob-mallet/sprites/forward_smash.png",
+      "sourceSha256": "ad5c614e29eacc7e0ad2b0c31c9e40db071972b67faa1f2fa14da762ea0bef80",
+      "sha256": "6c64adcd170c9a95d6f92091cc2cd8d4abf9f9aaa8f78b98e5229dc8b218c4f9"
+    },
+    "characters/open/hob-mallet/00/victory.webp": {
+      "source": "art/packs/hob-mallet/sprites/victory.png",
+      "sourceSha256": "f6accd80ee9e72955d7bdf52f76307e30e4c61cd8e39f0d366d4d6ea521d9f44",
+      "sha256": "92ae4262d5140ea304a380c7ae8f936306031b602f7765cf4e3c8c6b10017a7f"
+    },
+    "characters/open/hob-mallet/00/down_tilt.webp": {
+      "source": "art/packs/hob-mallet/sprites/down_tilt.png",
+      "sourceSha256": "ba2e115e4c2d1125fa326d70a950444a718c54858db51f8494a3b745a0f2e4d4",
+      "sha256": "12f31acf1a11120ccec1cdcaf234cdc716729a6028860879e9fe4d3ff251e60b"
+    },
+    "characters/open/hob-mallet/00/forward_air.webp": {
+      "source": "art/packs/hob-mallet/sprites/forward_air.png",
+      "sourceSha256": "7ab0d23d4a6bf017293dbccef10d1fc651c3db50b6632965de6213c1bc3d8e70",
+      "sha256": "fb19aeed38d24659e3d3cefcf5bd587a47a352ffbf4618fa86ee30053820d7a3"
+    },
+    "characters/open/hob-mallet/00/up_special.webp": {
+      "source": "art/packs/hob-mallet/sprites/up_special.png",
+      "sourceSha256": "9616801f4d4e7b09a6b6c60b5b9b82687293242f309107720fc579fe02b85017",
+      "sha256": "2b73921460398a43b6df80c6bbbaa59e049b0f75078bdfd0461cd1f9b49e7d83"
+    },
+    "characters/open/hob-mallet/00/down_special.webp": {
+      "source": "art/packs/hob-mallet/sprites/down_special.png",
+      "sourceSha256": "9fd8c2a475abf20337cabea35ee6ca7054848ae8c0a63c8fa756acde9d046b5c",
+      "sha256": "05790d3c508f527160d57a4fe01e38df007ca87912b1b31092c1963bfaaa30e4"
+    },
+    "characters/open/hob-mallet/00/up_smash.webp": {
+      "source": "art/packs/hob-mallet/sprites/up_smash.png",
+      "sourceSha256": "dbf82cb4f87be42ce82feacb7fe96c34c6724b09f0a8d63497a2cb3c95e0034e",
+      "sha256": "810b152c78925f1265cd73148a556b1736624826f36c018abc25e8f84322d74e"
+    },
+    "characters/open/hob-mallet/00/down_smash.webp": {
+      "source": "art/packs/hob-mallet/sprites/down_smash.png",
+      "sourceSha256": "33e5185e77f8eacb6d64530258232bf654c9c438c3a0aaa22166dcc3bc0169d5",
+      "sha256": "7dfa0dd3f3277db6d00fb78f81e835cb28963243734bbc42c25d8a21c07732ac"
+    },
+    "characters/open/hob-mallet/00/apex.webp": {
+      "source": "art/packs/hob-mallet/sprites/mv_apex.png",
+      "sourceSha256": "55a91e47b32572c31885375d05ad9223e12418fdc37031a52e444798b8f6ddba",
+      "sha256": "9b8ea975d1bf1fb31f71ab72c4cec6cdf4042e77c00695a42100ca71d9474c33"
+    },
+    "characters/open/hob-mallet/00/land.webp": {
+      "source": "art/packs/hob-mallet/sprites/mv_land.png",
+      "sourceSha256": "418231300395f7592c21716418b400eb9639fb15efa256c2fd071454665badeb",
+      "sha256": "d3dbd576b72372b7ec38293852c27853497b00f551a686ccae34a64e9f1a71ea"
+    },
+    "knockoff/stage/platform_main.webp": {
+      "source": "art/stage/platform_main.png",
+      "sourceSha256": "63a4da463882ab5e608e986984eacf389d63c970d8c64c27907016a436dc9ca8",
+      "sha256": "aef6aca995c385b6b256a455b1acf41bd8ef8479776bcea94f2966f910823e75"
+    },
+    "knockoff/stage/raft.webp": {
+      "source": "art/stage/raft.png",
+      "sourceSha256": "5c30b21f9ed10af934d16cd27ea61e055301fc0092d54ce54fb8f1133f890c3f",
+      "sha256": "3d8465fdec5892f50db4a756d5cbcc5facd308c1b0e3d1d154aeb6b1f5d950c2"
+    },
+    "knockoff/icons/pickup_cleaver.webp": {
+      "source": "art/icons/pickup_cleaver.png",
+      "sourceSha256": "5ab9eccbd72b39b3fd6b39f45276d6e3ab8d4c120956b9bbf335326827bb77b0",
+      "sha256": "881cdd8e68f8d5e55fc42ed6462b08652c64976c511466bc9632dc9f30874235"
+    },
+    "knockoff/icons/pickup_mallet.webp": {
+      "source": "art/icons/pickup_mallet.png",
+      "sourceSha256": "65add95fa5d62fb3cd2b552d1538af7b066de5bced11a6eb6a746b89685d56ab",
+      "sha256": "b2735979e1fe46159d0608d77d7f2d8ff3a1a2d8a9b9905f9293e67780cb59bd"
+    },
+    "knockoff/icons/throw_cleaver.webp": {
+      "source": "art/icons/throw_cleaver.png",
+      "sourceSha256": "a60b749e4caa723dbc56e52e7c4160789e7ba1ce0839958a86dbad90a2445536",
+      "sha256": "4faa69ae607a7961f907b4eb800e324183a5d5f3635ab5dbeb2b1532aa5baec8"
+    },
+    "knockoff/icons/throw_mallet.webp": {
+      "source": "art/icons/throw_mallet.png",
+      "sourceSha256": "98160651e31736253226d6a8ac1068fa746090d6d51d6d646d6a3c327fd9240c",
+      "sha256": "a98f0a8424ccca1953c6f503482657d46bf1642c03937967b14d824c75e94056"
+    },
+    "knockoff/hud/head_hob.webp": {
+      "source": "art/hud/head_hob.png",
+      "sourceSha256": "225b981b3cd5f9ff2bc7cce85ac06005a3ea7e347f3b7b2c4dbf101906cfe806",
+      "sha256": "1694e139b7b9627c3e453d60bb0c863d195ac3e8d8dabe7ee755e5d492d0cb75"
+    },
+    "knockoff/hud/head_wren.webp": {
+      "source": "art/hud/head_wren.png",
+      "sourceSha256": "872865cb6dd64b0019a3135a4596e6b669af1513d911627e19821448e6ffabea",
+      "sha256": "ccdb455de460dc792761ecaed40d3f1624b3a2f82ac1fca0b8ac6aa0928a5f83"
+    }
+  }
+}

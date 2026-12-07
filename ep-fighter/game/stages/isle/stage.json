@@ -1,0 +1,85 @@
+{
+  "$schema": "../stage.schema.json",
+  "schemaVersion": 1,
+  "status": "ready",
+  "id": "isle",
+  "order": 10,
+  "identity": {
+    "displayName": "Isle",
+    "series": "Knockoff Isle",
+    "description": "One main platform, two soft platforms above it, in a sunset sky of floating rocks."
+  },
+  "gameplay": {
+    "platforms": [
+      {
+        "id": "main",
+        "x": 0,
+        "y": -96,
+        "width": 1408,
+        "height": 192,
+        "kind": "ground"
+      },
+      {
+        "id": "left",
+        "x": -484.0,
+        "y": 269.6,
+        "width": 440,
+        "height": 24,
+        "kind": "platform"
+      },
+      {
+        "id": "right",
+        "x": 484.0,
+        "y": 269.6,
+        "width": 440,
+        "height": 24,
+        "kind": "platform"
+      }
+    ],
+    "ledges": [],
+    "spawns": [
+      {
+        "x": -300,
+        "y": 60
+      },
+      {
+        "x": 300,
+        "y": 60
+      }
+    ],
+    "blastZone": {
+      "left": -1848,
+      "right": 1848,
+      "top": 1408,
+      "bottom": -792
+    }
+  },
+  "render": {
+    "kind": "2d",
+    "preview": "assets/preview.png",
+    "thumbnail": "assets/preview.thumb.webp",
+    "arena": "assets/arena.webp",
+    "backdrop": "assets/backdrop.webp",
+    "art": {
+      "width": 1920,
+      "height": 1080,
+      "originPx": {
+        "x": 960,
+        "y": 700
+      },
+      "worldUnitsPerPixel": 1.0
+    }
+  },
+  "colors": {
+    "edge": "#1FA39A",
+    "surface": "#4a4552",
+    "body": "#2c2833",
+    "shadow": "#141018"
+  },
+  "license": {
+    "attribution": "Isle composed from our own stage layers (EP/art/stage, Blender + code); see PROVENANCE.md",
+    "sourcePage": "https://github.com/ep3-knockoff-isle/art",
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

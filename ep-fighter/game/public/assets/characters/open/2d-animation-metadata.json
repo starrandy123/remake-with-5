@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "cellSize": 192,
+  "columns": 8,
+  "fighters": {
+    "wren": {
+      "idle": {
+        "frameCount": 8,
+        "fps": 10,
+        "columns": 8,
+        "cellSize": 57,
+        "sourceAction": "idle",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "run": {
+        "frameCount": 12,
+        "fps": 15,
+        "columns": 12,
+        "cellSize": 83,
+        "sourceAction": "run",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "jump_squat": {
+        "frameCount": 3,
+        "fps": 12,
+        "columns": 3,
+        "cellSize": 59,
+        "sourceAction": "jump_squat",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "jump": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 57,
+        "sourceAction": "jump",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "fall": {
+        "frameCount": 8,
+        "fps": 12,
+        "columns": 8,
+        "cellSize": 68,
+        "sourceAction": "fall",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "fast_fall": {
+        "frameCount": 4,
+        "fps": 12,
+        "columns": 4,
+        "cellSize": 51,
+        "sourceAction": "fast_fall",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "double_jump": {
+        "frameCount": 8,
+        "fps": 15,
+        "columns": 8,
+        "cellSize": 89,
+        "sourceAction": "double_jump",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "crouch": {
+        "frameCount": 4,
+        "fps": 12,
+        "columns": 4,
+        "cellSize": 61,
+        "sourceAction": "crouch",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "spot_dodge": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 62,
+        "sourceAction": "spot_dodge",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "air_dodge": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 75,
+        "sourceAction": "air_dodge",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "roll_forward": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 83,
+        "sourceAction": "roll_forward",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "hurt": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 75,
+        "sourceAction": "hurt",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "knockback": {
+        "frameCount": 10,
+        "fps": 20,
+        "columns": 10,
+        "cellSize": 93,
+        "sourceAction": "knockback",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "item_pickup": {
+        "frameCount": 4,
+        "fps": 12,
+        "columns": 4,
+        "cellSize": 68,
+        "sourceAction": "item_pickup",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "item_attack": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 74,
+        "sourceAction": "item_attack",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "jab": {
+        "frameCount": 18,
+        "fps": 12,
+        "columns": 18,
+        "cellSize": 84,
+        "sourceAction": "jab",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "forward_tilt": {
+        "frameCount": 10,
+        "fps": 12,
+        "columns": 10,
+        "cellSize": 91,
+        "sourceAction": "forward_tilt",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "neutral_air": {
+        "frameCount": 12,
+        "fps": 12,
+        "columns": 12,
+        "cellSize": 94,
+        "sourceAction": "neutral_air",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "victory": {
+        "frameCount": 4,
+        "fps": 8,
+        "columns": 4,
+        "cellSize": 62,
+        "sourceAction": "victory",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "down_tilt": {
+        "frameCount": 12,
+        "fps": 12,
+        "columns": 12,
+        "cellSize": 97,
+        "sourceAction": "down_tilt",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "forward_air": {
+        "frameCount": 10,
+        "fps": 12,
+        "columns": 10,
+        "cellSize": 92,
+        "sourceAction": "forward_air",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "down_air": {
+        "frameCount": 10,
+        "fps": 12,
+        "columns": 10,
+        "cellSize": 87,
+        "sourceAction": "down_air",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "up_special": {
+        "frameCount": 14,
+        "fps": 12,
+        "columns": 14,
+        "cellSize": 79,
+        "sourceAction": "up_special",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "down_special": {
+        "frameCount": 16,
+        "fps": 12,
+        "columns": 16,
+        "cellSize": 81,
+        "sourceAction": "down_special",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "up_smash": {
+        "frameCount": 14,
+        "fps": 12,
+        "columns": 14,
+        "cellSize": 88,
+        "sourceAction": "up_smash",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "forward_smash": {
+        "frameCount": 15,
+        "fps": 12,
+        "columns": 15,
+        "cellSize": 102,
+        "sourceAction": "forward_smash",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "down_smash": {
+        "frameCount": 14,
+        "fps": 12,
+        "columns": 14,
+        "cellSize": 100,
+        "sourceAction": "down_smash",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "apex": {
+        "frameCount": 4,
+        "fps": 8,
+        "columns": 4,
+        "cellSize": 72,
+        "sourceAction": "apex",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "land": {
+        "frameCount": 5,
+        "fps": 15,
+        "columns": 5,
+        "cellSize": 66,
+        "sourceAction": "land",
+        "coverage": "direct",
+        "productionReady": true
+      }
+    },
+    "hob": {
+      "idle": {
+        "frameCount": 8,
+        "fps": 10,
+        "columns": 8,
+        "cellSize": 57,
+        "sourceAction": "idle",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "run": {
+        "frameCount": 12,
+        "fps": 15,
+        "columns": 12,
+        "cellSize": 84,
+        "sourceAction": "run",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "jump_squat": {
+        "frameCount": 3,
+        "fps": 12,
+        "columns": 3,
+        "cellSize": 66,
+        "sourceAction": "jump_squat",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "jump": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 63,
+        "sourceAction": "jump",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "fall": {
+        "frameCount": 8,
+        "fps": 12,
+        "columns": 8,
+        "cellSize": 69,
+        "sourceAction": "fall",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "fast_fall": {
+        "frameCount": 4,
+        "fps": 12,
+        "columns": 4,
+        "cellSize": 58,
+        "sourceAction": "fast_fall",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "double_jump": {
+        "frameCount": 8,
+        "fps": 15,
+        "columns": 8,
+        "cellSize": 84,
+        "sourceAction": "double_jump",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "crouch": {
+        "frameCount": 4,
+        "fps": 12,
+        "columns": 4,
+        "cellSize": 69,
+        "sourceAction": "crouch",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "spot_dodge": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 61,
+        "sourceAction": "spot_dodge",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "air_dodge": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 86,
+        "sourceAction": "air_dodge",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "roll_forward": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 101,
+        "sourceAction": "roll_forward",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "hurt": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 81,
+        "sourceAction": "hurt",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "knockback": {
+        "frameCount": 10,
+        "fps": 20,
+        "columns": 10,
+        "cellSize": 113,
+        "sourceAction": "knockback",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "item_pickup": {
+        "frameCount": 4,
+        "fps": 12,
+        "columns": 4,
+        "cellSize": 72,
+        "sourceAction": "item_pickup",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "item_attack": {
+        "frameCount": 6,
+        "fps": 12,
+        "columns": 6,
+        "cellSize": 88,
+        "sourceAction": "item_attack",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "jab": {
+        "frameCount": 18,
+        "fps": 12,
+        "columns": 18,
+        "cellSize": 85,
+        "sourceAction": "jab",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "forward_tilt": {
+        "frameCount": 10,
+        "fps": 12,
+        "columns": 10,
+        "cellSize": 87,
+        "sourceAction": "forward_tilt",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "neutral_air": {
+        "frameCount": 12,
+        "fps": 12,
+        "columns": 12,
+        "cellSize": 80,
+        "sourceAction": "neutral_air",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "victory": {
+        "frameCount": 4,
+        "fps": 8,
+        "columns": 4,
+        "cellSize": 65,
+        "sourceAction": "victory",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "down_tilt": {
+        "frameCount": 12,
+        "fps": 12,
+        "columns": 12,
+        "cellSize": 93,
+        "sourceAction": "down_tilt",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "forward_air": {
+        "frameCount": 10,
+        "fps": 12,
+        "columns": 10,
+        "cellSize": 88,
+        "sourceAction": "forward_air",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "down_air": {
+        "frameCount": 10,
+        "fps": 12,
+        "columns": 10,
+        "cellSize": 93,
+        "sourceAction": "down_air",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "up_special": {
+        "frameCount": 14,
+        "fps": 12,
+        "columns": 14,
+        "cellSize": 76,
+        "sourceAction": "up_special",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "down_special": {
+        "frameCount": 16,
+        "fps": 12,
+        "columns": 16,
+        "cellSize": 73,
+        "sourceAction": "down_special",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "up_smash": {
+        "frameCount": 13,
+        "fps": 12,
+        "columns": 13,
+        "cellSize": 87,
+        "sourceAction": "up_smash",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "forward_smash": {
+        "frameCount": 12,
+        "fps": 12,
+        "columns": 12,
+        "cellSize": 79,
+        "sourceAction": "forward_smash",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "down_smash": {
+        "frameCount": 13,
+        "fps": 12,
+        "columns": 13,
+        "cellSize": 67,
+        "sourceAction": "down_smash",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "apex": {
+        "frameCount": 4,
+        "fps": 8,
+        "columns": 4,
+        "cellSize": 62,
+        "sourceAction": "apex",
+        "coverage": "direct",
+        "productionReady": true
+      },
+      "land": {
+        "frameCount": 5,
+        "fps": 15,
+        "columns": 5,
+        "cellSize": 71,
+        "sourceAction": "land",
+        "coverage": "direct",
+        "productionReady": true
+      }
+    }
+  }
+}

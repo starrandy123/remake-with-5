@@ -1,0 +1,2194 @@
+{
+ "_doc": "Knockoff Isle VFX as DATA (DESIGN sections 3, 12, 13). Sizes are in H (88 units) unless said; times in SIM FRAMES (60 per second); colours are palette names or #hex. 'victim' resolves to that fighter's main colour; 'damage' to the damage-ramp colour. Round 4B wrote the signatures, the smoke trail, the crescent swoosh and the KO burst through scripts/build_vfx_r4.mjs; vfx.ts does not change per move.",
+ "palette": {
+  "TEAL": "#1FA39A",
+  "CREAM": "#F2E6C9",
+  "RUST": "#D2582C",
+  "NAVY": "#23304D",
+  "SUN": "#F5C13D",
+  "PLUM": "#6A3A6B",
+  "INK": "#141018",
+  "WHITE": "#FFFFFF"
+ },
+ "fighterColors": {
+  "wren": "#1FA39A",
+  "hob": "#D2582C"
+ },
+ "effects": {
+  "spark_light": {
+   "parts": [
+    {
+     "shape": "streaks",
+     "life": 4,
+     "count": 3,
+     "color": "WHITE",
+     "edge": "INK",
+     "length": [
+      0.3,
+      0.62
+     ],
+     "from": 0.16,
+     "width": 3,
+     "spreadDeg": 70
+    },
+    {
+     "shape": "star",
+     "life": 4,
+     "points": 6,
+     "color": "WHITE",
+     "edge": "INK",
+     "size": [
+      0.2,
+      0.46
+     ],
+     "inner": 0.42,
+     "alpha": [
+      1,
+      0.2
+     ]
+    }
+   ]
+  },
+  "spark_heavy": {
+   "parts": [
+    {
+     "shape": "streaks",
+     "life": 6,
+     "count": 5,
+     "color": "WHITE",
+     "edge": "INK",
+     "length": [
+      0.45,
+      1
+     ],
+     "from": 0.22,
+     "width": 4,
+     "spreadDeg": 110
+    },
+    {
+     "shape": "star",
+     "life": 6,
+     "points": 8,
+     "color": "WHITE",
+     "edge": "INK",
+     "size": [
+      0.36,
+      0.95
+     ],
+     "inner": 0.45,
+     "alpha": [
+      1,
+      0.2
+     ]
+    },
+    {
+     "shape": "star",
+     "life": 6,
+     "points": 8,
+     "color": "SUN",
+     "size": [
+      0.2,
+      0.55
+     ],
+     "inner": 0.5,
+     "alpha": [
+      1,
+      0.4
+     ],
+     "noEdge": true
+    }
+   ]
+  },
+  "ko_burst": {
+   "parts": [
+    {
+     "shape": "flash",
+     "life": 2,
+     "color": "WHITE",
+     "size": [
+      1.5,
+      1.5
+     ],
+     "alpha": [
+      1,
+      1
+     ],
+     "screenEdge": true
+    },
+    {
+     "shape": "ring",
+     "life": 30,
+     "color": "victim",
+     "edge": "INK",
+     "size": [
+      0.3,
+      3.4
+     ],
+     "width": 16,
+     "alpha": [
+      1,
+      0
+     ],
+     "atBody": true,
+     "screenEdge": true,
+     "fill": 0.4
+    },
+    {
+     "shape": "ring",
+     "life": 22,
+     "delay": 2,
+     "color": "WHITE",
+     "size": [
+      0.2,
+      2.2
+     ],
+     "width": 9,
+     "alpha": [
+      1,
+      0
+     ],
+     "atBody": true,
+     "screenEdge": true,
+     "edge": "INK"
+    },
+    {
+     "shape": "rays",
+     "life": 30,
+     "count": 11,
+     "color": "victim",
+     "edge": "INK",
+     "length": [
+      1.2,
+      5.5
+     ],
+     "from": 0.5,
+     "width": 14,
+     "spreadDeg": 130,
+     "alpha": [
+      1,
+      0
+     ],
+     "screenEdge": true
+    },
+    {
+     "shape": "rays",
+     "life": 24,
+     "count": 7,
+     "color": "WHITE",
+     "length": [
+      1,
+      4.2
+     ],
+     "from": 0.6,
+     "width": 7,
+     "spreadDeg": 100,
+     "alpha": [
+      1,
+      0
+     ],
+     "screenEdge": true,
+     "edge": "INK"
+    }
+   ]
+  },
+  "plant_ring": {
+   "parts": [
+    {
+     "shape": "ring",
+     "life": 24,
+     "color": "SUN",
+     "size": [
+      0.25,
+      2
+     ],
+     "width": 10,
+     "alpha": [
+      1,
+      0
+     ],
+     "flat": 0.3,
+     "edge": "INK"
+    },
+    {
+     "shape": "ring",
+     "life": 20,
+     "delay": 3,
+     "color": "CREAM",
+     "size": [
+      0.15,
+      1.3
+     ],
+     "width": 7,
+     "alpha": [
+      0.9,
+      0
+     ],
+     "flat": 0.3,
+     "edge": "INK"
+    }
+   ]
+  },
+  "pickup_ring": {
+   "parts": [
+    {
+     "shape": "ring",
+     "life": 14,
+     "color": "CREAM",
+     "size": [
+      0.2,
+      1
+     ],
+     "width": 8,
+     "alpha": [
+      1,
+      0
+     ],
+     "flat": 0.35,
+     "edge": "INK"
+    },
+    {
+     "shape": "ring",
+     "life": 12,
+     "delay": 2,
+     "color": "SUN",
+     "size": [
+      0.1,
+      0.7
+     ],
+     "width": 7,
+     "alpha": [
+      0.9,
+      0
+     ],
+     "flat": 0.35,
+     "edge": "INK"
+    }
+   ]
+  },
+  "air_jump_ring": {
+   "parts": [
+    {
+     "shape": "ring",
+     "life": 12,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.12,
+      0.7
+     ],
+     "width": 8,
+     "alpha": [
+      1,
+      0
+     ],
+     "flat": 0.3
+    }
+   ]
+  },
+  "spot_dodge_ring": {
+   "parts": [
+    {
+     "shape": "ring",
+     "life": 6,
+     "color": "CREAM",
+     "size": [
+      0.55,
+      0.85
+     ],
+     "width": 8,
+     "alpha": [
+      1,
+      0.1
+     ],
+     "flat": 1.6,
+     "atBody": true,
+     "edge": "INK"
+    }
+   ]
+  },
+  "land_dust": {
+   "parts": [
+    {
+     "shape": "puff",
+     "life": 14,
+     "count": 4,
+     "color": "CREAM",
+     "size": [
+      0.12,
+      0.3
+     ],
+     "alpha": [
+      0.7,
+      0
+     ],
+     "speed": [
+      0.01,
+      0.025
+     ],
+     "spreadDeg": 180,
+     "flatSpread": true,
+     "rise": 0.004
+    }
+   ]
+  },
+  "impact_frame": {
+   "parts": [
+    {
+     "shape": "dim",
+     "life": 2,
+     "dim": 0.3
+    }
+   ]
+  },
+  "glint_sun": {
+   "parts": [
+    {
+     "shape": "star",
+     "life": 8,
+     "points": 4,
+     "inner": 0.18,
+     "color": "SUN",
+     "edge": "INK",
+     "size": [
+      0.12,
+      0.55
+     ],
+     "alpha": [
+      1,
+      0
+     ]
+    },
+    {
+     "shape": "streaks",
+     "life": 8,
+     "count": 4,
+     "color": "CREAM",
+     "edge": "INK",
+     "length": [
+      0.35,
+      0.5
+     ],
+     "from": 0.5,
+     "width": 7,
+     "spreadDeg": 150,
+     "inward": true,
+     "alpha": [
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "gale_wind": {
+   "parts": [
+    {
+     "shape": "speedlines",
+     "life": 10,
+     "count": 4,
+     "color": "CREAM",
+     "edge": "SUN",
+     "length": [
+      0.7,
+      1.5
+     ],
+     "width": 3,
+     "ahead": true,
+     "follow": true,
+     "dx": 0.5
+    }
+   ]
+  },
+  "gale_scarf": {
+   "parts": [
+    {
+     "shape": "speedlines",
+     "life": 10,
+     "count": 3,
+     "color": "SUN",
+     "edge": "INK",
+     "length": [
+      0.5,
+      1.1
+     ],
+     "width": 4,
+     "follow": true,
+     "dy": 0.25
+    }
+   ]
+  },
+  "gale_hit": {
+   "parts": [
+    {
+     "shape": "cross",
+     "life": 8,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.35,
+      0.95
+     ],
+     "width": 7,
+     "alpha": [
+      1,
+      0.2
+     ]
+    },
+    {
+     "shape": "streaks",
+     "life": 8,
+     "count": 8,
+     "color": "SUN",
+     "edge": "INK",
+     "length": [
+      0.3,
+      0.8
+     ],
+     "from": 0.2,
+     "width": 7,
+     "spreadDeg": 170
+    }
+   ]
+  },
+  "sunburst_impact": {
+   "parts": [
+    {
+     "shape": "ring",
+     "life": 12,
+     "color": "SUN",
+     "edge": "INK",
+     "size": [
+      0.1,
+      2.5
+     ],
+     "width": 14,
+     "alpha": [
+      1,
+      0
+     ],
+     "atBody": true
+    },
+    {
+     "shape": "ring",
+     "life": 10,
+     "delay": 2,
+     "color": "CREAM",
+     "size": [
+      0.1,
+      1.7
+     ],
+     "width": 7,
+     "alpha": [
+      0.9,
+      0
+     ],
+     "atBody": true,
+     "edge": "INK"
+    },
+    {
+     "shape": "puff",
+     "life": 16,
+     "count": 8,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.1,
+      0.26
+     ],
+     "alpha": [
+      0.8,
+      0
+     ],
+     "speed": [
+      0.012,
+      0.03
+     ],
+     "spreadDeg": 180,
+     "flatSpread": true,
+     "rise": 0.004
+    },
+    {
+     "shape": "chunk",
+     "life": 22,
+     "count": 4,
+     "color": "RUST",
+     "edge": "INK",
+     "size": [
+      0.07,
+      0.14
+     ],
+     "speed": [
+      0.03,
+      0.07
+     ],
+     "gravity": 0.004,
+     "alpha": [
+      1,
+      0.2
+     ],
+     "width": 2
+    },
+    {
+     "shape": "shake",
+     "life": 10,
+     "px": 4
+    }
+   ]
+  },
+  "rust_embers": {
+   "parts": [
+    {
+     "shape": "puff",
+     "life": 20,
+     "count": 6,
+     "color": "SUN",
+     "edge": "RUST",
+     "size": [
+      0.07,
+      0.02
+     ],
+     "alpha": [
+      1,
+      0
+     ],
+     "speed": [
+      0.004,
+      0.012
+     ],
+     "rise": 0.01,
+     "jitter": 0.3
+    }
+   ]
+  },
+  "rust_hit": {
+   "parts": [
+    {
+     "shape": "star",
+     "life": 9,
+     "points": 8,
+     "inner": 0.4,
+     "color": "INK",
+     "edge": "RUST",
+     "size": [
+      0.4,
+      1.15
+     ],
+     "alpha": [
+      1,
+      0.2
+     ],
+     "width": 4
+    },
+    {
+     "shape": "streaks",
+     "life": 8,
+     "count": 7,
+     "color": "RUST",
+     "edge": "INK",
+     "length": [
+      0.4,
+      0.9
+     ],
+     "from": 0.25,
+     "width": 8,
+     "spreadDeg": 170
+    }
+   ]
+  },
+  "gb_impact": {
+   "parts": [
+    {
+     "shape": "decal",
+     "life": 60,
+     "color": "RUST",
+     "size": [
+      2.6,
+      2.6
+     ],
+     "width": 5,
+     "hold": 0.55,
+     "alpha": [
+      1,
+      1
+     ]
+    },
+    {
+     "shape": "shock",
+     "life": 16,
+     "color": "CREAM",
+     "edge": "INK",
+     "length": [
+      0.3,
+      3
+     ],
+     "size": [
+      0,
+      1.2
+     ],
+     "height": 0.22,
+     "width": 7,
+     "alpha": [
+      1,
+      0
+     ]
+    },
+    {
+     "shape": "chunk",
+     "life": 30,
+     "count": 6,
+     "color": "RUST",
+     "edge": "INK",
+     "size": [
+      0.1,
+      0.2
+     ],
+     "speed": [
+      0.04,
+      0.09
+     ],
+     "gravity": 0.004,
+     "alpha": [
+      1,
+      0.2
+     ],
+     "width": 2
+    },
+    {
+     "shape": "puff",
+     "life": 18,
+     "count": 8,
+     "color": "CREAM",
+     "size": [
+      0.12,
+      0.3
+     ],
+     "alpha": [
+      0.8,
+      0
+     ],
+     "speed": [
+      0.012,
+      0.03
+     ],
+     "spreadDeg": 180,
+     "flatSpread": true,
+     "rise": 0.004
+    },
+    {
+     "shape": "flash",
+     "life": 3,
+     "color": "WHITE",
+     "size": [
+      0.7,
+      1.5
+     ],
+     "alpha": [
+      1,
+      0
+     ]
+    },
+    {
+     "shape": "shake",
+     "life": 10,
+     "px": 6
+    }
+   ]
+  },
+  "shock_rust": {
+   "parts": [
+    {
+     "shape": "shock",
+     "life": 14,
+     "color": "RUST",
+     "edge": "INK",
+     "length": [
+      0.3,
+      2.6
+     ],
+     "size": [
+      0,
+      1.1
+     ],
+     "height": 0.2,
+     "width": 7,
+     "alpha": [
+      1,
+      0
+     ]
+    },
+    {
+     "shape": "puff",
+     "life": 14,
+     "count": 6,
+     "color": "CREAM",
+     "size": [
+      0.1,
+      0.24
+     ],
+     "alpha": [
+      0.8,
+      0
+     ],
+     "speed": [
+      0.012,
+      0.03
+     ],
+     "spreadDeg": 180,
+     "flatSpread": true,
+     "rise": 0.003
+    },
+    {
+     "shape": "chunk",
+     "life": 20,
+     "count": 4,
+     "color": "RUST",
+     "edge": "INK",
+     "size": [
+      0.07,
+      0.13
+     ],
+     "speed": [
+      0.03,
+      0.06
+     ],
+     "gravity": 0.004,
+     "alpha": [
+      1,
+      0.2
+     ],
+     "width": 2
+    }
+   ]
+  },
+  "stomp_shock": {
+   "parts": [
+    {
+     "shape": "shock",
+     "life": 18,
+     "color": "CREAM",
+     "edge": "INK",
+     "length": [
+      0.4,
+      4.4
+     ],
+     "size": [
+      0,
+      1.5
+     ],
+     "height": 0.3,
+     "width": 8,
+     "alpha": [
+      1,
+      0
+     ]
+    },
+    {
+     "shape": "ring",
+     "life": 16,
+     "color": "SUN",
+     "edge": "INK",
+     "size": [
+      0.2,
+      2.8
+     ],
+     "width": 12,
+     "alpha": [
+      1,
+      0
+     ],
+     "flat": 0.25
+    },
+    {
+     "shape": "puff",
+     "life": 20,
+     "count": 10,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.12,
+      0.32
+     ],
+     "alpha": [
+      0.8,
+      0
+     ],
+     "speed": [
+      0.012,
+      0.035
+     ],
+     "spreadDeg": 180,
+     "flatSpread": true,
+     "rise": 0.004
+    },
+    {
+     "shape": "chunk",
+     "life": 24,
+     "count": 5,
+     "color": "RUST",
+     "edge": "INK",
+     "size": [
+      0.08,
+      0.16
+     ],
+     "speed": [
+      0.03,
+      0.07
+     ],
+     "gravity": 0.004,
+     "alpha": [
+      1,
+      0.2
+     ],
+     "width": 2
+    }
+   ]
+  },
+  "tumble_slam": {
+   "parts": [
+    {
+     "shape": "shock",
+     "life": 12,
+     "color": "RUST",
+     "edge": "INK",
+     "length": [
+      0.3,
+      1.8
+     ],
+     "size": [
+      0,
+      0.9
+     ],
+     "height": 0.17,
+     "width": 7,
+     "alpha": [
+      1,
+      0
+     ]
+    },
+    {
+     "shape": "puff",
+     "life": 14,
+     "count": 6,
+     "color": "CREAM",
+     "size": [
+      0.1,
+      0.24
+     ],
+     "alpha": [
+      0.8,
+      0
+     ],
+     "speed": [
+      0.012,
+      0.03
+     ],
+     "spreadDeg": 180,
+     "flatSpread": true,
+     "rise": 0.003
+    }
+   ]
+  },
+  "whirl_ring": {
+   "parts": [
+    {
+     "shape": "ring",
+     "life": 12,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.2,
+      1.6
+     ],
+     "width": 8,
+     "alpha": [
+      1,
+      0
+     ],
+     "flat": 0.28
+    }
+   ]
+  },
+  "updraft_lines": {
+   "parts": [
+    {
+     "shape": "speedlines",
+     "life": 10,
+     "count": 4,
+     "color": "CREAM",
+     "edge": "SUN",
+     "length": [
+      0.6,
+      1.2
+     ],
+     "width": 3,
+     "vertical": true,
+     "follow": true
+    }
+   ]
+  },
+  "sky_streaks": {
+   "parts": [
+    {
+     "shape": "speedlines",
+     "life": 12,
+     "count": 5,
+     "color": "RUST",
+     "edge": "INK",
+     "length": [
+      0.8,
+      1.6
+     ],
+     "width": 4,
+     "vertical": true,
+     "follow": true
+    }
+   ]
+  },
+  "punch_wave": {
+   "parts": [
+    {
+     "shape": "ring",
+     "life": 9,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.1,
+      1.1
+     ],
+     "width": 10,
+     "alpha": [
+      1,
+      0
+     ],
+     "atBody": true
+    },
+    {
+     "shape": "speedlines",
+     "life": 9,
+     "count": 4,
+     "color": "CREAM",
+     "edge": "INK",
+     "length": [
+      0.5,
+      1
+     ],
+     "width": 3,
+     "follow": true
+    }
+   ]
+  },
+  "charge_lines": {
+   "parts": [
+    {
+     "shape": "speedlines",
+     "life": 12,
+     "count": 6,
+     "color": "CREAM",
+     "edge": "INK",
+     "length": [
+      0.7,
+      1.5
+     ],
+     "width": 3,
+     "follow": true
+    }
+   ]
+  },
+  "charge_dust": {
+   "parts": [
+    {
+     "shape": "puff",
+     "life": 16,
+     "count": 5,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.12,
+      0.3
+     ],
+     "alpha": [
+      0.85,
+      0
+     ],
+     "speed": [
+      0.008,
+      0.024
+     ],
+     "spreadDeg": 180,
+     "flatSpread": true,
+     "rise": 0.004
+    }
+   ]
+  },
+  "cream_slash": {
+   "parts": [
+    {
+     "shape": "cross",
+     "life": 8,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.3,
+      0.8
+     ],
+     "width": 7,
+     "alpha": [
+      1,
+      0.2
+     ]
+    }
+   ]
+  },
+  "sun_pop": {
+   "parts": [
+    {
+     "shape": "star",
+     "life": 8,
+     "points": 6,
+     "inner": 0.45,
+     "color": "SUN",
+     "edge": "INK",
+     "size": [
+      0.3,
+      0.9
+     ],
+     "alpha": [
+      1,
+      0.2
+     ],
+     "width": 3
+    },
+    {
+     "shape": "ring",
+     "life": 9,
+     "color": "CREAM",
+     "size": [
+      0.1,
+      0.9
+     ],
+     "width": 7,
+     "alpha": [
+      1,
+      0
+     ],
+     "atBody": true,
+     "edge": "INK"
+    }
+   ]
+  },
+  "rise_lines": {
+   "parts": [
+    {
+     "shape": "speedlines",
+     "life": 10,
+     "count": 4,
+     "color": "CREAM",
+     "edge": "INK",
+     "length": [
+      0.6,
+      1.3
+     ],
+     "width": 3,
+     "vertical": true,
+     "follow": true
+    }
+   ]
+  },
+  "pound_lines": {
+   "parts": [
+    {
+     "shape": "speedlines",
+     "life": 8,
+     "count": 4,
+     "color": "CREAM",
+     "edge": "INK",
+     "length": [
+      0.7,
+      1.4
+     ],
+     "width": 3,
+     "vertical": true,
+     "follow": true
+    }
+   ]
+  },
+  "pound_dust": {
+   "parts": [
+    {
+     "shape": "ring",
+     "life": 16,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.2,
+      1.7
+     ],
+     "width": 10,
+     "alpha": [
+      1,
+      0
+     ],
+     "flat": 0.25
+    },
+    {
+     "shape": "puff",
+     "life": 16,
+     "count": 6,
+     "color": "CREAM",
+     "size": [
+      0.1,
+      0.26
+     ],
+     "alpha": [
+      0.8,
+      0
+     ],
+     "speed": [
+      0.01,
+      0.028
+     ],
+     "spreadDeg": 180,
+     "flatSpread": true,
+     "rise": 0.004
+    }
+   ]
+  },
+  "pound_shock": {
+   "parts": [
+    {
+     "shape": "shock",
+     "life": 12,
+     "color": "RUST",
+     "edge": "INK",
+     "length": [
+      0.3,
+      1.9
+     ],
+     "size": [
+      0,
+      0.9
+     ],
+     "height": 0.17,
+     "width": 7,
+     "alpha": [
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "chase_ring": {
+   "parts": [
+    {
+     "shape": "ring",
+     "life": 9,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.25,
+      0.95
+     ],
+     "width": 8,
+     "alpha": [
+      1,
+      0
+     ],
+     "flat": 0.5
+    }
+   ]
+  },
+  "granted_ring": {
+   "parts": [
+    {
+     "shape": "ring",
+     "life": 10,
+     "color": "SUN",
+     "edge": "INK",
+     "size": [
+      0.1,
+      0.6
+     ],
+     "width": 8,
+     "alpha": [
+      1,
+      0
+     ],
+     "flat": 0.3
+    },
+    {
+     "shape": "star",
+     "life": 8,
+     "points": 4,
+     "inner": 0.2,
+     "color": "SUN",
+     "edge": "INK",
+     "size": [
+      0.1,
+      0.4
+     ],
+     "alpha": [
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "dash_jump_dust": {
+   "parts": [
+    {
+     "shape": "puff",
+     "life": 12,
+     "count": 5,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.1,
+      0.24
+     ],
+     "alpha": [
+      0.8,
+      0
+     ],
+     "speed": [
+      0.01,
+      0.026
+     ],
+     "spreadDeg": 180,
+     "flatSpread": true,
+     "rise": 0.003
+    },
+    {
+     "shape": "speedlines",
+     "life": 8,
+     "count": 3,
+     "color": "CREAM",
+     "edge": "INK",
+     "length": [
+      0.5,
+      0.9
+     ],
+     "width": 3
+    }
+   ]
+  },
+  "recovery_launch": {
+   "parts": [
+    {
+     "shape": "ring",
+     "life": 12,
+     "color": "CREAM",
+     "edge": "INK",
+     "size": [
+      0.15,
+      1
+     ],
+     "width": 8,
+     "alpha": [
+      1,
+      0
+     ],
+     "flat": 0.3
+    },
+    {
+     "shape": "speedlines",
+     "life": 10,
+     "count": 4,
+     "color": "CREAM",
+     "edge": "INK",
+     "length": [
+      0.5,
+      1.1
+     ],
+     "width": 3,
+     "vertical": true,
+     "follow": true
+    }
+   ]
+  },
+  "recovery_puff": {
+   "parts": [
+    {
+     "shape": "puff",
+     "life": 12,
+     "count": 3,
+     "color": "CREAM",
+     "size": [
+      0.08,
+      0.18
+     ],
+     "alpha": [
+      0.7,
+      0
+     ],
+     "speed": [
+      0.006,
+      0.014
+     ],
+     "rise": 0.003
+    }
+   ]
+  }
+ },
+ "events": [
+  {
+   "type": "hit",
+   "when": {
+    "minDamage": 0,
+    "maxDamage": 9.99,
+    "source": [
+     "melee",
+     "projectile",
+     "throw"
+    ]
+   },
+   "effect": "spark_light",
+   "at": "target"
+  },
+  {
+   "type": "hit",
+   "when": {
+    "minDamage": 10
+   },
+   "effect": "spark_heavy",
+   "at": "target"
+  },
+  {
+   "type": "ko",
+   "effect": "ko_burst",
+   "at": "ko"
+  },
+  {
+   "type": "weapon-land",
+   "effect": "plant_ring",
+   "at": "event"
+  },
+  {
+   "type": "weapon-pickup",
+   "effect": "pickup_ring",
+   "at": "event"
+  },
+  {
+   "type": "air-jump-puff",
+   "effect": "air_jump_ring",
+   "at": "feet"
+  },
+  {
+   "type": "land",
+   "when": {
+    "minImpact": 5
+   },
+   "effect": "land_dust",
+   "at": "feet"
+  },
+  {
+   "type": "pound-land",
+   "effect": "pound_dust",
+   "at": "feet"
+  },
+  {
+   "type": "pound-land",
+   "when": {
+    "weapon": [
+     "mallet"
+    ]
+   },
+   "effect": "pound_shock",
+   "at": "feet"
+  },
+  {
+   "type": "chase-dodge",
+   "effect": "chase_ring",
+   "at": "feet"
+  },
+  {
+   "type": "air-jump-granted",
+   "effect": "granted_ring",
+   "at": "feet"
+  },
+  {
+   "type": "dash-jump",
+   "effect": "dash_jump_dust",
+   "at": "feet"
+  },
+  {
+   "type": "recovery",
+   "when": {
+    "spent": false
+   },
+   "effect": "recovery_launch",
+   "at": "feet"
+  },
+  {
+   "type": "recovery",
+   "when": {
+    "spent": true
+   },
+   "effect": "recovery_puff",
+   "at": "feet"
+  }
+ ],
+ "trails": {
+  "minSpeedHPerFrame": 0.3,
+  "lifeFrames": 18,
+  "widthH": 0.35,
+  "alpha": 0.9,
+  "tiers": [
+   {
+    "minPercent": 0,
+    "color": "CREAM",
+    "edge": "NAVY"
+   },
+   {
+    "minPercent": 50,
+    "color": "SUN",
+    "edge": "RUST"
+   },
+   {
+    "minPercent": 100,
+    "color": "RUST",
+    "edge": "INK"
+   },
+   {
+    "minPercent": 150,
+    "color": "PLUM",
+    "edge": "INK"
+   },
+   {
+    "minPercent": 250,
+    "color": "NAVY",
+    "edge": "INK"
+   }
+  ]
+ },
+ "dodge": {
+  "spotRing": "spot_dodge_ring",
+  "ringFrames": 6,
+  "ghostAlpha": 0.5,
+  "afterImages": 3,
+  "afterImageEveryFrames": 2,
+  "afterImageAlpha": [
+   0.45,
+   0.3,
+   0.15
+  ]
+ },
+ "swoosh": {
+  "fadeFrames": 6,
+  "fadeInFrames": 4,
+  "tipExtension": 2.1,
+  "width": 0.45,
+  "weapons": {
+   "cleaver": {
+    "color": "CREAM",
+    "edge": "INK"
+   },
+   "mallet": {
+    "color": "RUST",
+    "edge": "INK"
+   }
+  },
+  "unarmed": {
+   "color": "CREAM",
+   "edge": "INK",
+   "widthH": 0.2,
+   "fadeFrames": 4,
+   "tipExtension": 1
+  }
+ },
+ "timelines": {
+  "wren-cleaver:up_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "updraft_lines",
+    "at": "feet",
+    "offset": -2,
+    "every": 2,
+    "until": 8
+   }
+  ],
+  "wren-cleaver:forward_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "gale_wind",
+    "at": "front",
+    "offset": -1
+   },
+   {
+    "on": "startup",
+    "effect": "gale_scarf",
+    "at": "body",
+    "offset": -1,
+    "every": 2,
+    "until": 7
+   }
+  ],
+  "wren-cleaver:down_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "whirl_ring",
+    "at": "feet"
+   }
+  ],
+  "hob-cleaver:up_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "rust_embers",
+    "at": "tip"
+   }
+  ],
+  "hob-cleaver:forward_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "rust_embers",
+    "at": "tip",
+    "every": 2,
+    "until": 6
+   }
+  ],
+  "hob-cleaver:down_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "shock_rust",
+    "at": "ground-tip"
+   }
+  ],
+  "wren-mallet:up_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   }
+  ],
+  "wren-mallet:forward_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "sunburst_impact",
+    "at": "ground-tip"
+   }
+  ],
+  "wren-mallet:down_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "end",
+    "effect": "tumble_slam",
+    "at": "ground-tip"
+   }
+  ],
+  "hob-mallet:up_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "sky_streaks",
+    "at": "feet",
+    "offset": -1
+   }
+  ],
+  "hob-mallet:forward_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "gb_impact",
+    "at": "ground-tip"
+   }
+  ],
+  "hob-mallet:down_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "shock_rust",
+    "at": "feet"
+   }
+  ],
+  "wren:up_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   }
+  ],
+  "wren:forward_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   }
+  ],
+  "wren:down_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "whirl_ring",
+    "at": "feet"
+   }
+  ],
+  "hob:up_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "punch_wave",
+    "at": "tip"
+   }
+  ],
+  "hob:forward_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "charge_lines",
+    "at": "body",
+    "offset": -4,
+    "every": 3,
+    "until": 9
+   },
+   {
+    "on": "startup",
+    "effect": "charge_dust",
+    "at": "feet",
+    "offset": -4,
+    "every": 3,
+    "until": 9
+   }
+  ],
+  "hob:down_smash": [
+   {
+    "on": "start",
+    "effect": "glint_sun",
+    "at": "tip"
+   },
+   {
+    "on": "startup",
+    "effect": "stomp_shock",
+    "at": "feet"
+   }
+  ],
+  "wren:up_special": [
+   {
+    "on": "start",
+    "effect": "rise_lines",
+    "at": "body",
+    "offset": 3,
+    "every": 3,
+    "until": 30
+   }
+  ],
+  "wren:down_special": [
+   {
+    "on": "start",
+    "effect": "pound_lines",
+    "at": "body",
+    "offset": 2,
+    "every": 3,
+    "until": 40
+   }
+  ],
+  "wren-cleaver:up_special": [
+   {
+    "on": "start",
+    "effect": "rise_lines",
+    "at": "body",
+    "offset": 3,
+    "every": 3,
+    "until": 30
+   }
+  ],
+  "wren-cleaver:down_special": [
+   {
+    "on": "start",
+    "effect": "pound_lines",
+    "at": "body",
+    "offset": 2,
+    "every": 3,
+    "until": 40
+   }
+  ],
+  "wren-mallet:up_special": [
+   {
+    "on": "start",
+    "effect": "rise_lines",
+    "at": "body",
+    "offset": 3,
+    "every": 3,
+    "until": 30
+   }
+  ],
+  "wren-mallet:down_special": [
+   {
+    "on": "start",
+    "effect": "pound_lines",
+    "at": "body",
+    "offset": 2,
+    "every": 3,
+    "until": 40
+   }
+  ],
+  "hob:up_special": [
+   {
+    "on": "start",
+    "effect": "rise_lines",
+    "at": "body",
+    "offset": 3,
+    "every": 3,
+    "until": 30
+   }
+  ],
+  "hob:down_special": [
+   {
+    "on": "start",
+    "effect": "pound_lines",
+    "at": "body",
+    "offset": 2,
+    "every": 3,
+    "until": 40
+   }
+  ],
+  "hob-cleaver:up_special": [
+   {
+    "on": "start",
+    "effect": "rise_lines",
+    "at": "body",
+    "offset": 3,
+    "every": 3,
+    "until": 30
+   }
+  ],
+  "hob-cleaver:down_special": [
+   {
+    "on": "start",
+    "effect": "pound_lines",
+    "at": "body",
+    "offset": 2,
+    "every": 3,
+    "until": 40
+   }
+  ],
+  "hob-mallet:up_special": [
+   {
+    "on": "start",
+    "effect": "rise_lines",
+    "at": "body",
+    "offset": 3,
+    "every": 3,
+    "until": 30
+   }
+  ],
+  "hob-mallet:down_special": [
+   {
+    "on": "start",
+    "effect": "pound_lines",
+    "at": "body",
+    "offset": 2,
+    "every": 3,
+    "until": 40
+   }
+  ]
+ },
+ "screen": {
+  "impactFrame": {
+   "dim": 0.3,
+   "frames": 2,
+   "minPercent": 150
+  }
+ },
+ "signatures": {
+  "wren-cleaver:up_smash": {
+   "name": "UPDRAFT",
+   "swoosh": {
+    "widthH": 0.48,
+    "fade": 8,
+    "edge": "SUN"
+   },
+   "hit": "cream_slash"
+  },
+  "wren-cleaver:forward_smash": {
+   "name": "GALE CUT",
+   "swoosh": {
+    "widthH": 0.53,
+    "fade": 8,
+    "edge": "SUN"
+   },
+   "hit": "gale_hit"
+  },
+  "wren-cleaver:down_smash": {
+   "name": "WHIRL",
+   "swoosh": {
+    "widthH": 0.58,
+    "fade": 10,
+    "edge": "SUN"
+   },
+   "hit": "cream_slash"
+  },
+  "hob-cleaver:up_smash": {
+   "name": "OVERHEAD CHOP",
+   "swoosh": {
+    "widthH": 0.53,
+    "fade": 9,
+    "color": "RUST",
+    "edge": "INK",
+    "inner": "CREAM"
+   },
+   "hit": "rust_hit"
+  },
+  "hob-cleaver:forward_smash": {
+   "name": "RUST CLEAVE",
+   "swoosh": {
+    "widthH": 0.58,
+    "fade": 9,
+    "color": "RUST",
+    "edge": "INK",
+    "inner": "CREAM"
+   },
+   "hit": "rust_hit"
+  },
+  "hob-cleaver:down_smash": {
+   "name": "RIFT",
+   "swoosh": {
+    "widthH": 0.48,
+    "fade": 9,
+    "color": "RUST",
+    "edge": "INK",
+    "inner": "CREAM"
+   },
+   "hit": "rust_hit"
+  },
+  "wren-mallet:up_smash": {
+   "name": "PINWHEEL",
+   "swoosh": {
+    "widthH": 0.48,
+    "fade": 10,
+    "edge": "SUN"
+   },
+   "hit": "sun_pop"
+  },
+  "wren-mallet:forward_smash": {
+   "name": "SUNBURST",
+   "swoosh": {
+    "widthH": 0.48,
+    "fade": 9,
+    "edge": "SUN"
+   },
+   "hit": "sun_pop"
+  },
+  "wren-mallet:down_smash": {
+   "name": "TUMBLE SMASH",
+   "swoosh": {
+    "widthH": 0.48,
+    "fade": 10,
+    "edge": "SUN"
+   },
+   "hit": "sun_pop"
+  },
+  "hob-mallet:up_smash": {
+   "name": "SKYBREAKER",
+   "swoosh": {
+    "widthH": 0.62,
+    "fade": 10,
+    "inner": "CREAM"
+   },
+   "hit": "rust_hit"
+  },
+  "hob-mallet:forward_smash": {
+   "name": "GROUNDBREAKER",
+   "swoosh": {
+    "widthH": 0.62,
+    "fade": 10,
+    "inner": "CREAM"
+   },
+   "hit": "rust_hit"
+  },
+  "hob-mallet:down_smash": {
+   "name": "QUAKE SPIN",
+   "swoosh": {
+    "widthH": 0.58,
+    "fade": 10,
+    "inner": "CREAM"
+   },
+   "hit": "rust_hit"
+  },
+  "wren:up_smash": {
+   "name": "BACKFLIP KICK",
+   "swoosh": {
+    "widthH": 0.48,
+    "fade": 7,
+    "fan": [
+     -12,
+     -24
+    ]
+   },
+   "hit": "cream_slash"
+  },
+  "wren:forward_smash": {
+   "name": "SPINNING HOOK KICK",
+   "swoosh": {
+    "widthH": 0.48,
+    "fade": 7,
+    "fan": [
+     -12,
+     -24
+    ]
+   },
+   "hit": "cream_slash"
+  },
+  "wren:down_smash": {
+   "name": "BREAKDANCE SPIN",
+   "swoosh": {
+    "widthH": 0.45,
+    "fade": 8,
+    "fan": [
+     14,
+     28
+    ]
+   },
+   "hit": "cream_slash"
+  },
+  "hob:up_smash": {
+   "name": "RISING UPPERCUT",
+   "swoosh": {
+    "widthH": 0.54,
+    "fade": 7
+   },
+   "hit": "sun_pop"
+  },
+  "hob:forward_smash": {
+   "name": "SHOULDER CHARGE",
+   "swoosh": {
+    "widthH": 0.54,
+    "fade": 8
+   },
+   "hit": "sun_pop"
+  },
+  "hob:down_smash": {
+   "name": "STOMP",
+   "swoosh": {
+    "widthH": 0.48,
+    "fade": 7
+   },
+   "hit": "sun_pop"
+  },
+  "wren:up_special": {
+   "name": "RECOVERY",
+   "swoosh": {
+    "widthH": 0.42,
+    "fade": 8
+   },
+   "impact": false
+  },
+  "wren:down_special": {
+   "name": "GROUND POUND",
+   "swoosh": {
+    "widthH": 0.35,
+    "fade": 8
+   },
+   "impact": false
+  },
+  "wren-cleaver:up_special": {
+   "name": "RECOVERY",
+   "swoosh": {
+    "widthH": 0.54,
+    "fade": 8,
+    "edge": "SUN"
+   },
+   "impact": false
+  },
+  "wren-cleaver:down_special": {
+   "name": "GROUND POUND",
+   "swoosh": {
+    "widthH": 0.48,
+    "fade": 8
+   },
+   "impact": false
+  },
+  "wren-mallet:up_special": {
+   "name": "RECOVERY",
+   "swoosh": {
+    "widthH": 0.58,
+    "fade": 8
+   },
+   "impact": false
+  },
+  "wren-mallet:down_special": {
+   "name": "GROUND POUND",
+   "swoosh": {
+    "widthH": 0.54,
+    "fade": 8
+   },
+   "impact": false
+  },
+  "hob:up_special": {
+   "name": "RECOVERY",
+   "swoosh": {
+    "widthH": 0.42,
+    "fade": 8
+   },
+   "impact": false
+  },
+  "hob:down_special": {
+   "name": "GROUND POUND",
+   "swoosh": {
+    "widthH": 0.35,
+    "fade": 8
+   },
+   "impact": false
+  },
+  "hob-cleaver:up_special": {
+   "name": "RECOVERY",
+   "swoosh": {
+    "widthH": 0.54,
+    "fade": 8,
+    "edge": "SUN"
+   },
+   "impact": false
+  },
+  "hob-cleaver:down_special": {
+   "name": "GROUND POUND",
+   "swoosh": {
+    "widthH": 0.48,
+    "fade": 8
+   },
+   "impact": false
+  },
+  "hob-mallet:up_special": {
+   "name": "RECOVERY",
+   "swoosh": {
+    "widthH": 0.58,
+    "fade": 8
+   },
+   "impact": false
+  },
+  "hob-mallet:down_special": {
+   "name": "GROUND POUND",
+   "swoosh": {
+    "widthH": 0.54,
+    "fade": 8
+   },
+   "impact": false
+  }
+ },
+ "blast": {
+  "_doc": "Round 6 BLAST FRAMES (Sakurai-style hit emphasis in our look): fires on every signature hit and on every heavy hit on a victim at minPercent+. Frames 0..silhouetteFrames-1: the background drops to bg, fighters flat (CREAM victim, INK attacker), a big ragged WHITE starburst with an INK edge at the contact point, NAVY speed wedges behind it; then the scene returns while the burst shrinks and white streaks fly out along the launch; the camera punches in and eases back. The HUD is drawn after.",
+  "minPercent": 100,
+  "silhouetteFrames": 2,
+  "burstFrames": 5,
+  "cooldownFrames": 10,
+  "bg": "#1B1E30",
+  "victimColor": "CREAM",
+  "attackerColor": "INK",
+  "burstColor": "WHITE",
+  "edgeColor": "INK",
+  "wedgeColor": "NAVY",
+  "burstHeight": 0.3,
+  "spikes": [
+   10,
+   14
+  ],
+  "spikeInner": 0.46,
+  "spikeJitter": 0.32,
+  "coreRatio": 0.4,
+  "edgeWidth": 6,
+  "shrink": [
+   1,
+   1,
+   0.72,
+   0.5,
+   0.32
+  ],
+  "wedges": {
+   "count": 16,
+   "widthRad": [
+    0.05,
+    0.13
+   ],
+   "reach": 1.6
+  },
+  "streaks": {
+   "count": [
+    6,
+    10
+   ],
+   "spreadRad": 0.6,
+   "start": 0.7,
+   "travelH": 0.22,
+   "width": 5,
+   "edgeWidth": 9,
+   "lenH": [
+    0.08,
+    0.18
+   ]
+  },
+  "punch": {
+   "zoom": 1.06,
+   "frames": 10
+  },
+  "push": 0.35,
+  "rim": {
+   "victim": {
+    "color": "INK",
+    "px": 2
+   },
+   "attacker": {
+    "color": "CREAM",
+    "px": 3
+   }
+  }
+ }
+}

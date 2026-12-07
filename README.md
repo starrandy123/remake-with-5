@@ -25,10 +25,14 @@ What counts: the build session and its agents, plus the research, script, chat a
 |---|---|---|---|
 | 1 | Oil rig game | pack coming | - |
 | 2 | Snipe For Animals (Roblox), the sniping loop | "Long Shot Ranch". The game build measured 1.72% of the weekly meter; the whole episode, reel included, about 3-4% | [ep2-snipe](ep2-snipe/README.md) |
+| 3 | Realistic Ragdoll Traps (Roblox), the trap-machine ragdoll | "DUMMY RUN", a Jolt Physics ragdoll down eleven giant steps. Measured about 1.8% of the weekly meter for the build session | [ep-ragdoll](ep-ragdoll/README.md) |
+| 3 | Brawlhalla, the platform-fighter feel | "Knockoff Isle", fighters Wren and Hob, a fork of the open-source Ultimate Crashout. The whole episode about 4.65%, under 5% | [ep-fighter](ep-fighter/README.md) |
 
 ## Play
 
 Episode 2, Long Shot Ranch: https://notesmosaic.com/sim/E5m_TDmc9oGvvPnW
+
+Episode 3, DUMMY RUN (ragdoll): https://notesmosaic.com/sim/gB3y7CowMNALuNij
 
 ## Before you trust a pack
 

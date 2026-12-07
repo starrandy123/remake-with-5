@@ -1,0 +1,130 @@
+{
+  "generatedBy": "scripts/import_stage_v2.mjs",
+  "files": {
+    "stage_v2/banner.webp": {
+      "source": "art/stage_v2/banner.png",
+      "sourceSha256": "7ddd50ebd6e7929d6104273b18fc003e1175fc8e1a588f2b6b50daa8da6d754c",
+      "sha256": "709f69e0e237249595227cdbddbbe070194fa878defae386cb448cdc175c7880"
+    },
+    "stage_v2/banner_pole.webp": {
+      "source": "art/stage_v2/banner_pole.png",
+      "sourceSha256": "2b821e06fed816bfc108d6af14aa2957c7f6624fef55ce53308161a456b01036",
+      "sha256": "bcf64f8795d1ac6ebd929b7a0128ea414ee45fc9e0849f224b16a222245b2aca"
+    },
+    "stage_v2/cloud_banks.webp": {
+      "source": "art/stage_v2/cloud_banks.png",
+      "sourceSha256": "16a42f9b21af280d629fc112b14a61489073382b7344a61eeac52f1ba203b2b0",
+      "sha256": "3b45fe26c00ab5e2179073023b0180f033aade127019a3c87227fbb07e3dcaed"
+    },
+    "stage_v2/cloud_sea.webp": {
+      "source": "art/stage_v2/cloud_sea.png",
+      "sourceSha256": "b39dd80eb4e12cc8ae5c4c390ebcfc7e921c8cfad16cb1eb732d4ad9482ae60e",
+      "sha256": "2e42e0f9a67381e319f4d1e18084cd07d612e2ccd30e23ba782afba05282696a"
+    },
+    "stage_v2/far_island_lighthouse.webp": {
+      "source": "art/stage_v2/far_island_lighthouse.png",
+      "sourceSha256": "8be68ee7a4c6419381f2642c61dfac875ebacae0679f32dce058623c5b0ad1d4",
+      "sha256": "ca429ff77e11a06bed51e9ea77946d02c3142bb6756ebf45a904b936a1d538e1"
+    },
+    "stage_v2/far_island_small.webp": {
+      "source": "art/stage_v2/far_island_small.png",
+      "sourceSha256": "f6beef411ffe585be9c851f0ab55fce27316cf9d7aff605dd23c134a7fe3debe",
+      "sha256": "1706fc7b7057d5641474f3c2b73bfebd225c0e585b9332ab48f73ae8ea873fa7"
+    },
+    "stage_v2/far_island_windmill.webp": {
+      "source": "art/stage_v2/far_island_windmill.png",
+      "sourceSha256": "b2a9fd92315c8b4709dbf83fc5ef27390fa8c3efe00caa869ba8beab270bb2ea",
+      "sha256": "31ffe4c5a2e669bc726bcb8dd984e87a2c2273b46c16beaddaa9e1f340383320"
+    },
+    "stage_v2/far_shard.webp": {
+      "source": "art/stage_v2/far_shard.png",
+      "sourceSha256": "edd34664b90f62908b347dc0f84e819e974cde6c5e72c7dbb8d36faefe08f565",
+      "sha256": "75cfc25fce939c43399987201331b51ceec021c87fcf254b61cc2a37dab194ed"
+    },
+    "stage_v2/gull.webp": {
+      "source": "art/stage_v2/gull.png",
+      "sourceSha256": "f1151ddb7ca4bf3699807b3e6e23554f20babb6c54c219344bb1f297f9ba85b4",
+      "sha256": "41d171be8b821cf98e200fc56e2b173112303131c8298404a5c77cb2d0d69882"
+    },
+    "stage_v2/lantern.webp": {
+      "source": "art/stage_v2/lantern.png",
+      "sourceSha256": "0f14a6d1b90932e5cc3fd20e17a7abd9e04c9b2c53b056c5367732fa32752fe3",
+      "sha256": "95e7eedf85529c417535eae08b1b7239fc667ee16647ed2b4ea469e60cf7bd06"
+    },
+    "stage_v2/lantern_glow.webp": {
+      "source": "art/stage_v2/lantern_glow.png",
+      "sourceSha256": "d719132482053cfbda9015369c9ccd7ccd23c9c91678a73c7deacd79c10ba99f",
+      "sha256": "a94b7d39f3dee3a429c8fc318baa0ca45054965352ff96b97d5f91995354652e"
+    },
+    "stage_v2/lantern_post.webp": {
+      "source": "art/stage_v2/lantern_post.png",
+      "sourceSha256": "cc11b40f45401fd28938f989d7af63419611186cd78f5b370951b0e39026a50e",
+      "sha256": "06b73a9fa02c27c8a89953ced856f18366edb8ccc58b9d0532003418740d6dd5"
+    },
+    "stage_v2/mid_island_a.webp": {
+      "source": "art/stage_v2/mid_island_a.png",
+      "sourceSha256": "3e5e7f2d1482976e59fc7e1aaca9e14f5a284b607a8d44f5f6dbb5742b19cbaf",
+      "sha256": "9acd43be09df31749b41e05e76dbac4b1ad9fa101089789c8245c29e48fe2913"
+    },
+    "stage_v2/mid_island_b.webp": {
+      "source": "art/stage_v2/mid_island_b.png",
+      "sourceSha256": "14c7655b56071f879078306f6c6ed6f860d2cffb1912b48f44265d75dbc7e4ac",
+      "sha256": "0164da64c34ce3f35323ea8117c1957c668794c18a87bae197d85c3b4bc7cbb7"
+    },
+    "stage_v2/petals.webp": {
+      "source": "art/stage_v2/petals.png",
+      "sourceSha256": "42b40ed5f4397150f3d53aede63b2e3d8f0b8061e3a4b1900d0a91ce92c29afa",
+      "sha256": "e9b5111119583a09113422d3d2ecc599e1f6e6edf8a960732e93c48f7dce5121"
+    },
+    "stage_v2/roots_a.webp": {
+      "source": "art/stage_v2/roots_a.png",
+      "sourceSha256": "323e03d7e703820ec060f350a7ad8a2cfa2b8ed4f1046c234721bacad6066cf2",
+      "sha256": "e901106909b69db704ebde1e9657a4768fb83601f0546262c4347e1454830642"
+    },
+    "stage_v2/roots_b.webp": {
+      "source": "art/stage_v2/roots_b.png",
+      "sourceSha256": "1b3224dbaad6b0f37d1d995398924b845a2936244f125fc54a7c64bff1ea1b5a",
+      "sha256": "e7ab45b375e606174793a7c53d6063722b4d1373043d8813d7559d1d798ce2c7"
+    },
+    "stage_v2/roots_c.webp": {
+      "source": "art/stage_v2/roots_c.png",
+      "sourceSha256": "079532c7aacd966745aedb4c0668addad12cdd7c026c6c2dfa86529a8ab71f8a",
+      "sha256": "515e98edc000a9b58575d081f43c82ad4ad5c6e7c44a9f0868c95eb0e85bc241"
+    },
+    "stage_v2/roots_d.webp": {
+      "source": "art/stage_v2/roots_d.png",
+      "sourceSha256": "a3e07696cc6f576fe3cd4e2c01157270c1b2700053f6e86a04386159977ec7fc",
+      "sha256": "8cc2080cc1e68f559bbf2a8ae4fcbf514ca6ef97b5675df545658c835ffcb16f"
+    },
+    "stage_v2/sky.webp": {
+      "source": "art/stage_v2/sky.png",
+      "sourceSha256": "82baca2a5e40633461dede21d11b9e6f9f4237b9cf8d7e2b33057725389dcd92",
+      "sha256": "290c6535edcdd1d2764f18b8f11f3d42e18ab560663b45b97efc19b4ff5158e7"
+    },
+    "stage_v2/sky_boat.webp": {
+      "source": "art/stage_v2/sky_boat.png",
+      "sourceSha256": "e40517c87c9f582af5f1a11fd7b78e2d8ff6d9cfc0d3a701355cc24e06836aaf",
+      "sha256": "b6b974af072cc899c7b88163b9555ebcfd4b88e1c02e2975bdbcbf0d2de8d728"
+    },
+    "stage_v2/sun_rays.webp": {
+      "source": "art/stage_v2/sun_rays.png",
+      "sourceSha256": "5b0e1644b7aa221cf8ace00fd5056dbd5ba34e4d349c164b37dd44b4a8f8baad",
+      "sha256": "afb1f81fbd118710fde328540cab1937b3faa332e1c3f0a8b927dc98e21b88b9"
+    },
+    "stage_v2/waterfall.webp": {
+      "source": "art/stage_v2/waterfall.png",
+      "sourceSha256": "828e4e2cd5159ee40e041debed4a6e73adc27481f53896ee43788a73ead43b41",
+      "sha256": "5947a779831b3372d2e1e46d3a820d7943fa028090be8f3df5e7b4e99f52cb41"
+    },
+    "stage_v2/windmill_blades.webp": {
+      "source": "art/stage_v2/windmill_blades.png",
+      "sourceSha256": "03a6988f24bd4565828dc1b97b4fc3b004a83e8be765f7ffb54eaa60ae4143b1",
+      "sha256": "2b2c64127402a6936c7cb8cc130f61454fc155a9d6f358d0d3bb916bcb34b803"
+    },
+    "stage_v2/wisp.webp": {
+      "source": "art/stage_v2/wisp.png",
+      "sourceSha256": "adfec0f3e8884a4962582c6a9740e3f5d60581993582a2c9f77b960a4ad5748c",
+      "sha256": "bac26c5ce3c968dcb20076d2b931436a2472975b1881faf6ef7dfcc5d758330e"
+    }
+  }
+}

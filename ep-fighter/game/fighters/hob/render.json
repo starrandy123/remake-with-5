@@ -1,0 +1,23 @@
+{
+  "displayName": "Hob",
+  "author": "Knockoff Isle (Blender, code)",
+  "sourcePage": "https://github.com/ep3-knockoff-isle/art",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "defaultFps": 12,
+  "preferredScale": 1,
+  "spriteStrips": {
+    "directory": "sprites",
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "fps": {
+      "idle": 10,
+      "run": 14,
+      "fall": 12,
+      "double_jump": 14,
+      "hurt": 12,
+      "knockback": 16,
+      "victory": 8
+    }
+  }
+}

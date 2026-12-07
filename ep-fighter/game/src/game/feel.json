@@ -1,0 +1,231 @@
+{
+  "_note": "Every GLOBAL rule number of Knockoff Isle lives here, each with a source. Per-fighter numbers live in fighters/<id>/fighter.json. Frames are 60 Hz sim frames. H = fighter standing height = 88 engine units (stats: KNOCKOFF.md).",
+  "H": {
+    "value": 88,
+    "source": "measured: the base fighter's size.height in fighter.json (the hurtbox capsule is 0.96 of it)"
+  },
+  "jump": {
+    "maxJumps": {
+      "value": 3,
+      "source": "https://brawlhalla.wiki.gg/wiki/Movement : 2 air jumps + the ground jump"
+    },
+    "startupFrames": {
+      "value": 2,
+      "source": "https://brawlhalla.wiki.gg/wiki/Movement : 2-frame jump startup"
+    },
+    "landingFrames": {
+      "value": 4,
+      "source": "https://brawlhalla.wiki.gg/wiki/Movement : 4-frame landing recovery (one generic state)"
+    },
+    "airJumpRiseH": {
+      "value": 1.0,
+      "source": "SPECS.md second pass: air jump rise about 1.0 H in 13 f (tools/out/jump_track.txt)"
+    },
+    "apexHangFrames": {
+      "value": 5,
+      "source": "SPECS.md second pass: a flat apex of about 5 f (f13-17)"
+    },
+    "fastFallHPerFrame": {
+      "value": 0.17,
+      "source": "SPECS.md second pass: fast fall about 16 px/f = 0.17 H/f"
+    },
+    "maxFallHPerFrame": {
+      "value": 0.135,
+      "source": "SPECS.md second pass: normal fall accelerates 0.04 to 0.13 H/f over 8 f"
+    }
+  },
+  "dodge": {
+    "startupFrames": {
+      "value": 2,
+      "source": "SPECS.md row 'dodge' ; ours, provisional (task brief: startup 2 f)"
+    },
+    "groundSpotInvulnFrames": {
+      "value": 16,
+      "source": "https://www.ludo.guide/guide/brawlhalla/advanced-movement-recovery"
+    },
+    "groundDashInvulnFrames": {
+      "value": 12,
+      "source": "SPECS.md 'dodge invulnerability' (directional 12 f); ours for the ground dash"
+    },
+    "groundDashDistanceH": {
+      "value": 3,
+      "source": "task brief; ours, provisional"
+    },
+    "airSpotInvulnFrames": {
+      "value": 20,
+      "source": "https://www.ludo.guide/guide/brawlhalla/advanced-movement-recovery"
+    },
+    "airDirInvulnFrames": {
+      "value": 12,
+      "source": "https://www.ludo.guide/guide/brawlhalla/advanced-movement-recovery"
+    },
+    "airDirDistanceH": {
+      "value": 3.5,
+      "source": "task brief; ours, provisional"
+    },
+    "recoveryFrames": {
+      "value": 6,
+      "source": "ours, provisional (tune by footage) : frames after the invulnerable ones before control returns"
+    },
+    "groundCooldownFrames": {
+      "value": 60,
+      "source": "https://brawlhalla.wiki.gg/wiki/Movement"
+    },
+    "airCooldownFrames": {
+      "value": 163,
+      "source": "https://brawlhalla.wiki.gg/wiki/Movement"
+    },
+    "landingWindowFrames": {
+      "value": 75,
+      "source": "https://brawlhalla.wiki.gg/wiki/Movement : landing within this many frames after an air dodge..."
+    },
+    "landingCooldownFrames": {
+      "value": 75,
+      "source": "https://brawlhalla.wiki.gg/wiki/Movement : ...sets the cooldown to this"
+    }
+  },
+  "gravityCancel": {
+    "spotWindowFrames": {
+      "value": 18,
+      "source": "https://brawlhalla.wiki.gg/wiki/Movement : attack within 18 f of an aerial spot dodge"
+    },
+    "directionalWindowFrames": {
+      "value": 3,
+      "source": "https://brawlhalla.wiki.gg/wiki/Movement : 3 f after an aerial directional dodge"
+    }
+  },
+  "knockback": {
+    "_formula": "launch speed (H per frame) = (baseKnockback + knockbackGrowth * percent/100) / 100 * redMultiplier(percent); rows hold baseKnockback and knockbackGrowth in hundredths of H per frame; percent is the victim's damage AFTER the hit",
+    "redStartPercent": {
+      "value": 150,
+      "source": "https://brawlhalla.wiki.gg/wiki/Attacks : 'once the damage meter reaches red (150) knockback drastically increases'"
+    },
+    "redStepMultiplier": {
+      "value": 0.55,
+      "source": "ours, provisional (tune by footage) : extra multiplier that appears the instant a victim is in the red"
+    },
+    "redRampPer100": {
+      "value": 0.5,
+      "source": "ours, provisional (tune by footage) : further extra multiplier per 100% above the red start"
+    },
+    "launchDecayHPerFrame": {
+      "value": 0.0042,
+      "source": "ours, provisional (tune by footage) : launch speed lost every frame"
+    },
+    "knockbackScaleMax": {
+      "value": 1.6,
+      "source": "ours, provisional (tune by footage) : cap on the whole multiplier"
+    },
+    "stunWhileSpeedH": {
+      "value": 0.22,
+      "source": "https://brawlhalla.wiki.gg/wiki/Attacks : stun extends while speed is high; threshold ours, provisional"
+    },
+    "hitstunGravityScale": {
+      "value": 0.15,
+      "source": "ours, provisional (a launched body flies nearly straight; the wiki gives no gravity-in-stun value)"
+    }
+  },
+  "hitPause": {
+    "lightFrames": {
+      "value": 3,
+      "source": "ours: the reference shows none clearly (SPECS second pass: no freeze of 2+ frames visible at this size)"
+    },
+    "heavyFrames": {
+      "value": 6,
+      "source": "ours: the reference shows none clearly (SPECS second pass: no freeze of 2+ frames visible at this size)"
+    }
+  },
+  "match": {
+    "stocks": {
+      "value": 3,
+      "source": "https://brawlhalla.wiki.gg/wiki/Stock : 'usually 3 stocks'"
+    },
+    "timeLimitSeconds": {
+      "value": 480,
+      "source": "https://brawlhalla.wiki.gg/wiki/Stock : 8:00"
+    },
+    "respawnInvulnFrames": {
+      "value": 120,
+      "source": "task brief: 2 s invulnerability"
+    },
+    "respawnHeightH": {
+      "value": 5,
+      "source": "ours, provisional (tune by footage) : respawn height above the main platform, at stage centre"
+    },
+    "respawnHoverFrames": {
+      "value": 45,
+      "source": "ours, provisional (tune by footage) : frames held in place before falling"
+    }
+  },
+  "damageColorStops": {
+    "value": [
+      [
+        0,
+        "#ffffff"
+      ],
+      [
+        50,
+        "#ffe14a"
+      ],
+      [
+        100,
+        "#ff9a1f"
+      ],
+      [
+        150,
+        "#e3122a"
+      ],
+      [
+        200,
+        "#a30f1f"
+      ],
+      [
+        250,
+        "#6d0a16"
+      ],
+      [
+        300,
+        "#1a0a0e"
+      ]
+    ],
+    "source": "https://brawlhalla.wiki.gg/wiki/Attacks : 0 white, 50 yellow, 100 orange, 150 red, 200/250 darker red, 300+ near-black (the exact hexes are ours)"
+  },
+  "choreo": {
+    "airActionCap": {
+      "value": 3,
+      "source": "DESIGN section 13 (movement facts): at most 3 air actions (2 air jumps + 1 recovery) until the ground"
+    },
+    "recoverySpentLift": {
+      "value": 0.5,
+      "source": "DESIGN section 13: a second recovery in one air time is 'spent' and rises half as far"
+    },
+    "chaseWindowFrames": {
+      "value": 12,
+      "source": "DESIGN section 13 (movement facts): a dodge within 12 f after landing a hit is a chase dodge"
+    },
+    "chaseInvulnFrames": {
+      "value": 9,
+      "source": "DESIGN section 13: a chase dodge is about 9 f invulnerable"
+    },
+    "chaseCancelFrames": {
+      "value": 20,
+      "source": "DESIGN section 13: a chase dodge may cancel into an attack within 20 f"
+    },
+    "dashJumpFrames": {
+      "value": 9,
+      "source": "DESIGN section 13: a jump within 9 f of the ground dodge-dash keeps its speed"
+    },
+    "poundChargeFrames": {
+      "value": 20,
+      "source": "ours, provisional: holding heavy during the plunge charges it a little, up to 20 f"
+    },
+    "poundChargeDamage": {
+      "value": 0.25,
+      "source": "ours, provisional: a fully charged plunge hits 25% harder"
+    },
+    "poundChargeSpeed": {
+      "value": 0.15,
+      "source": "ours, provisional: and plunges 15% faster"
+    }
+  }
+}

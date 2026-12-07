@@ -1,0 +1,524 @@
+// @vitest-environment happy-dom
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { isFighterVisualReady } from "../game/characterAssets";
+import { OPEN_FIGHTER_IDS } from "../game/contracts";
+import { FIGHTER_IDS, getFighterDefinition } from "../game/roster";
+import { DEFAULT_STAGE_ID, getStageDefinition } from "../game/stages";
+import { damageColor } from "./hudDamage";
+import { UIController, type MatchLaunchContext } from "./ui";
+
+const OPEN_P1 = OPEN_FIGHTER_IDS[0];
+const OPEN_P2 = OPEN_FIGHTER_IDS[1];
+
+const click = (root: HTMLElement, selector: string): void => {
+  const element = root.querySelector<HTMLElement>(selector);
+  if (!element) throw new Error(`Missing UI control: ${selector}`);
+  element.click();
+};
+
+describe("complete local UI flow", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.stubGlobal("requestAnimationFrame", vi.fn(() => 1));
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+      clearRect: vi.fn(),
+      drawImage: vi.fn(),
+      save: vi.fn(),
+      restore: vi.fn(),
+      translate: vi.fn(),
+      scale: vi.fn(),
+    } as unknown as CanvasRenderingContext2D);
+    window.history.replaceState({}, "", "/");
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+    delete (HTMLElement.prototype as unknown as { animate?: unknown }).animate;
+    document.body.innerHTML = "";
+  });
+
+  it("covers boot, every menu, two ready players, stage, pause, results and rematch", async () => {
+    await import("./testLab");
+    const root = document.createElement("div");
+    document.body.append(root);
+    const onStartMatch = vi.fn();
+    const onRestart = vi.fn();
+    const onResume = vi.fn();
+    const onBootStart = vi.fn();
+    const ui = new UIController(root, { onBootStart, onStartMatch, onRestart, onResume });
+
+    expect(ui.screen).toBe("boot");
+    expect(onBootStart).toHaveBeenCalledTimes(1);
+    expect(root.querySelector("[data-ui-action='boot-start']")).toBeNull();
+    click(root, "[data-ui-action='boot-skip']");
+    expect(ui.screen).toBe("title");
+    click(root, "[data-ui-action='title-start']");
+    expect(ui.screen).toBe("home");
+
+    for (const [open, expected] of [
+      ["home-settings", "settings"],
+      ["home-how", "how-to-play"],
+      ["home-controls", "controls"],
+      ["home-lab", "lab"],
+    ] as const) {
+      click(root, `[data-ui-action='${open}']`);
+      expect(ui.screen).toBe(expected);
+      if (expected === "lab") {
+        await vi.waitFor(() => {
+          expect(root.querySelector("[data-lab-overlay='collision']")).not.toBeNull();
+        });
+        const collisions = root.querySelector<HTMLInputElement>("[data-lab-overlay-toggle='collision']")!;
+        const collisionLayer = root.querySelector<SVGElement>("[data-lab-overlay='collision']")!;
+        expect(collisionLayer.hasAttribute("hidden")).toBe(true);
+        collisions.click();
+        expect(collisions.checked).toBe(true);
+        expect(collisionLayer.hasAttribute("hidden")).toBe(false);
+        const stage = getStageDefinition(DEFAULT_STAGE_ID);
+        expect(collisionLayer.querySelectorAll("[data-stage-surface]")).toHaveLength(
+          stage.platforms.length,
+        );
+        expect(collisionLayer.querySelectorAll("polygon.is-ground")).toHaveLength(
+          stage.platforms.filter(({ kind }) => kind === "ground").length,
+        );
+        expect(collisionLayer.querySelectorAll("line.is-platform")).toHaveLength(
+          stage.platforms.filter(({ kind }) => kind === "platform").length,
+        );
+        expect(collisionLayer.querySelectorAll("circle.is-ledge")).toHaveLength(
+          stage.ledges.length,
+        );
+      }
+      click(root, expected === "controls" ? "[data-ui-action='controls-back']" : "[data-ui-action='back-home']");
+      expect(ui.screen).toBe("home");
+    }
+
+    click(root, "[data-ui-action='home-play']");
+    expect(ui.screen).toBe("character-select");
+    const p1Name = root.querySelector<HTMLInputElement>("[data-ui-field='player-name'][data-player-slot='0']")!;
+    p1Name.value = "Alex";
+    p1Name.dispatchEvent(new Event("input", { bubbles: true }));
+    click(root, `[data-ui-action='pick-fighter'][data-fighter-slot='0'][data-fighter='${OPEN_P1}']`);
+    click(root, "[data-ui-action='toggle-player-ready'][data-player-slot='0']");
+    click(root, `[data-ui-action='pick-fighter'][data-fighter-slot='1'][data-fighter='${OPEN_P2}']`);
+    click(root, "[data-ui-action='toggle-player-ready'][data-player-slot='1']");
+    click(root, "[data-ui-action='open-stage-select']");
+    expect(ui.screen).toBe("stage-select");
+    click(root, `[data-ui-action='select-stage'][data-stage='${DEFAULT_STAGE_ID}']`);
+    click(root, "[data-ui-action='stage-confirm']");
+    expect(ui.screen).toBe("gameplay");
+    expect(onStartMatch).toHaveBeenCalledWith(
+      expect.objectContaining({
+        stage: DEFAULT_STAGE_ID,
+        players: [
+          expect.objectContaining({ fighter: OPEN_P1, skin: "00", name: "Alex" }),
+          expect.objectContaining({ fighter: OPEN_P2, skin: "00" }),
+        ],
+      }),
+      expect.objectContaining({ signal: expect.any(AbortSignal), reportProgress: expect.any(Function) }),
+    );
+
+    ui.showPause();
+    click(root, "[data-ui-action='pause-resume']");
+    expect(onResume).toHaveBeenCalledTimes(1);
+    const victorySources: string[] = [];
+    class VictoryImage {
+      decoding = "auto";
+      private source = "";
+      private loadListener?: () => void;
+      get src(): string { return this.source; }
+      set src(value: string) {
+        this.source = value;
+        victorySources.push(value);
+        this.loadListener?.();
+      }
+      addEventListener(type: string, listener: () => void): void {
+        if (type === "load") this.loadListener = listener;
+      }
+    }
+    vi.stubGlobal("Image", VictoryImage);
+    ui.showResults({
+      winner: 0, durationMs: 65_000, kos: [3, 1], falls: [1, 3], selfDestructs: [0, 0], damageDealt: [300, 120], damageTaken: [120, 300],
+    });
+    expect(ui.screen).toBe("results");
+    await vi.waitFor(() => {
+      expect(victorySources.at(-1)).toBe(
+        `/assets/characters/open/${OPEN_P1}/00/victory.webp?v=clean-animation-4`,
+      );
+    });
+    expect(root.querySelector<HTMLCanvasElement>("[data-victory-canvas]")?.style.filter).toBe("none");
+    ui.updateHud({
+      players: [
+        { fighter: OPEN_P1, name: "Alex", stocks: 3, damage: 0 },
+        { fighter: OPEN_P2, name: "Player 2", stocks: 0, damage: 120 },
+      ],
+    });
+    expect(ui.screen).toBe("results");
+    click(root, "[data-ui-action='result-rematch']");
+    expect(onRestart).toHaveBeenCalledTimes(1);
+    expect(ui.screen).toBe("gameplay");
+
+    ui.showResults({
+      winner: 1, durationMs: 20_000, kos: [0, 3], falls: [3, 0], selfDestructs: [0, 0], damageDealt: [40, 290], damageTaken: [290, 40],
+    });
+    await vi.waitFor(() => {
+      expect(victorySources.at(-1)).toBe(
+        `/assets/characters/open/${OPEN_P2}/00/victory.webp?v=clean-animation-4`,
+      );
+    });
+    click(root, "[data-ui-action='result-select']");
+    expect(ui.screen).toBe("character-select");
+    ui.destroy();
+  });
+
+  it("uses image-only open portraits and sounds home hover once", () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const onUiSound = vi.fn();
+    const ui = new UIController(root, { onUiSound });
+
+    click(root, "[data-ui-action='boot-skip']");
+    click(root, "[data-ui-action='title-start']");
+    expect(ui.screen).toBe("home");
+    expect(document.activeElement).not.toBe(
+      root.querySelector("[data-ui-action='home-play']"),
+    );
+
+    onUiSound.mockClear();
+    const playTile = root.querySelector<HTMLButtonElement>("[data-ui-action='home-play']")!;
+    playTile.dispatchEvent(new MouseEvent("pointerover", {
+      bubbles: true,
+      relatedTarget: document.body,
+    }));
+    playTile.querySelector("strong")!.dispatchEvent(new MouseEvent("pointerover", {
+      bubbles: true,
+      relatedTarget: playTile,
+    }));
+    expect(onUiSound).toHaveBeenCalledTimes(1);
+    expect(onUiSound).toHaveBeenCalledWith("focus");
+
+    click(root, "[data-ui-action='home-play']");
+    click(root, `[data-ui-action='pick-fighter'][data-fighter-slot='0'][data-fighter='${OPEN_P1}']`);
+    expect(root.querySelectorAll(".cc-portrait--image img.cc-portrait__sprite")).not.toHaveLength(0);
+    expect(root.querySelector(".cc-portrait__body")).toBeNull();
+    expect(root.querySelector(".cc-portrait__head")).toBeNull();
+    expect(root.querySelector(".cc-portrait__detail")).toBeNull();
+    expect(root.querySelector(".cc-portrait__emblem")).toBeNull();
+    expect(root.querySelector(".cc-skin-picker")).toBeNull();
+
+    const p1Portrait = root.querySelector<HTMLButtonElement>(
+      "[data-ui-action='cycle-skin'][data-player-slot='0']",
+    )!;
+    expect(p1Portrait.querySelector("img")?.getAttribute("src")).toContain("/select/00.png");
+    expect(p1Portrait.querySelector("img")?.hasAttribute("data-skin-portrait")).toBe(false);
+    p1Portrait.click();
+    // Palette skins recolour the 00 portrait; it stays hidden until recoloured.
+    const recolored = root.querySelector<HTMLImageElement>(
+      "[data-ui-action='cycle-skin'][data-player-slot='0'] img",
+    )!;
+    expect(recolored.getAttribute("src")).toContain(`/${OPEN_P1}/select/00.png`);
+    expect(recolored.hasAttribute("data-skin-portrait")).toBe(true);
+    expect(ui.getMatchConfig().players[0].skin).toBe("01");
+
+    click(root, "[data-ui-action='activate-player'][data-player-slot='1']");
+    click(root, `[data-ui-action='pick-fighter'][data-fighter-slot='1'][data-fighter='${OPEN_P2}']`);
+    const openPortrait = root.querySelector<HTMLElement>(
+      `.cc-player-panel--p2 [data-ui-action='cycle-skin'] .cc-portrait--${OPEN_P2}`,
+    );
+    expect(openPortrait).not.toBeNull();
+    expect(openPortrait?.querySelector("img")?.getAttribute("src")).toContain(
+      `/${OPEN_P2}/select/00.png`,
+    );
+
+    ui.destroy();
+  });
+
+  it("releases the keyboard-selected Play tile when the mouse takes over", () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const ui = new UIController(root);
+
+    click(root, "[data-ui-action='boot-skip']");
+    click(root, "[data-ui-action='title-start']");
+    const playTile = root.querySelector<HTMLButtonElement>("[data-ui-action='home-play']")!;
+    playTile.focus();
+    expect(document.activeElement).toBe(playTile);
+
+    playTile.dispatchEvent(new PointerEvent("pointermove", {
+      bubbles: true,
+      pointerType: "mouse",
+    }));
+
+    expect(document.activeElement).not.toBe(playTile);
+    expect(root.dataset.inputMode).toBe("pointer");
+    ui.destroy();
+  });
+
+  it("configures stocks and a time limit and renders the battle timer", () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const ui = new UIController(root);
+
+    click(root, "[data-ui-action='boot-skip']");
+    click(root, "[data-ui-action='title-start']");
+    click(root, "[data-ui-action='home-play']");
+
+    const stocks = root.querySelector<HTMLSelectElement>("[data-ui-field='match-stocks']")!;
+    stocks.value = "5";
+    stocks.dispatchEvent(new Event("change", { bubbles: true }));
+    const timer = root.querySelector<HTMLSelectElement>("[data-ui-field='time-limit']")!;
+    timer.value = "180";
+    timer.dispatchEvent(new Event("change", { bubbles: true }));
+
+    expect(ui.getMatchConfig()).toMatchObject({ stocks: 5, timeLimitSeconds: 180 });
+    ui.showHud();
+    // the timer is drawn by the canvas HUD now (src/game/hud.ts, wall HUD); the DOM keeps only the announcement
+    expect(root.querySelector("[data-hud-timer]")).toBeNull();
+
+    ui.updateHud({
+      players: [
+        { fighter: OPEN_P1, stocks: 1, damage: 999 },
+        { fighter: OPEN_P2, stocks: 1, damage: 999 },
+      ],
+      announcement: "SUDDEN DEATH",
+      remainingTimeMs: null,
+      suddenDeath: true,
+    });
+    expect(root.querySelector(".cc-hud")?.classList.contains("is-sudden-death")).toBe(true);
+    expect(root.querySelector("[data-hud-announcement]")?.textContent).toBe("SUDDEN DEATH");
+    ui.destroy();
+  });
+
+  it("starts from the title even if Enter lands before Start has focus", () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const ui = new UIController(root);
+    click(root, "[data-ui-action='boot-skip']");
+    expect(ui.screen).toBe("title");
+    // Focus moves to Start a frame later; until then key presses hit <body>.
+    (document.activeElement as HTMLElement | null)?.blur();
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { code: "Enter", key: "Enter", bubbles: true }));
+    expect(ui.screen).toBe("home");
+    ui.destroy();
+  });
+
+  it("has no DOM damage / stock bar: the battle HUD is drawn top right on the canvas (src/game/hud.ts, wall HUD)", () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const ui = new UIController(root);
+    click(root, "[data-ui-action='boot-skip']");
+    click(root, "[data-ui-action='title-start']");
+    ui.showHud({
+      players: [
+        { fighter: OPEN_P1, stocks: 3, damage: 0 },
+        { fighter: OPEN_P2, stocks: 3, damage: 0 },
+      ],
+    });
+    expect(root.querySelector("[data-hud-player]")).toBeNull();
+    expect(root.querySelector("[data-hud-damage]")).toBeNull();
+    ui.updateHud({ players: [{ fighter: OPEN_P1, stocks: 3, damage: 34.5 }, { fighter: OPEN_P2, stocks: 2, damage: 0 }], announcement: "SUDDEN DEATH", suddenDeath: true });
+    expect(root.querySelector("[data-hud-announcement]")?.textContent).toBe("SUDDEN DEATH");
+    ui.destroy();
+  });
+
+  it("keeps the loading screen visible until selected assets are ready", async () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    let resolveLaunch: (() => void) | undefined;
+    let launchContext: MatchLaunchContext | undefined;
+    const onStartMatch = vi.fn((_config, context) => {
+      launchContext = context;
+      return new Promise<void>((resolve) => { resolveLaunch = resolve; });
+    });
+    const ui = new UIController(root, { onStartMatch });
+
+    click(root, "[data-ui-action='boot-skip']");
+    click(root, "[data-ui-action='title-start']");
+    click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='toggle-player-ready'][data-player-slot='0']");
+    click(root, "[data-ui-action='toggle-player-ready'][data-player-slot='1']");
+    click(root, "[data-ui-action='open-stage-select']");
+    click(root, "[data-ui-action='stage-confirm']");
+
+    expect(ui.screen).toBe("match-loading");
+    expect(onStartMatch).toHaveBeenCalledTimes(1);
+    launchContext?.reportProgress({ completed: 25, total: 50, phase: "fighters" });
+    expect(root.querySelector("[data-match-loading-percent]")?.textContent).toBe("50%");
+    expect(root.querySelector("[data-match-loading-progress]")?.getAttribute("aria-valuenow")).toBe("50");
+
+    resolveLaunch?.();
+    await vi.waitFor(() => expect(ui.screen).toBe("gameplay"));
+    ui.destroy();
+  });
+
+  it("cancels an in-flight match load without accepting its late completion", async () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    let resolveLaunch: (() => void) | undefined;
+    let signal: AbortSignal | undefined;
+    const onStartMatch = vi.fn((_config, context) => {
+      signal = context.signal;
+      return new Promise<void>((resolve) => { resolveLaunch = resolve; });
+    });
+    const ui = new UIController(root, { onStartMatch });
+
+    click(root, "[data-ui-action='boot-skip']");
+    click(root, "[data-ui-action='title-start']");
+    click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='toggle-player-ready'][data-player-slot='0']");
+    click(root, "[data-ui-action='toggle-player-ready'][data-player-slot='1']");
+    click(root, "[data-ui-action='open-stage-select']");
+    click(root, "[data-ui-action='stage-confirm']");
+    click(root, "[data-ui-action='loading-cancel']");
+
+    expect(signal?.aborted).toBe(true);
+    expect(ui.screen).toBe("stage-select");
+    resolveLaunch?.();
+    await Promise.resolve();
+    expect(ui.screen).toBe("stage-select");
+    ui.destroy();
+  });
+
+  it("lets player-owned cursors operate menus, selects and sliders", () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const ui = new UIController(root);
+
+    click(root, "[data-ui-action='boot-skip']");
+    click(root, "[data-ui-action='title-start']");
+    const settings = root.querySelector<HTMLElement>("[data-ui-action='home-settings']")!;
+    ui.activateCursorTarget(1, settings);
+    expect(ui.screen).toBe("settings");
+
+    const music = root.querySelector<HTMLInputElement>("[data-ui-setting='musicVolume']")!;
+    vi.spyOn(music, "getBoundingClientRect").mockReturnValue({
+      left: 100,
+      right: 300,
+      top: 100,
+      bottom: 120,
+      x: 100,
+      y: 100,
+      width: 200,
+      height: 20,
+      toJSON: () => ({}),
+    } as DOMRect);
+    ui.activateCursorTarget(0, music, { x: 250, y: 110 });
+    expect(music.value).toBe("75");
+
+    ui.activateCursorTarget(0, root.querySelector<HTMLElement>("[data-ui-action='back-home']")!);
+    ui.activateCursorTarget(0, root.querySelector<HTMLElement>("[data-ui-action='home-play']")!);
+    const openFighter = root.querySelector<HTMLElement>(
+      `[data-ui-action='pick-fighter'][data-fighter='${OPEN_P2}']`,
+    )!;
+    ui.activateCursorTarget(1, openFighter);
+    expect(ui.getMatchConfig().players[1].fighter).toBe(OPEN_P2);
+
+    const frequency = root.querySelector<HTMLSelectElement>("[data-ui-field='item-frequency']")!;
+    expect(frequency.value).toBe("medium");
+    ui.activateCursorTarget(0, frequency);
+    expect(ui.getMatchConfig().itemFrequency).toBe("high");
+    ui.destroy();
+  });
+
+  it("lets a human player choose the fighter for a CPU slot", () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const ui = new UIController(root);
+
+    click(root, "[data-ui-action='boot-skip']");
+    click(root, "[data-ui-action='title-start']");
+    click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='true']");
+    click(root, "[data-ui-action='activate-player'][data-player-slot='1']");
+    click(root, `[data-ui-action='pick-fighter'][data-fighter='${OPEN_P2}']`);
+
+    expect(ui.getMatchConfig().players[1]).toMatchObject({ fighter: OPEN_P2, cpu: true });
+    expect(ui.getMatchConfig().players[0].fighter).not.toBe(OPEN_P2);
+    ui.destroy();
+  });
+
+  it("never lets two players on the same fighter share a skin", () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const ui = new UIController(root);
+    const skins = () => ui.getMatchConfig().players.map(({ skin }) => skin);
+
+    click(root, "[data-ui-action='boot-skip']");
+    click(root, "[data-ui-action='title-start']");
+    click(root, "[data-ui-action='home-play']");
+    click(root, `[data-ui-action='pick-fighter'][data-fighter-slot='0'][data-fighter='${OPEN_P1}']`);
+    click(root, "[data-ui-action='activate-player'][data-player-slot='1']");
+    click(root, `[data-ui-action='pick-fighter'][data-fighter-slot='1'][data-fighter='${OPEN_P1}']`);
+    // The second player to pick moves off the first player's skin.
+    expect(skins()).toEqual(["00", "01"]);
+
+    // Cycling skips the skin the other player wears: 01 -> 02 -> 03 -> (00 taken) -> 01.
+    const cycle = (slot: number) => click(root, `[data-ui-action='cycle-skin'][data-player-slot='${slot}']`);
+    cycle(1);
+    cycle(1);
+    expect(skins()).toEqual(["00", "03"]);
+    cycle(1);
+    expect(skins()).toEqual(["00", "01"]);
+    // P1 cycling onto P2's skin moves past it as well.
+    cycle(0);
+    expect(skins()).toEqual(["02", "01"]);
+    ui.destroy();
+
+    // Starting on the same fighter (e.g. a one-fighter roster) applies the rule too.
+    const mirrored = new UIController(root, {}, { initialFighters: [OPEN_P1, OPEN_P1] });
+    expect(mirrored.getMatchConfig().players.map(({ skin }) => skin)).toEqual(["00", "01"]);
+    mirrored.destroy();
+  });
+
+
+
+  it("picks a different selectable fighter at random and locks Random once confirmed", () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const ui = new UIController(root);
+    click(root, "[data-ui-action='boot-skip']");
+    click(root, "[data-ui-action='title-start']");
+    click(root, "[data-ui-action='home-play']");
+
+    const selected = () => root.querySelector<HTMLElement>(
+      ".cc-player-panel--p1 .cc-selected-fighter__copy h2",
+    )?.textContent;
+    const before = selected();
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    click(root, "[data-ui-action='random-fighter'][data-player-slot='0']");
+    const after = selected();
+    expect(after).not.toBe(before);
+    expect(FIGHTER_IDS.map((id) => getFighterDefinition(id).displayName)).toContain(after);
+
+    click(root, "[data-ui-action='toggle-player-ready'][data-player-slot='0']");
+    expect(root.querySelector<HTMLButtonElement>(
+      "[data-ui-action='random-fighter'][data-player-slot='0']",
+    )?.disabled).toBe(true);
+    ui.destroy();
+  });
+
+
+  it("skips the timed boot sequence when reduced motion is requested", () => {
+    vi.stubGlobal("matchMedia", vi.fn((query: string) => ({
+      matches: query === "(prefers-reduced-motion: reduce)",
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })));
+
+    const root = document.createElement("div");
+    document.body.append(root);
+    const onBootStart = vi.fn();
+    const ui = new UIController(root, { onBootStart });
+
+    expect(onBootStart).toHaveBeenCalledTimes(1);
+    expect(ui.screen).toBe("title");
+    expect(vi.getTimerCount()).toBe(0);
+    ui.destroy();
+  });
+});

@@ -1,0 +1,868 @@
+{
+ "version": 2,
+ "source": "art/stage_layout_v2.json",
+ "referenceCamera": {
+  "x": 0,
+  "y": 110
+ },
+ "layers": [
+  {
+   "id": "sky",
+   "depth": "back",
+   "parallax": 0,
+   "image": "../stage_v2/sky.webp",
+   "screen": true
+  },
+  {
+   "id": "sun_rays",
+   "depth": "back",
+   "parallax": 0,
+   "image": "../stage_v2/sun_rays.webp",
+   "screen": true,
+   "screenAt": [
+    860,
+    430
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "unitsPerPx": 1,
+   "anim": [
+    {
+     "type": "rotate",
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "revPerSec": 0.00833
+    }
+   ]
+  },
+  {
+   "id": "far_island_a",
+   "depth": "back",
+   "parallax": 0.05,
+   "image": "../stage_v2/far_island_lighthouse.webp",
+   "x": -154,
+   "y": 121,
+   "anchor": [
+    0.5,
+    0.6
+   ],
+   "unitsPerPx": 1.1
+  },
+  {
+   "id": "far_island_b",
+   "depth": "back",
+   "parallax": 0.05,
+   "image": "../stage_v2/far_island_windmill.webp",
+   "x": 539,
+   "y": 126.5,
+   "anchor": [
+    0.5,
+    0.6522
+   ],
+   "unitsPerPx": 1.1
+  },
+  {
+   "id": "far_island_c",
+   "depth": "back",
+   "parallax": 0.05,
+   "image": "../stage_v2/far_island_small.webp",
+   "x": 0,
+   "y": 365.2,
+   "anchor": [
+    0.5,
+    0.1692
+   ],
+   "unitsPerPx": 1.1
+  },
+  {
+   "id": "far_island_d",
+   "depth": "back",
+   "parallax": 0.05,
+   "image": "../stage_v2/far_shard.webp",
+   "x": -341,
+   "y": 404.8,
+   "anchor": [
+    0.5,
+    0.175
+   ],
+   "unitsPerPx": 1.1
+  },
+  {
+   "id": "windmill_blades",
+   "depth": "back",
+   "parallax": 0.05,
+   "image": "../stage_v2/windmill_blades.webp",
+   "x": 583,
+   "y": 210.1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "unitsPerPx": 1.1,
+   "anim": [
+    {
+     "type": "rotate",
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "revPerSec": 0.16667
+    }
+   ]
+  },
+  {
+   "id": "lighthouse_beam",
+   "depth": "back",
+   "parallax": 0.05,
+   "kind": "beam",
+   "beam": {
+    "pivot": [
+     -229.9,
+     235.4
+    ],
+    "length": 615.99,
+    "spreadDeg": 13,
+    "baseDeg": 0,
+    "sweepDeg": 32,
+    "period": 8,
+    "color": "#F5C13D",
+    "alpha": 0.2
+   }
+  },
+  {
+   "id": "cloud_sea",
+   "depth": "back",
+   "parallax": 0.1,
+   "image": "../stage_v2/cloud_sea.webp",
+   "x": -704,
+   "y": 96.8,
+   "anchor": [
+    0,
+    0
+   ],
+   "unitsPerPx": 1.1,
+   "tileX": 2048,
+   "anim": [
+    {
+     "type": "drift",
+     "pxPerSec": 4,
+     "loopWidth": 2048
+    }
+   ],
+   "extendDown": true
+  },
+  {
+   "id": "cloud_sea_low_a",
+   "depth": "back",
+   "parallax": 0.14,
+   "image": "../stage_v2/cloud_sea.webp",
+   "x": -704,
+   "y": -70,
+   "anchor": [
+    0,
+    0
+   ],
+   "unitsPerPx": 1.15,
+   "tileX": 2048,
+   "anim": [
+    {
+     "type": "drift",
+     "pxPerSec": 6,
+     "loopWidth": 2048
+    }
+   ],
+   "flipX": true
+  },
+  {
+   "id": "cloud_sea_low_b",
+   "depth": "back",
+   "parallax": 0.18,
+   "image": "../stage_v2/cloud_sea.webp",
+   "x": -704,
+   "y": -250,
+   "anchor": [
+    0,
+    0
+   ],
+   "unitsPerPx": 1.3,
+   "tileX": 2048,
+   "anim": [
+    {
+     "type": "drift",
+     "pxPerSec": 9,
+     "loopWidth": 2048
+    }
+   ]
+  },
+  {
+   "id": "cloud_sea_low_c",
+   "depth": "back",
+   "parallax": 0.22,
+   "image": "../stage_v2/cloud_sea.webp",
+   "x": -704,
+   "y": -640,
+   "anchor": [
+    0,
+    0
+   ],
+   "unitsPerPx": 2.4,
+   "tileX": 2048,
+   "anim": [
+    {
+     "type": "drift",
+     "pxPerSec": 12,
+     "loopWidth": 2048
+    }
+   ],
+   "flipX": true
+  },
+  {
+   "id": "cloud_sea_low_d",
+   "depth": "back",
+   "parallax": 0.26,
+   "image": "../stage_v2/cloud_sea.webp",
+   "x": -704,
+   "y": -1150,
+   "anchor": [
+    0,
+    0
+   ],
+   "unitsPerPx": 3.2,
+   "tileX": 2048,
+   "anim": [
+    {
+     "type": "drift",
+     "pxPerSec": 15,
+     "loopWidth": 2048
+    }
+   ],
+   "extendDown": true
+  },
+  {
+   "id": "mid_island_a",
+   "depth": "back",
+   "parallax": 0.2,
+   "image": "../stage_v2/mid_island_a.webp",
+   "x": -467.5,
+   "y": 151.8,
+   "anchor": [
+    0.5,
+    0.2696
+   ],
+   "unitsPerPx": 1.1
+  },
+  {
+   "id": "mid_island_b",
+   "depth": "back",
+   "parallax": 0.2,
+   "image": "../stage_v2/mid_island_b.webp",
+   "x": 319,
+   "y": 140.8,
+   "anchor": [
+    0.5,
+    0.2696
+   ],
+   "unitsPerPx": 1.1
+  },
+  {
+   "id": "waterfall_a",
+   "depth": "back",
+   "parallax": 0.2,
+   "image": "../stage_v2/waterfall.webp",
+   "x": -305.8,
+   "y": 147.4,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitsPerPx": 1.1,
+   "flipbook": {
+    "frames": 8,
+    "fps": 12,
+    "start": 0
+   }
+  },
+  {
+   "id": "waterfall_b",
+   "depth": "back",
+   "parallax": 0.2,
+   "image": "../stage_v2/waterfall.webp",
+   "x": 173.8,
+   "y": 136.4,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitsPerPx": 1.1,
+   "flipX": true,
+   "flipbook": {
+    "frames": 8,
+    "fps": 12,
+    "start": 4
+   }
+  },
+  {
+   "id": "sky_boat",
+   "depth": "back",
+   "parallax": 0.3,
+   "image": "../stage_v2/sky_boat.webp",
+   "x": -891,
+   "y": 457.6,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "unitsPerPx": 0.495,
+   "anim": [
+    {
+     "type": "bob",
+     "amp": 6.67,
+     "period": 3
+    },
+    {
+     "type": "path",
+     "from": [
+      -890.99,
+      457.6
+     ],
+     "to": [
+      890.99,
+      457.6
+     ],
+     "duration": 60,
+     "wrap": true,
+     "startPhase": 0
+    }
+   ]
+  },
+  {
+   "id": "gull_1",
+   "depth": "back",
+   "parallax": 0.35,
+   "image": "../stage_v2/gull.webp",
+   "x": -792,
+   "y": 437.8,
+   "anchor": [
+    0.5,
+    0.5313
+   ],
+   "unitsPerPx": 1.43,
+   "flipbook": {
+    "frames": 4,
+    "fps": 10,
+    "start": 0
+   },
+   "anim": [
+    {
+     "type": "path",
+     "from": [
+      -791.99,
+      437.8
+     ],
+     "to": [
+      791.99,
+      437.8
+     ],
+     "duration": 24,
+     "wrap": true,
+     "startPhase": 0
+    }
+   ]
+  },
+  {
+   "id": "gull_2",
+   "depth": "back",
+   "parallax": 0.35,
+   "image": "../stage_v2/gull.webp",
+   "x": 792,
+   "y": 365.2,
+   "anchor": [
+    0.5,
+    0.5313
+   ],
+   "unitsPerPx": 1.287,
+   "flipX": true,
+   "flipbook": {
+    "frames": 4,
+    "fps": 10,
+    "start": 1
+   },
+   "anim": [
+    {
+     "type": "path",
+     "from": [
+      791.99,
+      365.2
+     ],
+     "to": [
+      -791.99,
+      365.2
+     ],
+     "duration": 30,
+     "wrap": true,
+     "startPhase": 0.35
+    }
+   ]
+  },
+  {
+   "id": "gull_3",
+   "depth": "back",
+   "parallax": 0.35,
+   "image": "../stage_v2/gull.webp",
+   "x": -792,
+   "y": 312.4,
+   "anchor": [
+    0.5,
+    0.5313
+   ],
+   "unitsPerPx": 1.144,
+   "flipbook": {
+    "frames": 4,
+    "fps": 10,
+    "start": 2
+   },
+   "anim": [
+    {
+     "type": "path",
+     "from": [
+      -791.99,
+      312.4
+     ],
+     "to": [
+      791.99,
+      312.4
+     ],
+     "duration": 27,
+     "wrap": true,
+     "startPhase": 0.62
+    }
+   ]
+  },
+  {
+   "id": "gull_4",
+   "depth": "back",
+   "parallax": 0.35,
+   "image": "../stage_v2/gull.webp",
+   "x": 792,
+   "y": 404.8,
+   "anchor": [
+    0.5,
+    0.5313
+   ],
+   "unitsPerPx": 1.573,
+   "flipX": true,
+   "flipbook": {
+    "frames": 4,
+    "fps": 10,
+    "start": 3
+   },
+   "anim": [
+    {
+     "type": "path",
+     "from": [
+      791.99,
+      404.8
+     ],
+     "to": [
+      -791.99,
+      404.8
+     ],
+     "duration": 22,
+     "wrap": true,
+     "startPhase": 0.83
+    }
+   ]
+  },
+  {
+   "id": "cloud_banks",
+   "depth": "back",
+   "parallax": 0.3,
+   "image": "../stage_v2/cloud_banks.webp",
+   "x": -704,
+   "y": 118.8,
+   "anchor": [
+    0,
+    0
+   ],
+   "unitsPerPx": 1.1,
+   "tileX": 2048,
+   "anim": [
+    {
+     "type": "drift",
+     "pxPerSec": 7,
+     "loopWidth": 2048
+    }
+   ]
+  },
+  {
+   "id": "roots_a",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/roots_a.webp",
+   "x": -594,
+   "y": -50.6,
+   "anchor": [
+    0.5,
+    0.028
+   ],
+   "unitsPerPx": 0.7334,
+   "anim": [
+    {
+     "type": "sway",
+     "deg": 3.5,
+     "period": 3.4,
+     "pivot": [
+      0.5,
+      0.028
+     ],
+     "phase": 0
+    }
+   ]
+  },
+  {
+   "id": "roots_b",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/roots_b.webp",
+   "x": -418,
+   "y": -145.2,
+   "anchor": [
+    0.5,
+    0.028
+   ],
+   "unitsPerPx": 0.7334,
+   "anim": [
+    {
+     "type": "sway",
+     "deg": 4.1,
+     "period": 4.3,
+     "pivot": [
+      0.5,
+      0.028
+     ],
+     "phase": 0
+    }
+   ]
+  },
+  {
+   "id": "roots_c",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/roots_c.webp",
+   "x": 440,
+   "y": -139.3,
+   "anchor": [
+    0.5,
+    0.028
+   ],
+   "unitsPerPx": 0.7334,
+   "anim": [
+    {
+     "type": "sway",
+     "deg": 4.7,
+     "period": 5.2,
+     "pivot": [
+      0.5,
+      0.028
+     ],
+     "phase": 0
+    }
+   ]
+  },
+  {
+   "id": "roots_d",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/roots_d.webp",
+   "x": 594,
+   "y": -51.3,
+   "anchor": [
+    0.5,
+    0.028
+   ],
+   "unitsPerPx": 0.7334,
+   "anim": [
+    {
+     "type": "sway",
+     "deg": 5.3,
+     "period": 6.1,
+     "pivot": [
+      0.5,
+      0.028
+     ],
+     "phase": 0
+    }
+   ]
+  },
+  {
+   "id": "platform_main",
+   "depth": "back",
+   "parallax": 1,
+   "image": "stage/platform_main.webp",
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.1067
+   ],
+   "unitsPerPx": 0.7333
+  },
+  {
+   "id": "raft_l",
+   "depth": "back",
+   "parallax": 1,
+   "image": "stage/raft.webp",
+   "x": -484,
+   "y": 281.6,
+   "anchor": [
+    0.5,
+    0.375
+   ],
+   "unitsPerPx": 0.7333
+  },
+  {
+   "id": "raft_r",
+   "depth": "back",
+   "parallax": 1,
+   "image": "stage/raft.webp",
+   "x": 484,
+   "y": 281.6,
+   "anchor": [
+    0.5,
+    0.375
+   ],
+   "unitsPerPx": 0.7333
+  },
+  {
+   "id": "banner_pole",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/banner_pole.webp",
+   "x": -589.6,
+   "y": -2.2,
+   "anchor": [
+    0.4659,
+    0.9831
+   ],
+   "unitsPerPx": 0.7334
+  },
+  {
+   "id": "lantern_post_l",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/lantern_post.webp",
+   "x": -673.2,
+   "y": -2.2,
+   "anchor": [
+    0.65,
+    0.9854
+   ],
+   "unitsPerPx": 0.7334,
+   "flipX": true
+  },
+  {
+   "id": "lantern_post_r",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/lantern_post.webp",
+   "x": 673.2,
+   "y": -2.2,
+   "anchor": [
+    0.65,
+    0.9854
+   ],
+   "unitsPerPx": 0.7334
+  },
+  {
+   "id": "banner",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/banner.webp",
+   "x": -589.6,
+   "y": 138.6,
+   "anchor": [
+    0.0435,
+    0.1667
+   ],
+   "unitsPerPx": 0.7334,
+   "flipbook": {
+    "frames": 6,
+    "fps": 8,
+    "start": 0
+   }
+  },
+  {
+   "id": "lantern_l",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/lantern.webp",
+   "x": -643.1,
+   "y": 128.3,
+   "anchor": [
+    0.5,
+    0.0806
+   ],
+   "unitsPerPx": 0.7334,
+   "anim": [
+    {
+     "type": "sway",
+     "deg": 4,
+     "period": 2,
+     "pivot": [
+      0.5,
+      0.0806
+     ],
+     "phase": 0
+    }
+   ]
+  },
+  {
+   "id": "lantern_glow_l",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/lantern_glow.webp",
+   "x": -643.1,
+   "y": 112.2,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "unitsPerPx": 0.7334,
+   "anim": [
+    {
+     "type": "pulse",
+     "alpha": [
+      0.45,
+      1
+     ],
+     "period": 2,
+     "phase": 0
+    }
+   ]
+  },
+  {
+   "id": "lantern_r",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/lantern.webp",
+   "x": 643.1,
+   "y": 128.3,
+   "anchor": [
+    0.5,
+    0.0806
+   ],
+   "unitsPerPx": 0.7334,
+   "anim": [
+    {
+     "type": "sway",
+     "deg": 4,
+     "period": 2,
+     "pivot": [
+      0.5,
+      0.0806
+     ],
+     "phase": 0.25
+    }
+   ]
+  },
+  {
+   "id": "lantern_glow_r",
+   "depth": "back",
+   "parallax": 1,
+   "image": "../stage_v2/lantern_glow.webp",
+   "x": 643.1,
+   "y": 112.2,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "unitsPerPx": 0.7334,
+   "anim": [
+    {
+     "type": "pulse",
+     "alpha": [
+      0.45,
+      1
+     ],
+     "period": 2,
+     "phase": 0.25
+    }
+   ]
+  },
+  {
+   "id": "petals",
+   "depth": "front",
+   "parallax": 1.15,
+   "image": "../stage_v2/petals.webp",
+   "x": -704,
+   "y": 506,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "unitsPerPx": 1.1,
+   "kind": "particles",
+   "frames": 4,
+   "frameSize": [
+    24,
+    24
+   ],
+   "particles": {
+    "count": 14,
+    "seed": 4242,
+    "speed": [
+     28,
+     52
+    ],
+    "fall": [
+     14,
+     26
+    ],
+    "wobble": 18,
+    "spin": [
+     -90,
+     90
+    ],
+    "size": 1,
+    "area": [
+     1280,
+     480
+    ]
+   }
+  },
+  {
+   "id": "wisp",
+   "depth": "front",
+   "parallax": 1.2,
+   "image": "../stage_v2/wisp.webp",
+   "x": -704,
+   "y": -154,
+   "anchor": [
+    0,
+    0
+   ],
+   "unitsPerPx": 1.1,
+   "tileX": 2048,
+   "anim": [
+    {
+     "type": "pulse",
+     "alpha": [
+      0,
+      1
+     ],
+     "period": 26,
+     "phase": 0
+    },
+    {
+     "type": "drift",
+     "pxPerSec": 18,
+     "loopWidth": 2048
+    }
+   ]
+  }
+ ]
+}

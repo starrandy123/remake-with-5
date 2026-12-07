@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ultimate-crashout.local/schemas/fighter.schema.json",
+  "title": "Ultimate Crashout fighter pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "id",
+    "kind",
+    "order",
+    "identity",
+    "gameplay",
+    "visual",
+    "effects"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "status": { "enum": ["draft", "ready"] },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "kind": { "enum": ["2d", "3d"] },
+    "order": { "type": "integer", "minimum": 1 },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["displayName", "archetype", "playstyle", "colors"],
+      "properties": {
+        "displayName": { "type": "string", "minLength": 1 },
+        "archetype": { "type": "string", "minLength": 1 },
+        "playstyle": { "type": "string", "minLength": 1 },
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "secondary", "accent"],
+          "properties": {
+            "primary": { "$ref": "#/$defs/color" },
+            "secondary": { "$ref": "#/$defs/color" },
+            "accent": { "$ref": "#/$defs/color" }
+          }
+        }
+      }
+    },
+    "gameplay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size", "spriteReferenceHeight", "weight", "dash", "dashFrames",
+        "run", "air", "gravity", "fall", "fastFall", "jump", "doubleJump",
+        "jumpSquat", "shortHop", "specials"
+      ],
+      "properties": {
+        "size": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": {
+            "width": { "type": "number", "exclusiveMinimum": 0 },
+            "height": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "spriteReferenceHeight": { "type": "number", "exclusiveMinimum": 0 },
+        "weight": { "type": "number", "exclusiveMinimum": 0 },
+        "dash": { "type": "number", "exclusiveMinimum": 0 },
+        "dashFrames": { "type": "integer", "minimum": 1 },
+        "run": { "type": "number", "exclusiveMinimum": 0 },
+        "air": { "type": "number", "exclusiveMinimum": 0 },
+        "gravity": { "type": "number", "exclusiveMinimum": 0 },
+        "fall": { "type": "number", "exclusiveMinimum": 0 },
+        "fastFall": { "type": "number", "exclusiveMinimum": 0 },
+        "jump": { "type": "number", "exclusiveMinimum": 0 },
+        "doubleJump": { "type": "number", "exclusiveMinimum": 0 },
+        "jumpSquat": { "type": "integer", "minimum": 1 },
+        "shortHop": { "type": "number", "exclusiveMinimum": 0 },
+        "power": { "type": "number", "exclusiveMinimum": 0 },
+        "speed": { "type": "number", "exclusiveMinimum": 0 },
+        "reach": { "type": "number", "exclusiveMinimum": 0 },
+        "specials": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["neutral-special", "side-special", "up-special", "down-special"],
+          "properties": {
+            "neutral-special": { "$ref": "#/$defs/special" },
+            "side-special": { "$ref": "#/$defs/special" },
+            "up-special": { "$ref": "#/$defs/special" },
+            "down-special": { "$ref": "#/$defs/special" }
+          }
+        },
+        "attacks": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "jab": { "$ref": "#/$defs/attackOverride" },
+            "dash-attack": { "$ref": "#/$defs/attackOverride" },
+            "forward-tilt": { "$ref": "#/$defs/attackOverride" },
+            "up-tilt": { "$ref": "#/$defs/attackOverride" },
+            "down-tilt": { "$ref": "#/$defs/attackOverride" },
+            "forward-smash": { "$ref": "#/$defs/attackOverride" },
+            "up-smash": { "$ref": "#/$defs/attackOverride" },
+            "down-smash": { "$ref": "#/$defs/attackOverride" },
+            "neutral-air": { "$ref": "#/$defs/attackOverride" },
+            "forward-air": { "$ref": "#/$defs/attackOverride" },
+            "back-air": { "$ref": "#/$defs/attackOverride" },
+            "up-air": { "$ref": "#/$defs/attackOverride" },
+            "down-air": { "$ref": "#/$defs/attackOverride" },
+            "neutral-special": { "$ref": "#/$defs/attackOverride" },
+            "side-special": { "$ref": "#/$defs/attackOverride" },
+            "up-special": { "$ref": "#/$defs/attackOverride" },
+            "down-special": { "$ref": "#/$defs/attackOverride" }
+          }
+        },
+        "throws": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "forward": { "$ref": "#/$defs/throwOverride" },
+            "back": { "$ref": "#/$defs/throwOverride" },
+            "up": { "$ref": "#/$defs/throwOverride" },
+            "down": { "$ref": "#/$defs/throwOverride" }
+          }
+        },
+        "maxJumps": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "shieldHealth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Shield hit points; defaults from weight."
+        },
+        "shieldRegen": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Shield regeneration per second; defaults from weight."
+        },
+        "traction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Ground friction in Melee units/frame²; defaults to 0.065 (0.075 for weight ≥ 115)."
+        },
+        "airAcceleration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Air acceleration in Melee units/frame²; defaults to max(0.035, air × 0.05)."
+        }
+      }
+    },
+    "visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceFacing", "attribution", "sourcePage", "license"],
+      "properties": {
+        "sourceFacing": { "enum": ["left", "right"] },
+        "attribution": { "type": "string", "minLength": 1 },
+        "sourcePage": { "type": "string", "format": "uri" },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "url": { "type": "string", "format": "uri" }
+          }
+        },
+        "keyFrames": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Per attack slot: the atlas frame (0-based) shown on the move's first active frame. Earlier frames fill startup; later frames fill active and recovery.",
+          "properties": {
+            "jab": { "type": "integer", "minimum": 0 },
+            "dash_attack": { "type": "integer", "minimum": 0 },
+            "forward_tilt": { "type": "integer", "minimum": 0 },
+            "up_tilt": { "type": "integer", "minimum": 0 },
+            "down_tilt": { "type": "integer", "minimum": 0 },
+            "forward_smash": { "type": "integer", "minimum": 0 },
+            "up_smash": { "type": "integer", "minimum": 0 },
+            "down_smash": { "type": "integer", "minimum": 0 },
+            "neutral_air": { "type": "integer", "minimum": 0 },
+            "forward_air": { "type": "integer", "minimum": 0 },
+            "back_air": { "type": "integer", "minimum": 0 },
+            "up_air": { "type": "integer", "minimum": 0 },
+            "down_air": { "type": "integer", "minimum": 0 },
+            "neutral_special": { "type": "integer", "minimum": 0 },
+            "side_special": { "type": "integer", "minimum": 0 },
+            "up_special": { "type": "integer", "minimum": 0 },
+            "down_special": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "skins": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "description": "Alternate skins 01-03, recoloured at runtime from the 00 art. Each swap moves one colour family (hue within tolerance) to a new colour and keeps its shading; greys, whites, and near-blacks are never changed.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "swaps"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 24 },
+              "swaps": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["from", "to"],
+                  "properties": {
+                    "from": { "$ref": "#/$defs/color" },
+                    "to": { "$ref": "#/$defs/color" },
+                    "tolerance": { "type": "number", "minimum": 1, "maximum": 90, "default": 24 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["materials", "traits"],
+      "properties": {
+        "materials": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "physical",
+              "blade",
+              "heavy",
+              "fire",
+              "electric",
+              "energy",
+              "wind",
+              "water"
+            ]
+          }
+        },
+        "traits": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["blade", "heavy", "electric"] }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attribution", "license", "cues"],
+      "description": "Optional per-fighter sounds. Cues left out use the shared sounds. Each file is at most 256 KiB, and a pack's files total at most 2 MiB.",
+      "properties": {
+        "attribution": { "type": "string", "minLength": 1 },
+        "sourcePage": { "type": "string", "format": "uri" },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "url": { "type": "string", "format": "uri" }
+          }
+        },
+        "cues": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "attack": { "$ref": "#/$defs/audioFiles", "description": "Starting a normal attack (jab, tilts, aerials, dash attack)." },
+            "smash": { "$ref": "#/$defs/audioFiles", "description": "Starting a smash attack; falls back to attack." },
+            "special": { "$ref": "#/$defs/audioFiles", "description": "Starting a special move; falls back to attack." },
+            "jump": { "$ref": "#/$defs/audioFiles", "description": "Jumping." },
+            "hurt": { "$ref": "#/$defs/audioFiles", "description": "Taking a hit of 5% or more (not on super armor)." },
+            "ko": { "$ref": "#/$defs/audioFiles", "description": "Being KO'd off a blast line." },
+            "taunt": { "$ref": "#/$defs/audioFiles", "description": "Taunting; falls back to attack." },
+            "victory": { "$ref": "#/$defs/audioFiles", "description": "Winning a match." },
+            "announce": { "$ref": "#/$defs/audioFiles", "description": "Being picked on the character select screen." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "audioFiles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "description": "Pack-relative .ogg, .mp3, .m4a, or .wav files; one plays at random, never the same one twice in a row.",
+      "items": { "type": "string", "pattern": "^[^\\\\]+\\.(ogg|mp3|m4a|wav)$" }
+    },
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "special": {
+      "type": "object",
+      "required": ["label", "damage"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "damage": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "vec2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "hitbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offset", "radius"],
+      "description": "One hit bubble in fighter-local space (x points forward, y up). Frames count from the first active frame.",
+      "properties": {
+        "offset": { "$ref": "#/$defs/vec2" },
+        "endOffset": {
+          "$ref": "#/$defs/vec2",
+          "description": "Optional position at activeEnd; the bubble sweeps linearly from offset."
+        },
+        "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "activeStart": { "type": "integer", "minimum": 0 },
+        "activeEnd": { "type": "integer", "minimum": 0 },
+        "damageMultiplier": { "type": "number", "minimum": 0 },
+        "knockbackMultiplier": { "type": "number", "minimum": 0 },
+        "priority": {
+          "type": "number",
+          "description": "Higher numbers win when several bubbles touch the target (default 1)."
+        },
+        "kind": { "enum": ["sweet", "normal", "sour"] },
+        "angle": {
+          "type": "number",
+          "description": "Launch angle for hits from this bubble; defaults to the move's angle."
+        },
+        "baseKnockback": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Overrides the move's base knockback for this bubble."
+        },
+        "knockbackGrowth": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Overrides the move's knockback growth for this bubble."
+        }
+      }
+    },
+    "attackOverride": {
+      "type": "object",
+      "description": "Authored values for one move. Omitted fields keep the generated value. Values are absolute: power/speed/reach do not rescale them.",
+      "additionalProperties": true,
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "startup": { "type": "integer", "minimum": 1 },
+        "active": { "type": "integer", "minimum": 1 },
+        "recovery": { "type": "integer", "minimum": 0 },
+        "damage": { "type": "number", "minimum": 0 },
+        "angle": {
+          "type": "number",
+          "description": "Launch angle in degrees; 0 is forward, 90 is straight up."
+        },
+        "baseKnockback": { "type": "number", "minimum": 0 },
+        "knockbackGrowth": { "type": "number", "minimum": 0 },
+        "hitstop": { "type": "integer", "minimum": 0 },
+        "hitstun": { "type": "integer", "minimum": 0 },
+        "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "offset": { "$ref": "#/$defs/vec2" },
+        "shieldDamage": { "type": "number", "minimum": 0 },
+        "chargeable": { "type": "boolean" },
+        "maxChargeFrames": { "type": "integer", "minimum": 1 },
+        "movement": { "$ref": "#/$defs/vec2" },
+        "airMovement": { "$ref": "#/$defs/vec2" },
+        "selfDamage": { "type": "number", "minimum": 0 },
+        "multiHit": { "type": "integer", "minimum": 1 },
+        "hitboxes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/hitbox" }
+        },
+        "landingLag": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Aerials only. Landing lag frames; an L-cancel halves it."
+        },
+        "autoCancel": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "description": "Aerials only. Landing before frame `before` or on/after frame `after` uses the short auto-cancel landing.",
+          "properties": {
+            "before": { "type": "integer", "minimum": 0 },
+            "after": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "intangible": {
+          "$ref": "#/$defs/frameWindow",
+          "description": "Move frames during which nothing can hit or grab the user."
+        },
+        "superArmor": {
+          "$ref": "#/$defs/frameWindow",
+          "description": "Move frames during which hits deal damage but do not flinch or launch the user."
+        }
+      }
+    },
+    "throwOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "damage": { "type": "number", "minimum": 0 },
+        "angle": { "type": "number" },
+        "baseKnockback": { "type": "number", "minimum": 0 },
+        "knockbackGrowth": { "type": "number", "minimum": 0 }
+      }
+    },
+    "frameWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "description": "Inclusive move frames; 0 is the move's first frame.",
+      "properties": {
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

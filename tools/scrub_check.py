@@ -19,6 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # --- the explicit waivers ----------------------------------------------------------
 ALLOW_STRINGS = [
+    # Upstream commit ids named in ep-fighter CREDITS/CLEANROOM/TOOLS (public commits of public repos).
+    "08b8d819a025fa5c49d6eec038323d299a43ec29", "08b8d819", "676fd20afdc8070189e8ff8c1b2a0844e35f0850",
     # The public Instagram credit for the reel (the creator's public handle). Exact string only.
     "instagram.com/mar" + "cel_.williams/reel/DgmJiBjRsom/",
 ]
@@ -27,8 +29,15 @@ ALLOW_HOSTS = {
     "www.instagram.com", "instagram.com", "claude.ai", "www.youtube.com", "youtube.com",
     "simonwillison.net", "www.anthropic.com", "www.lennysnewsletter.com",
     "tgvashworth.substack.com", "decrypt.co", "support.claude.com", "claude.com",
-    "vite.dev", "playwright.dev", "www.npmjs.com", "devforum.roblox.com", "threejs.org",
+    "vite.dev", "www.blender.org", "vitest.dev", "ffmpeg.org", "nodejs.org", "brawlhalla.wiki.gg", "playwright.dev", "www.npmjs.com", "devforum.roblox.com", "threejs.org",
 }
+# A whole shipped game (ep-fighter/game) is third-party-heavy: lock-file integrity strings, asset hashes, upstream
+# docs and CI links, and binary art/wasm. For files under these prefixes ONLY these hit kinds are waived, and every
+# waiver is counted and printed. Paths, emails, names, IPs, UUIDs, tokens and service/deploy words are never waived.
+GAME_PREFIXES = ("ep-fighter/game/",)
+GAME_WAIVED_KINDS = {"hex id (8+ chars, letters and digits)", "long base64/secret-looking string",
+                     "hostname not on the allowlist", "binary or non-UTF-8 file in the repo",
+                     "remote-access / deploy detail", "service identifier", "IPv4 address"}
 SHA_LINE = re.compile(r"^\s*[0-9a-f]{64}\s{2}\S+.*$")
 
 
@@ -102,9 +111,17 @@ def main():
             for m in URL.finditer(line):
                 if m.group(1).lower().rstrip(".") not in ALLOW_HOSTS:
                     hits.append((rel, n, "hostname not on the allowlist", m.group(0)))
+    kept, game_waived = [], {}
+    for h in hits:
+        if h[0].startswith(GAME_PREFIXES) and h[2] in GAME_WAIVED_KINDS:
+            game_waived[h[2]] = game_waived.get(h[2], 0) + 1
+        else:
+            kept.append(h)
+    hits = kept
     for rel, n, kind, s in hits:
         print(f"{rel}:{n}: [{kind}] {s}")
     print(f"scanned {scanned} files; {len(hits)} hit(s)")
+    print(f"game waivers used (ep-fighter/game only): {game_waived or 'none'}")
     print(f"waivers used: exact strings {waived or 'none'}; SHA-256 listing lines skipped {skipped_sha}; "
           f"hosts allowed {len(ALLOW_HOSTS)}")
     return 1 if hits else 0

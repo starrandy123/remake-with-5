@@ -1,0 +1,51 @@
+{
+  "game": "Knockoff Isle",
+  "declaration": "Knockoff Isle is an original platform fighter. Its code is a fork of an MIT-licensed open-source game; its art and sounds were made for this game. Nothing is taken from Brawlhalla or any other commercial game: the characters (Wren and Hob), the stage, the weapons, the moves, the effects and the interface are our own.",
+  "components": [
+    {
+      "name": "Knockoff Isle art (characters Wren and Hob, weapons, the Knockoff Isle stage, effects art, HUD heads and icons)",
+      "kind": "art",
+      "author": "Knockoff Isle (made by code with Blender 5.2.2 headless and Python for this game)",
+      "licence": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "ai_generated": false,
+      "note": "No AI image or video generation; no image textures and no downloads. Provenance rows: CREDITS.md and src/game/artManifest.generated.json."
+    },
+    {
+      "name": "Knockoff Isle sounds (every sound is a ZzFX parameter row written for this game, src/game/sfxBank.ts)",
+      "kind": "audio",
+      "author": "Knockoff Isle",
+      "licence": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "ai_generated": false,
+      "note": "Synthesised at runtime; no recorded or generated audio files ship."
+    },
+    {
+      "name": "Ultimate Crashout (the game's base code: engine, UI, CPU, input)",
+      "kind": "code",
+      "author": "Ultimate Crashout contributors (itself a fork of Super Bash Folds by the Super Bash Folds contributors)",
+      "licence": "MIT",
+      "url": "https://github.com/z-brenner/ultimatecrashout",
+      "licence_file": "LICENSE",
+      "upstream_url": "https://github.com/Swarek/Super_Bash_Folds",
+      "note": "Copyright (c) 2026 Super Bash Folds contributors and Ultimate Crashout contributors; the LICENSE file ships with the code."
+    },
+    {
+      "name": "ZzFX v2.29 (the 1 KB sound synthesiser)",
+      "kind": "code",
+      "author": "Frank Force (KilledByAPixel)",
+      "licence": "MIT",
+      "url": "https://github.com/KilledByAPixel/ZzFX",
+      "licence_file": "src/game/vendor/zzfx/LICENSE",
+      "version": "v2.29",
+      "note": "Vendored unmodified."
+    },
+    {
+      "name": "three.js and Draco decoder (vendored code and wasm only)",
+      "kind": "code",
+      "author": "three.js authors; Google Inc.",
+      "licence": "MIT (three.js), Apache-2.0 (Draco)",
+      "url": "https://github.com/google/draco"
+    }
+  ]
+}

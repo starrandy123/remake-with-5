@@ -1,0 +1,1210 @@
+import { OPEN_2D_RUNTIME_CONTENT as OPEN_2D_RUNTIME_DATA } from "virtual:open-fighter-runtime";
+import {
+  type FighterId,
+  type Open2DFighterId,
+  type OpenFighterId,
+  type SkinId,
+} from "./contracts";
+import { effectiveJumpSquatFrames, type FighterSnapshot } from "./engine";
+import {
+  CHARACTER_PORTRAITS,
+  FIGHTER_VISUAL_MANIFESTS,
+  isFighterProductionReady,
+  isFighterVisualReady,
+  type FighterVisualManifest,
+  atlasRootFor,
+  type RenderWeapon,
+} from "./fighterVisuals";
+import { WEAPON_KEY_FRAMES, WEAPON_KINDS, renderPackId, weaponDefinition } from "./weapons";
+import { OPEN_ANIMATION_METADATA } from "./openAnimationMetadata";
+import { FIGHTER_IDS, getFighterDefinition, type AttackDefinition, type MoveName } from "./roster";
+import { publicAsset } from "./publicAsset";
+import type { SkinSwap } from "./skinPalette.mjs";
+import { atlasImageUrl, releaseRecoloredImages } from "./skinRecolor";
+import { PACK_DATA, hasPack, resolvePackSlot, runCursorAdvance } from "./packArt";
+import { PhaseAnimator } from "./animPhase";
+import { artFrameAt, artOf } from "./moveArt";
+
+const ALL_SKIN_IDS = ["00", "01", "02", "03"] as const satisfies readonly SkinId[];
+const DEFAULT_ANIMATION_CELL_SIZE = 192;
+const DEFAULT_ANIMATION_COLUMNS = 8;
+
+export type CharacterAnimation =
+  | "idle"
+  | "run"
+  | "jump"
+  | "fall"
+  | "attack"
+  | "special"
+  | "hurt"
+  | "dodge"
+  | "grab"
+  | "victory";
+
+export interface CharacterRenderProfile {
+  crop?: { x: number; y: number; width: number; height: number };
+  width: number;
+  height: number;
+  x: number;
+  y: number;
+}
+
+interface AnimationDefinition {
+  frames: readonly string[];
+  fps: number;
+  loop?: boolean;
+}
+
+type FighterAnimationSet = Record<CharacterAnimation, AnimationDefinition>;
+
+export const REMOTE_ANIMATION_SLOTS = [
+  "idle",
+  "crouch",
+  "walk",
+  "turn",
+  "dash",
+  "run",
+  "jump_squat",
+  "jump",
+  "double_jump",
+  "apex",
+  "land",
+  "fall",
+  "fast_fall",
+  "jab",
+  "dash_attack",
+  "forward_tilt",
+  "up_tilt",
+  "down_tilt",
+  "forward_smash",
+  "up_smash",
+  "down_smash",
+  "neutral_air",
+  "forward_air",
+  "back_air",
+  "up_air",
+  "down_air",
+  "neutral_special",
+  "side_special",
+  "up_special",
+  "down_special",
+  "spot_dodge",
+  "roll_forward",
+  "roll_back",
+  "air_dodge",
+  "shield",
+  "item_hold",
+  "item_pickup",
+  "item_attack",
+  "grab",
+  "grab_hold",
+  "grabbed",
+  "forward_throw",
+  "back_throw",
+  "up_throw",
+  "down_throw",
+  "hurt",
+  "knockback",
+  "downed",
+  "ledge",
+  "entrance",
+  "taunt",
+  "victory",
+] as const;
+
+export type RemoteAnimationSlot = (typeof REMOTE_ANIMATION_SLOTS)[number];
+
+interface OpenAnimationMetadataEntry {
+  frameCount: number;
+  fps: number;
+  columns: number;
+  cellSize: number;
+  sourceAction?: string;
+  coverage?: "direct" | "adapted" | "author_required";
+  productionReady?: boolean;
+}
+
+interface Open2DRuntimeContent {
+  metadata: {
+    version: number;
+    cellSize: number;
+    columns: number;
+    fighters: Readonly<
+      Record<
+        Open2DFighterId,
+        Readonly<Record<RemoteAnimationSlot, OpenAnimationMetadataEntry>>
+      >
+    >;
+  };
+}
+
+const OPEN_2D_RUNTIME_CONTENT = OPEN_2D_RUNTIME_DATA as Open2DRuntimeContent;
+
+export interface RemoteAnimationDefinition {
+  /** Static frame atlas rendered locally from the source asset. */
+  mediaUrl: string;
+  /** Human-facing project page used for provenance and manual license review. */
+  sourcePage: string;
+  label: string;
+  /** Kept explicit so clean renders cannot silently regress to hitbox media. */
+  containsHitboxOverlay: boolean;
+  frameCount: number;
+  fps: number;
+  columns: number;
+  cellSize: number;
+  /** Direction the authored source art faces before the world-facing transform. */
+  sourceFacing: "left" | "right";
+  /** Plays authored frames backwards when the engine already applied the end-facing. */
+  reversePlayback?: boolean;
+  /** Palette swaps applied to the 00 atlas for a recoloured skin. */
+  palette?: readonly SkinSwap[];
+  /**
+   * Our packs: each frame is the slot's trimmed box (`cw` x `ch`, one row of `frameCount`), cut from the 192 px cell at (`ox`, `oy`);
+   * the renderer puts it back where it was. Nothing is scaled.
+   */
+  trim?: { cw: number; ch: number; ox: number; oy: number };
+}
+
+export interface RemoteAnimationConfig {
+  /** Must remain explicit so tests can exercise the local fallback renderer. */
+  enabled: boolean;
+  attribution: { label: string; url: string };
+  fighters: Readonly<
+    Record<
+      FighterId,
+      Readonly<Partial<
+        Record<
+          SkinId,
+          Readonly<Record<RemoteAnimationSlot, RemoteAnimationDefinition>>
+        >
+      >>
+    >
+  >;
+}
+
+export interface FighterSkinSelection {
+  fighter: FighterId;
+  skin: SkinId;
+}
+
+const ANIMATION_LABELS: Readonly<Record<RemoteAnimationSlot, string>> = {
+  idle: "Idle",
+  crouch: "Crouch",
+  walk: "Walk",
+  turn: "Turn",
+  dash: "Dash start",
+  run: "Run",
+  jump_squat: "Jump squat",
+  jump: "Jump",
+  double_jump: "Double jump",
+  fall: "Fall",
+  fast_fall: "Fast fall",
+  jab: "Neutral attack",
+  dash_attack: "Dash attack",
+  forward_tilt: "Forward tilt",
+  up_tilt: "Up tilt",
+  down_tilt: "Down tilt",
+  forward_smash: "Forward smash",
+  up_smash: "Up smash",
+  down_smash: "Down smash",
+  neutral_air: "Neutral aerial",
+  forward_air: "Forward aerial",
+  back_air: "Back aerial",
+  up_air: "Up aerial",
+  down_air: "Down aerial",
+  neutral_special: "Neutral special",
+  side_special: "Side special",
+  up_special: "Up special",
+  down_special: "Down special",
+  spot_dodge: "Spot dodge",
+  roll_forward: "Forward roll",
+  roll_back: "Back roll",
+  air_dodge: "Air dodge",
+  shield: "Shield",
+  item_hold: "Held item",
+  item_pickup: "Item pickup",
+  item_attack: "Item attack",
+  grab: "Grab",
+  grab_hold: "Holding grab",
+  grabbed: "Grabbed",
+  forward_throw: "Forward throw",
+  back_throw: "Back throw",
+  up_throw: "Up throw",
+  down_throw: "Down throw",
+  hurt: "Hurt",
+  knockback: "Knockback",
+  apex: "Apex",
+  land: "Landing",
+  downed: "Downed",
+  ledge: "Ledge hang",
+  entrance: "Entrance",
+  taunt: "Taunt",
+  victory: "Victory",
+};
+
+const OPEN_3D_METADATA = OPEN_ANIMATION_METADATA as unknown as Readonly<
+  Partial<Record<OpenFighterId, Readonly<Partial<Record<RemoteAnimationSlot, OpenAnimationMetadataEntry>>>>>
+>;
+
+const OPEN_METADATA = {
+  ...OPEN_3D_METADATA,
+  ...OPEN_2D_RUNTIME_CONTENT.metadata.fighters,
+} as Readonly<
+  Partial<Record<OpenFighterId, Readonly<Partial<Record<RemoteAnimationSlot, OpenAnimationMetadataEntry>>>>>
+>;
+
+export const CHARACTER_ATLAS_REVISION = "clean-animation-4";
+
+export {
+  CHARACTER_PORTRAITS,
+  FIGHTER_VISUAL_MANIFESTS,
+  isFighterProductionReady,
+  isFighterVisualReady,
+  type FighterVisualManifest,
+};
+
+/**
+ * Weapon packs (`wren-cleaver`, ...) that exist on disk. Until the art lands they are absent and the weapon swap
+ * BORROWS the fighter's own atlases (grey-box): the pack id still switches, the renderer labels it.
+ */
+const INSTALLED_PACKS = new Set(
+  Object.keys(import.meta.glob("../../public/assets/characters/open/*/00/idle.webp"))
+    .map((path) => /open\/([^/]+)\/00\//.exec(path)?.[1] ?? ""),
+);
+const weaponOfPack = (pack: string): RenderWeapon => (pack.endsWith("-cleaver") ? "cleaver" : pack.endsWith("-mallet") ? "mallet" : "none");
+const atlasRootForPack = (fighter: FighterId, pack: string): string =>
+  atlasRootFor(fighter, INSTALLED_PACKS.has(pack) ? weaponOfPack(pack) : "none");
+
+const atlasAnimation = (
+  fighter: FighterId,
+  skin: SkinId,
+  slot: RemoteAnimationSlot,
+  pack: string = fighter,
+): RemoteAnimationDefinition => {
+  const manifest = FIGHTER_VISUAL_MANIFESTS[fighter];
+  const metadata = OPEN_METADATA[pack as OpenFighterId]?.[slot] ?? OPEN_METADATA[fighter]?.[slot];
+  const root = atlasRootForPack(fighter, pack);
+  const version = `?v=${CHARACTER_ATLAS_REVISION}`;
+  const palette = manifest.skinPalettes[skin];
+  if (hasPack(pack)) {
+    // our art: the pack's own slot (or the nearest it draws), a trimmed one-row atlas
+    const drawn = resolvePackSlot(pack, slot);
+    const s = PACK_DATA.packs[pack]!.slots[drawn]!;
+    return {
+      mediaUrl: `${atlasRootFor(fighter, weaponOfPack(pack))}/00/${drawn}.webp${version}${palette ? `#skin-${skin}` : ""}`,
+      ...(palette ? { palette: palette.swaps } : {}),
+      sourcePage: manifest.sourcePage,
+      label: ANIMATION_LABELS[slot],
+      containsHitboxOverlay: false,
+      frameCount: s.frames,
+      fps: s.fps ?? 12,
+      columns: s.frames,
+      cellSize: s.cw,
+      sourceFacing: manifest.sourceFacing,
+      trim: { cw: s.cw, ch: s.ch, ox: s.ox, oy: s.oy },
+    };
+  }
+  return {
+    // Recoloured skins reuse the 00 atlas (one download); the fragment keeps
+    // their cache keys apart without changing the HTTP request.
+    mediaUrl: palette
+      ? `${root}/00/${slot}.webp${version}#skin-${skin}`
+      : `${root}/${skin}/${slot}.webp${version}`,
+    ...(palette ? { palette: palette.swaps } : {}),
+    sourcePage: manifest.sourcePage,
+    label: ANIMATION_LABELS[slot],
+    containsHitboxOverlay: false,
+    frameCount: metadata?.frameCount ?? 1,
+    fps: metadata?.fps ?? 1,
+    columns: metadata?.columns ?? DEFAULT_ANIMATION_COLUMNS,
+    cellSize: metadata?.cellSize ?? DEFAULT_ANIMATION_CELL_SIZE,
+    sourceFacing: manifest.sourceFacing,
+  };
+};
+
+const animationSet = (
+  fighter: FighterId,
+  skin: SkinId,
+  pack: string = fighter,
+): Record<RemoteAnimationSlot, RemoteAnimationDefinition> =>
+  Object.fromEntries(
+    REMOTE_ANIMATION_SLOTS.map((slot) => [
+      slot,
+      atlasAnimation(fighter, skin, slot, pack),
+    ]),
+  ) as Record<RemoteAnimationSlot, RemoteAnimationDefinition>;
+
+const skinAnimationSets = (
+  fighter: FighterId,
+  pack: string = fighter,
+): Partial<Record<SkinId, Record<RemoteAnimationSlot, RemoteAnimationDefinition>>> =>
+  Object.fromEntries(
+    FIGHTER_VISUAL_MANIFESTS[fighter].availableSkins.map((skin) => [
+      skin,
+      animationSet(fighter, skin, pack),
+    ]),
+  ) as Partial<Record<SkinId, Record<RemoteAnimationSlot, RemoteAnimationDefinition>>>;
+
+/** Local browser atlases generated from redistributable fighter packs. */
+export const REMOTE_ANIMATION_CONFIG: RemoteAnimationConfig = {
+  enabled: true,
+  attribution: {
+    label: "Open fighter sources",
+    url: "/THIRD_PARTY_ASSETS.md",
+  },
+  fighters: Object.fromEntries([
+    ...FIGHTER_IDS.map((fighter) => [fighter, skinAnimationSets(fighter)]),
+    // the six packs: `<fighter>-cleaver` and `<fighter>-mallet` ride the same config under their own ids
+    ...FIGHTER_IDS.flatMap((fighter) => WEAPON_KINDS.map((weapon) => {
+      const pack = renderPackId(fighter, weapon);
+      return [pack, skinAnimationSets(fighter, pack)];
+    })),
+  ]) as Record<
+    FighterId,
+    Partial<Record<SkinId, Record<RemoteAnimationSlot, RemoteAnimationDefinition>>>
+  >,
+};
+
+export interface ResolvedRemoteAnimationSet {
+  skin: SkinId;
+  animations: Readonly<Record<RemoteAnimationSlot, RemoteAnimationDefinition>>;
+}
+
+/** Resolve a requested skin without assuming that every fighter owns four variants. */
+export function remoteAnimationSetForFighter(
+  fighter: FighterId,
+  requestedSkin: SkinId,
+  config: RemoteAnimationConfig = REMOTE_ANIMATION_CONFIG,
+): ResolvedRemoteAnimationSet {
+  const skins = config.fighters[fighter];
+  const requested = skins[requestedSkin];
+  if (requested) return { skin: requestedSkin, animations: requested };
+  for (const skin of ALL_SKIN_IDS) {
+    const animations = skins[skin];
+    if (animations) return { skin, animations };
+  }
+  throw new Error(`No atlas declared for ${fighter}.`);
+}
+
+export interface CharacterSpriteLibraryOptions {
+  remoteAnimation?: RemoteAnimationConfig;
+}
+
+export interface CharacterPreloadProgress {
+  completed: number;
+  total: number;
+}
+
+export interface CharacterPreloadOptions {
+  signal?: AbortSignal;
+  concurrency?: number;
+  onProgress?: (progress: CharacterPreloadProgress) => void;
+}
+
+export interface ResolvedCharacterFrame {
+  image: HTMLImageElement;
+  source: "local" | "remote";
+  attributionUrl?: string;
+  sourceRect?: { x: number; y: number; width: number; height: number };
+  sourceFacing?: "left" | "right";
+  /** Offset of the trimmed rect inside the 192 px cell (ours), in source px. */
+  trimOffset?: { x: number; y: number };
+  /** Round 4A: on an AIR row, the crop row (px) that stands on the body's bottom edge (the hip anchor); absent = the frame's own sole. */
+  anchorY?: number;
+}
+
+interface ActiveAtlasAnimation {
+  key: string;
+  image: HTMLImageElement;
+  startedAt: number;
+  lastElapsed: number;
+  frameCursor: number;
+  /** The fighter's x at the last render, for the run loop (frames per distance travelled). */
+  lastX?: number;
+}
+
+const asset = (fighter: FighterId, file: string): string =>
+  publicAsset(`assets/characters/${fighter}/${file}`);
+
+const sequence = (
+  fighter: FighterId,
+  prefix: string,
+  ids: readonly (number | string)[],
+): string[] => ids.map((id) => asset(fighter, `${prefix}-${id}.png`));
+
+const humanoidAnimations = (fighter: FighterId): FighterAnimationSet => ({
+  idle: { frames: sequence(fighter, "idle", [0, 1]), fps: 2.4, loop: true },
+  run: { frames: sequence(fighter, "run", [0, 1, 2, 1]), fps: 9, loop: true },
+  jump: { frames: [asset(fighter, "jump.png")], fps: 1 },
+  fall: { frames: [asset(fighter, "fall.png")], fps: 1 },
+  attack: { frames: sequence(fighter, "attack", [0, 1, 2]), fps: 12 },
+  special: { frames: sequence(fighter, "attack", [1, 0, 2]), fps: 10 },
+  hurt: { frames: [asset(fighter, "hurt.png")], fps: 1 },
+  dodge: { frames: [asset(fighter, "dodge.png")], fps: 1 },
+  grab: { frames: sequence(fighter, "grab", [0, 1]), fps: 8 },
+  victory: { frames: sequence(fighter, "victory", [0, 1]), fps: 4, loop: true },
+});
+
+export const CHARACTER_ANIMATIONS = Object.fromEntries(
+  FIGHTER_IDS.map((fighter) => [
+    fighter,
+    humanoidAnimations(fighter),
+  ]),
+) as Readonly<Record<FighterId, FighterAnimationSet>>;
+
+export const CHARACTER_RENDER_PROFILES = Object.fromEntries(
+  FIGHTER_IDS.map((fighter) => {
+    const definition = getFighterDefinition(fighter);
+    const height = definition.size.height * 1.68;
+    const width = definition.size.width * 1.68;
+    return [fighter, {
+      width,
+      height,
+      x: -width / 2,
+      y: -height * 0.64,
+    }];
+  }),
+) as Readonly<Record<FighterId, CharacterRenderProfile>>;
+
+export function animationForFighter(fighter: FighterSnapshot): CharacterAnimation {
+  if (fighter.state === "victory") return "victory";
+  if (fighter.state === "hitstun" || fighter.state === "grabbed" || fighter.state === "ko") return "hurt";
+  if (fighter.state === "dodge") return "dodge";
+  if (fighter.state === "grab") return "grab";
+  if (fighter.currentMove?.includes("special")) return "special";
+  if (fighter.state === "attack" || fighter.currentMove) return "attack";
+  if (!fighter.grounded) return fighter.velocity.y >= 0 ? "jump" : "fall";
+  if (fighter.state === "crouch") return "idle";
+  if (fighter.state === "walk") return "run";
+  if (Math.abs(fighter.velocity.x) > 35) return "run";
+  return "idle";
+}
+
+type MoveTiming = Readonly<
+  Pick<AttackDefinition, "startup" | "active" | "recovery" | "hitboxes">
+>;
+
+/**
+ * Move frame on which the first hitbox can connect: the first active frame,
+ * delayed when every authored hitbox starts later (activeStart).
+ */
+export const firstHitFrame = (move: MoveTiming): number => {
+  const offset = move.hitboxes?.length
+    ? Math.min(...move.hitboxes.map((hitbox) => Math.max(0, hitbox.activeStart ?? 0)))
+    : 0;
+  return move.startup + Math.min(offset, Math.max(0, move.active - 1));
+};
+
+/**
+ * Atlas frame for a move on `moveFrame`. Without a key frame the clip is
+ * stretched evenly over the whole move. With one, frames before it fill the
+ * wind-up, the key frame lands exactly on the first frame a hitbox is out,
+ * and the rest fill the remaining frames, so a strike pose meets its hitbox.
+ */
+export const moveAnimationFrame = (
+  moveFrame: number,
+  move: MoveTiming,
+  frameCount: number,
+  keyFrame?: number,
+): number => {
+  const lastFrame = Math.max(0, frameCount - 1);
+  // round 4A: a row with art data plays its clip on the sim clock (the art's own active window, no stretching)
+  const art = artOf(move as unknown as AttackDefinition);
+  if (art) return Math.min(lastFrame, artFrameAt(art, moveFrame));
+  const totalFrames = move.startup + move.active + move.recovery;
+  if (keyFrame === undefined || keyFrame < 0 || keyFrame > lastFrame) {
+    const progress = Math.min(1, moveFrame / Math.max(1, totalFrames - 1));
+    return Math.min(lastFrame, Math.floor(progress * frameCount));
+  }
+  const strikeFrame = firstHitFrame(move);
+  if (moveFrame < strikeFrame) {
+    return Math.floor((moveFrame / strikeFrame) * keyFrame);
+  }
+  const after = totalFrames - strikeFrame;
+  const progress = Math.min(1, (moveFrame - strikeFrame) / Math.max(1, after - 1));
+  return Math.min(lastFrame, keyFrame + Math.floor(progress * (frameCount - keyFrame)));
+};
+
+const MOVE_ANIMATION_SLOT: Readonly<Record<MoveName, RemoteAnimationSlot>> = {
+  jab: "jab",
+  "dash-attack": "dash_attack",
+  "forward-tilt": "forward_tilt",
+  "up-tilt": "up_tilt",
+  "down-tilt": "down_tilt",
+  "forward-smash": "forward_smash",
+  "up-smash": "up_smash",
+  "down-smash": "down_smash",
+  "neutral-air": "neutral_air",
+  "forward-air": "forward_air",
+  // round 4A (DESIGN 13): the engine's air-light-down row is the art's down_air, the air heavy neutral/side row is the recovery (up_special), the air heavy down row is the ground pound (down_special)
+  "back-air": "down_air",
+  "up-air": "up_special",
+  "down-air": "down_special",
+  "neutral-special": "neutral_special",
+  "side-special": "side_special",
+  "up-special": "up_special",
+  "down-special": "down_special",
+};
+
+/** Attack animation slot to the move whose timing drives it. */
+export const ANIMATION_SLOT_MOVE: Readonly<Partial<Record<RemoteAnimationSlot, MoveName>>> =
+  Object.fromEntries(
+    Object.entries(MOVE_ANIMATION_SLOT).map(([move, slot]) => [slot, move]),
+  ) as Partial<Record<RemoteAnimationSlot, MoveName>>;
+
+/** Each fighter in play with its two weapon packs. */
+export const withWeaponPacks = (selections: readonly FighterSkinSelection[]): FighterSkinSelection[] =>
+  selections.flatMap((s) => [s, ...WEAPON_KINDS.map((w) => ({ ...s, fighter: renderPackId(s.fighter, w) as FighterId }))]);
+
+const grounded = (fighter: FighterSnapshot): boolean => fighter.grounded;
+
+export function remoteAnimationSlotForFighter(
+  fighter: FighterSnapshot,
+): RemoteAnimationSlot | null {
+  if (fighter.state === "entrance") return fighter.grounded ? "idle" : "fall";
+  if (fighter.state === "victory") return "victory";
+  if (fighter.state === "ledge") return "ledge";
+  if (fighter.state === "respawn") return "entrance";
+  if (fighter.state === "ko") return "knockback";
+  if (fighter.state === "hitstun") {
+    if (fighter.statusEffect === "bury") return "downed";
+    return Math.hypot(fighter.velocity.x, fighter.velocity.y) > 180 ? "knockback" : "hurt";
+  }
+  if (fighter.state === "grabbed") return "grabbed";
+  if (fighter.state === "shield") return "shield";
+  if (fighter.state === "dodge") {
+    if (fighter.dodgeKind === "spot") return "spot_dodge";
+    if (fighter.dodgeKind === "air" || !fighter.grounded) return "air_dodge";
+    return fighter.dodgeKind === "back" ? "roll_back" : "roll_forward";
+  }
+  if (fighter.itemAction === "pickup") return "item_pickup";
+  if (fighter.itemAction === "attack") return "item_attack";
+  if (fighter.state === "grab") {
+    if (fighter.throwAnimation === "forward") return "forward_throw";
+    if (fighter.throwAnimation === "back") return "back_throw";
+    if (fighter.throwAnimation === "up") return "up_throw";
+    if (fighter.throwAnimation === "down") return "down_throw";
+    return fighter.grabTarget === null || fighter.grabFrames <= 10 ? "grab" : "grab_hold";
+  }
+  if (fighter.state === "taunt") return "taunt";
+  if (fighter.state === "jump-squat") return "jump_squat";
+  if (fighter.state === "turn") return "turn";
+  if (fighter.state === "dash") return "dash";
+  if (fighter.currentMove) return MOVE_ANIMATION_SLOT[fighter.currentMove];
+  if (fighter.heldItem) return "item_hold";
+  if (!fighter.grounded) {
+    if (fighter.velocity.y < 0) return fighter.fastFalling ? "fast_fall" : "fall";
+    return fighter.jumpsRemaining === 0 ? "double_jump" : "jump";
+  }
+  if (fighter.state === "crouch") return "crouch";
+  if (fighter.state === "walk") return "walk";
+  if (fighter.state === "run" || Math.abs(fighter.velocity.x) > 35) return "run";
+  return "idle";
+}
+
+export class CharacterSpriteLibrary {
+  private readonly phase = new PhaseAnimator();
+  private simFrame = 0;
+  private forcedIndex: number | undefined;
+  /** The sim frame the next frameFor calls draw (round 6: the phase animator steps once per sim frame). */
+  setSimFrame(frame: number): void { this.simFrame = frame; }
+  resetPhase(): void { this.phase.reset(); }
+  private readonly images = new Map<string, HTMLImageElement>();
+  private readonly remoteImages = new Map<string, HTMLImageElement>();
+
+  /** Decoded bytes of every atlas image held (width x height x 4), by pack: what the memory wall MEM weighs. */
+  decodedBytes(): { total: number; byUrl: Record<string, number> } {
+    const byUrl: Record<string, number> = {};
+    let total = 0;
+    for (const [url, image] of this.remoteImages) { const b = image.complete ? image.naturalWidth * image.naturalHeight * 4 : 0; byUrl[url] = b; total += b; }
+    return { total, byUrl };
+  }
+  private readonly pinnedRemoteUrls = new Set<string>();
+  private readonly failedRemoteImages = new Set<string>();
+  private readonly decodedRemoteImages = new WeakSet<HTMLImageElement>();
+  private readonly pendingRemoteDecodes = new WeakSet<HTMLImageElement>();
+  private readonly remoteDecodePromises = new WeakMap<HTMLImageElement, Promise<void>>();
+  private readonly warmCanvas = typeof document === "undefined"
+    ? null
+    : document.createElement("canvas");
+  private readonly warmContext = this.warmCanvas?.getContext("2d") ?? null;
+  private readonly primedFighterSkins = new Set<string>();
+  private matchPreloadAbort?: AbortController;
+  private readonly activeAtlasImages = new Map<number, ActiveAtlasAnimation>();
+  private readonly lastResolvedAtlasFrames = new Map<
+    number,
+    { identity: string; skin: SkinId; frame: ResolvedCharacterFrame }
+  >();
+  private readonly remoteAnimation: RemoteAnimationConfig;
+
+  constructor(options: CharacterSpriteLibraryOptions = {}) {
+    this.remoteAnimation = options.remoteAnimation ?? REMOTE_ANIMATION_CONFIG;
+    if (!this.remoteAnimation.enabled) {
+      const paths = new Set<string>();
+      for (const set of Object.values(CHARACTER_ANIMATIONS)) {
+        for (const animation of Object.values(set)) {
+          for (const frame of animation.frames) paths.add(frame);
+        }
+      }
+      for (const path of paths) {
+        const image = new Image();
+        image.decoding = "async";
+        image.src = path;
+        this.images.set(path, image);
+      }
+    }
+
+    // WebP atlases are primed one selected fighter/skin at a time by remoteFrameFor.
+    // This makes every move ready during the countdown without loading the
+    // complete roster library up front.
+  }
+
+  destroy(): void {
+    this.matchPreloadAbort?.abort();
+    this.matchPreloadAbort = undefined;
+    this.activeAtlasImages.clear();
+    this.primedFighterSkins.clear();
+    this.remoteImages.clear();
+    this.pinnedRemoteUrls.clear();
+    this.failedRemoteImages.clear();
+    this.lastResolvedAtlasFrames.clear();
+  }
+
+  prepareMatch(selectionsIn: readonly FighterSkinSelection[]): void {
+    const selections = withWeaponPacks(selectionsIn);
+    this.matchPreloadAbort?.abort();
+    this.matchPreloadAbort = undefined;
+    const resolvedSelections = selections.map(({ fighter, skin }) => ({
+      fighter,
+      ...remoteAnimationSetForFighter(fighter, skin, this.remoteAnimation),
+    }));
+    const selected = new Set(
+      resolvedSelections.map(({ fighter, skin }) => `${fighter}:${skin}`),
+    );
+    const keepUrls = new Set(
+      resolvedSelections.flatMap(({ animations }) => {
+        return Object.values(animations).map(({ mediaUrl }) => mediaUrl);
+      }),
+    );
+    for (const url of this.remoteImages.keys()) {
+      if (!keepUrls.has(url)) this.remoteImages.delete(url);
+    }
+    for (const url of this.pinnedRemoteUrls) {
+      if (!keepUrls.has(url)) this.pinnedRemoteUrls.delete(url);
+    }
+    for (const url of this.failedRemoteImages) {
+      if (!keepUrls.has(url)) this.failedRemoteImages.delete(url);
+    }
+    for (const fighterSkin of this.primedFighterSkins) {
+      if (!selected.has(fighterSkin)) this.primedFighterSkins.delete(fighterSkin);
+    }
+    // Recoloured atlases of skins that left the roster are freed.
+    releaseRecoloredImages("match", resolvedSelections.flatMap(({ animations }) =>
+      Object.values(animations).flatMap(({ mediaUrl, palette }) => palette ? [{ url: mediaUrl, swaps: palette }] : [])));
+    this.activeAtlasImages.clear();
+    this.lastResolvedAtlasFrames.clear();
+  }
+
+  async preloadMatch(
+    selectionsIn: readonly FighterSkinSelection[],
+    options: CharacterPreloadOptions = {},
+  ): Promise<void> {
+    // the packs of the fighters in play, all three states each (unarmed, cleaver, mallet); no other pack is loaded
+    const selections = withWeaponPacks(selectionsIn);
+    this.prepareMatch(selectionsIn);
+    const controller = new AbortController();
+    this.matchPreloadAbort = controller;
+    const abortFromCaller = (): void => controller.abort(options.signal?.reason);
+    if (options.signal?.aborted) abortFromCaller();
+    else options.signal?.addEventListener("abort", abortFromCaller, { once: true });
+
+    const animationSets = selections.map(({ fighter, skin }) => {
+      const resolved = remoteAnimationSetForFighter(fighter, skin, this.remoteAnimation);
+      return {
+        identity: fighter as string,
+        skin: resolved.skin,
+        animations: resolved.animations,
+      };
+    });
+    const definitions = new Map<string, RemoteAnimationDefinition>();
+    for (const { animations } of animationSets) {
+      for (const definition of Object.values(animations)) {
+        definitions.set(definition.mediaUrl, definition);
+      }
+    }
+    const prioritySlots: readonly RemoteAnimationSlot[] = [
+      "entrance",
+      "idle",
+      "dash",
+      "run",
+      "jump_squat",
+      "jump",
+      "fall",
+      "jab",
+      "neutral_special",
+      "side_special",
+      "up_special",
+      "down_special",
+      "shield",
+      "hurt",
+      "knockback",
+    ];
+    const priorityUrls = new Set(
+      animationSets.flatMap(({ animations }) =>
+        prioritySlots.map((slot) => animations[slot].mediaUrl)
+      ),
+    );
+    const queue = [...definitions.values()].sort((left, right) =>
+      Number(priorityUrls.has(right.mediaUrl)) - Number(priorityUrls.has(left.mediaUrl))
+    );
+    let completed = 0;
+    options.onProgress?.({ completed, total: queue.length });
+
+    const worker = async (): Promise<void> => {
+      while (queue.length > 0) {
+        if (controller.signal.aborted) throw controller.signal.reason ?? new DOMException("Aborted", "AbortError");
+        const definition = queue.shift();
+        if (!definition) return;
+        try {
+          if (priorityUrls.has(definition.mediaUrl)) {
+            this.pinnedRemoteUrls.add(definition.mediaUrl);
+            await this.preloadRemoteDefinition(definition, controller.signal);
+          } else if (definition.palette) {
+            // Recolour during loading, not the first time a move shows up mid-match.
+            await atlasImageUrl(definition);
+          } else if (typeof fetch === "function") {
+            const response = await fetch(definition.mediaUrl, {
+              cache: "force-cache",
+              signal: controller.signal,
+            });
+            if (response.ok) await response.arrayBuffer();
+          }
+        } catch (error) {
+          if (controller.signal.aborted) throw error;
+          // A later Image request remains the recovery path for a transient
+          // cache or decode failure. Known missing private slots already point
+          // at the complete 00 fallback before reaching this loader.
+        } finally {
+          completed += 1;
+          options.onProgress?.({ completed, total: definitions.size });
+        }
+      }
+    };
+
+    try {
+      const concurrency = Math.max(1, Math.min(6, options.concurrency ?? 4));
+      await Promise.all(
+        Array.from({ length: Math.min(concurrency, Math.max(1, queue.length)) }, () => worker()),
+      );
+      for (const { identity, skin } of animationSets) {
+        this.primedFighterSkins.add(`${identity}:${skin}`);
+      }
+    } finally {
+      options.signal?.removeEventListener("abort", abortFromCaller);
+      if (this.matchPreloadAbort === controller) this.matchPreloadAbort = undefined;
+    }
+  }
+
+  frameFor(
+    fighter: FighterSnapshot,
+    elapsedSeconds: number,
+  ): ResolvedCharacterFrame | null {
+    if (this.remoteAnimation.enabled) {
+      return this.remoteFrameFor(fighter, elapsedSeconds);
+    }
+
+    const animationName = animationForFighter(fighter);
+    const animation = CHARACTER_ANIMATIONS[fighter.fighter][animationName];
+    const frameCount = animation.frames.length;
+    const actionFrame = Math.max(0, fighter.moveFrame);
+    const rawIndex =
+      animationName === "idle" || animationName === "run" || animationName === "victory"
+        ? Math.floor((elapsedSeconds + fighter.slot * 0.17) * animation.fps)
+        : Math.floor(actionFrame / Math.max(1, Math.round(60 / animation.fps)));
+    const index = animation.loop ? rawIndex % frameCount : Math.min(frameCount - 1, rawIndex);
+    const path = animation.frames[index] ?? animation.frames[0];
+    if (!path) return null;
+    const image = this.images.get(path);
+    return image?.complete && image.naturalWidth > 0
+      ? { image, source: "local" }
+      : null;
+  }
+
+  usesAtlasAnimations(): boolean {
+    return this.remoteAnimation.enabled;
+  }
+
+  private remoteFrameFor(
+    fighter: FighterSnapshot,
+    elapsedSeconds: number,
+  ): ResolvedCharacterFrame | null {
+    if (!this.remoteAnimation.enabled) return null;
+    let slot = remoteAnimationSlotForFighter(fighter);
+    if (!slot) return null;
+    // The render pack follows the weapon in hand (`wren`, `wren-cleaver`, `wren-mallet`).
+    const pack = fighter.renderPack in this.remoteAnimation.fighters ? fighter.renderPack : fighter.fighter;
+    // round 6: the movement clips are chosen by PHASE (animPhase.ts, one step a sim frame), not by time
+    const phase = this.phase.step(fighter, this.simFrame, fighter.renderPack);
+    this.forcedIndex = phase ? phase.index : undefined;
+    if (phase) slot = phase.slot as RemoteAnimationSlot;
+    const resolved = remoteAnimationSetForFighter(
+      pack as FighterId,
+      fighter.skin,
+      this.remoteAnimation,
+    );
+    return this.resolveRemoteFrame(
+      fighter,
+      elapsedSeconds,
+      slot,
+      resolved.animations[slot],
+      fighter.slot,
+      pack,
+      resolved.skin,
+      resolved.animations,
+    );
+  }
+
+  private resolveRemoteFrame(
+    fighter: FighterSnapshot,
+    elapsedSeconds: number,
+    slot: RemoteAnimationSlot,
+    definition: RemoteAnimationDefinition,
+    track: number,
+    identity: string,
+    animationSkin: SkinId,
+    animations: Readonly<Record<RemoteAnimationSlot, RemoteAnimationDefinition>>,
+  ): ResolvedCharacterFrame | null {
+    const previous = this.lastResolvedAtlasFrames.get(track);
+    const stableFallback = previous?.identity === identity && previous.skin === animationSkin
+      ? previous.frame
+      : null;
+    if (this.failedRemoteImages.has(definition.mediaUrl)) return stableFallback;
+    const key = `${identity}:${animationSkin}:${slot}:${fighter.currentMove ?? fighter.state}`;
+    let active = this.activeAtlasImages.get(track);
+    if (!active || active.key !== key) {
+      const image = this.loadRemoteImage(definition, track);
+      active = {
+        key,
+        image,
+        startedAt: elapsedSeconds,
+        lastElapsed: elapsedSeconds,
+        frameCursor: 0,
+      };
+      this.activeAtlasImages.set(track, active);
+      this.primeAnimationSet(identity, animationSkin, animations, definition.mediaUrl);
+    }
+    const image = active.image;
+    if (
+      !image.complete ||
+      image.naturalWidth <= 0
+    ) return stableFallback;
+    if (typeof image.decode === "function" && !this.decodedRemoteImages.has(image)) {
+      this.ensureRemoteImageDecoded(image);
+      return stableFallback;
+    }
+    const frameIndex = this.forcedIndex !== undefined
+      ? Math.min(definition.frameCount - 1, Math.max(0, this.forcedIndex))
+      : this.frameIndexFor(
+        fighter,
+        slot,
+        definition,
+        active,
+        elapsedSeconds,
+      );
+    const resolved: ResolvedCharacterFrame = {
+      image,
+      source: "remote",
+      attributionUrl: definition.sourcePage,
+      sourceFacing: definition.sourceFacing,
+      sourceRect: definition.trim
+        ? { x: frameIndex * definition.trim.cw, y: 0, width: definition.trim.cw, height: definition.trim.ch }
+        : {
+          x: (frameIndex % definition.columns) * definition.cellSize,
+          y: Math.floor(frameIndex / definition.columns) * definition.cellSize,
+          width: definition.cellSize,
+          height: definition.cellSize,
+        },
+      ...(definition.trim ? { trimOffset: { x: definition.trim.ox, y: definition.trim.oy } } : {}),
+      ...(() => {
+        const ps = hasPack(identity) ? PACK_DATA.packs[identity]!.slots[resolvePackSlot(identity, slot)] : undefined;
+        const row = ps?.anchor?.[Math.min(frameIndex, (ps.anchor?.length ?? 1) - 1)];
+        return ps && row !== undefined ? { anchorY: row - ps.oy } : {};
+      })(),
+    };
+    this.lastResolvedAtlasFrames.set(track, {
+      identity,
+      skin: animationSkin,
+      frame: resolved,
+    });
+    return resolved;
+  }
+
+  private loadRemoteImage(
+    definition: RemoteAnimationDefinition,
+    fighterSlot?: number,
+  ): HTMLImageElement {
+    const cached = this.remoteImages.get(definition.mediaUrl);
+    if (cached) {
+      this.remoteImages.delete(definition.mediaUrl);
+      this.remoteImages.set(definition.mediaUrl, cached);
+      return cached;
+    }
+    const image = new Image();
+    image.decoding = "async";
+    image.referrerPolicy = "no-referrer";
+    image.addEventListener(
+      "error",
+      () => {
+        this.failedRemoteImages.add(definition.mediaUrl);
+        this.remoteImages.delete(definition.mediaUrl);
+        if (fighterSlot !== undefined && this.activeAtlasImages.get(fighterSlot)?.image === image) {
+          this.activeAtlasImages.delete(fighterSlot);
+        }
+      },
+      { once: true },
+    );
+    if (definition.palette) {
+      // Until the recolour lands the image has no source, so frame lookups
+      // keep their stable fallback exactly as for a slow download.
+      void atlasImageUrl(definition).then((url) => {
+        image.src = url;
+        this.ensureRemoteImageDecoded(image);
+      });
+    } else {
+      image.src = definition.mediaUrl;
+      this.ensureRemoteImageDecoded(image);
+    }
+    this.remoteImages.set(definition.mediaUrl, image);
+    this.trimRemoteImages();
+    return image;
+  }
+
+  private async preloadRemoteDefinition(
+    definition: RemoteAnimationDefinition,
+    signal: AbortSignal,
+  ): Promise<void> {
+    const image = this.loadRemoteImage(definition);
+    if (!image.complete || image.naturalWidth <= 0) {
+      await new Promise<void>((resolve, reject) => {
+        const onAbort = (): void => reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
+        image.addEventListener("load", () => resolve(), { once: true });
+        image.addEventListener("error", () => resolve(), { once: true });
+        signal.addEventListener("abort", onAbort, { once: true });
+      });
+    }
+    if (signal.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
+    await this.ensureRemoteImageDecoded(image);
+  }
+
+  private ensureRemoteImageDecoded(image: HTMLImageElement): Promise<void> {
+    if (
+      typeof image.decode !== "function" ||
+      this.decodedRemoteImages.has(image)
+    ) return Promise.resolve();
+    const pending = this.remoteDecodePromises.get(image);
+    if (pending) return pending;
+    this.pendingRemoteDecodes.add(image);
+    const decode = image.decode()
+      .then(() => {
+        this.decodedRemoteImages.add(image);
+        this.warmRemoteImage(image);
+      })
+      .catch(() => {
+        // WebKit can reject decode() for a complete, drawable image. A guarded
+        // Canvas read is a valid recovery path; if that also fails, removing the
+        // pending flag lets the next frame retry decode() instead of wedging the
+        // animation forever.
+        if (image.complete && image.naturalWidth > 0 && this.warmRemoteImage(image)) {
+          this.decodedRemoteImages.add(image);
+        }
+      })
+      .finally(() => {
+        this.pendingRemoteDecodes.delete(image);
+        this.remoteDecodePromises.delete(image);
+      });
+    this.remoteDecodePromises.set(image, decode);
+    return decode;
+  }
+
+  private warmRemoteImage(image: HTMLImageElement): boolean {
+    const canvas = this.warmCanvas;
+    const context = this.warmContext;
+    if (!canvas || !context) return false;
+    try {
+      canvas.width = 1;
+      canvas.height = 1;
+      context.clearRect(0, 0, 1, 1);
+      context.drawImage(image, 0, 0, 1, 1);
+      // Force the upload to complete during the entrance rather than on the
+      // first combat frame that switches to this atlas.
+      context.getImageData(0, 0, 1, 1);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  private trimRemoteImages(): void {
+    if (this.remoteImages.size <= 32) return;
+    const activeImages = new Set(
+      [...this.activeAtlasImages.values()].map(({ image }) => image),
+    );
+    for (const [url, image] of this.remoteImages) {
+      if (this.remoteImages.size <= 32) break;
+      if (this.pinnedRemoteUrls.has(url) || activeImages.has(image)) continue;
+      this.remoteImages.delete(url);
+    }
+  }
+
+  private primeAnimationSet(
+    identity: string,
+    skin: SkinId,
+    animations: Readonly<Record<RemoteAnimationSlot, RemoteAnimationDefinition>>,
+    activeUrl: string,
+  ): void {
+    const fighterSkin = `${identity}:${skin}`;
+    if (this.primedFighterSkins.has(fighterSkin)) return;
+    this.primedFighterSkins.add(fighterSkin);
+    if (typeof window === "undefined" || typeof fetch === "undefined") return;
+    const decodedSlots: readonly RemoteAnimationSlot[] = [
+      "idle",
+      "crouch",
+      "walk",
+      "run",
+      "jump",
+      "fall",
+      "jab",
+      "grab_hold",
+      "grabbed",
+    ];
+    for (const slot of decodedSlots) {
+      const definition = animations[slot];
+      this.pinnedRemoteUrls.add(definition.mediaUrl);
+      this.loadRemoteImage(definition);
+    }
+    const pending = Object.values(animations)
+      .filter(({ mediaUrl }) => mediaUrl !== activeUrl);
+    // Cache every compressed atlas (recoloured, for palette skins) in bounded
+    // batches during the entrance. Only frequent actions are decoded eagerly,
+    // which avoids both combat-time network stalls and an all-at-once GPU
+    // memory spike.
+    void (async () => {
+      for (let index = 0; index < pending.length; index += 3) {
+        await Promise.all(pending.slice(index, index + 3).map(async (definition) => {
+          try {
+            if (definition.palette) {
+              await atlasImageUrl(definition);
+              return;
+            }
+            const response = await fetch(definition.mediaUrl, { cache: "force-cache" });
+            if (response.ok) await response.arrayBuffer();
+          } catch {
+            // The normal Image request remains the source of truth on failure.
+          }
+        }));
+      }
+    })();
+  }
+
+  private frameIndexFor(
+    fighter: FighterSnapshot,
+    slot: RemoteAnimationSlot,
+    definition: RemoteAnimationDefinition,
+    active: ActiveAtlasAnimation,
+    elapsedSeconds: number,
+  ): number {
+    if (fighter.currentMove) {
+      // round 4A: the engine knows the clip's loops and holds (the ground pound plunges on its loop frames): it names the art frame
+      if (typeof fighter.artFrame === "number") return Math.min(Math.max(0, definition.frameCount - 1), fighter.artFrame);
+      return moveAnimationFrame(
+        fighter.moveFrame,
+        weaponDefinition(getFighterDefinition(fighter.fighter), fighter.weapon).attacks[fighter.currentMove],
+        definition.frameCount,
+        hasPack(fighter.renderPack)
+          ? PACK_DATA.packs[fighter.renderPack]!.slots[resolvePackSlot(fighter.renderPack, slot)]!.strike ?? undefined
+          : (fighter.weapon ? WEAPON_KEY_FRAMES[slot] : undefined) ?? FIGHTER_VISUAL_MANIFESTS[fighter.fighter].keyFrames[slot],
+      );
+    }
+
+    const authoredStateFrames: Partial<Record<RemoteAnimationSlot, number>> = {
+      turn: 5,
+      spot_dodge: 25,
+      roll_forward: 25,
+      roll_back: 25,
+      air_dodge: 31,
+      item_attack: 13,
+      item_pickup: 8,
+      grab: 23,
+      forward_throw: 16,
+      back_throw: 16,
+      up_throw: 16,
+      down_throw: 16,
+      entrance: 120,
+      taunt: 60,
+    };
+    const fighterDefinition = getFighterDefinition(fighter.fighter);
+    const stateFrames = slot === "entrance" && fighter.state === "respawn"
+      ? 45
+      : slot === "jump_squat"
+        ? effectiveJumpSquatFrames(fighterDefinition.jumpSquatFrames)
+        : slot === "dash"
+          ? fighterDefinition.initialDashFrames
+          : authoredStateFrames[slot];
+    if (stateFrames) {
+      const progress = Math.min(
+        1,
+        Math.max(0, elapsedSeconds - active.startedAt) * 60 / stateFrames,
+      );
+      const frameIndex = Math.min(
+        definition.frameCount - 1,
+        Math.floor(progress * definition.frameCount),
+      );
+      return definition.reversePlayback
+        ? definition.frameCount - 1 - frameIndex
+        : frameIndex;
+    }
+
+    const loops =
+      slot === "idle" ||
+      slot === "crouch" ||
+      slot === "walk" ||
+      slot === "run" ||
+      slot === "fall" ||
+      slot === "ledge" ||
+      slot === "shield" ||
+      slot === "item_hold" ||
+      slot === "grab_hold" ||
+      slot === "grabbed" ||
+      slot === "knockback" ||
+      slot === "downed" ||
+      slot === "victory";
+    if (loops) {
+      const delta = Math.min(0.1, Math.max(0, elapsedSeconds - active.lastElapsed));
+      active.lastElapsed = elapsedSeconds;
+      let playbackFps = definition.fps;
+      if ((slot === "walk" || slot === "run") && hasPack(fighter.renderPack)) {
+        // THE RUN LOOP IS DRIVEN BY THE GROUND, not by time: the loop's frames per world unit travelled = its frames / (stride_H x H),
+        // so the feet stay planted whatever the speed (wall RUN reads runCursorAdvance, this very function).
+        const dx = active.lastX === undefined ? 0 : fighter.position.x - active.lastX;
+        active.lastX = fighter.position.x;
+        active.frameCursor += runCursorAdvance(fighter.renderPack, grounded(fighter) ? dx : 0);
+        return Math.floor(active.frameCursor) % definition.frameCount;
+      }
+      if (slot === "walk" || slot === "run") {
+        const runSpeed = fighterDefinition.runSpeed;
+        const speedRatio = Math.min(1, Math.abs(fighter.velocity.x) / runSpeed);
+        playbackFps = slot === "walk"
+          ? 8 + speedRatio * 10
+          : definition.fps * Math.max(0.62, speedRatio);
+      }
+      active.frameCursor += delta * playbackFps;
+      return Math.floor(active.frameCursor) % definition.frameCount;
+    }
+
+    const rawIndex = Math.floor(
+      Math.max(0, elapsedSeconds - active.startedAt) * definition.fps,
+    );
+    return Math.min(definition.frameCount - 1, rawIndex);
+  }
+
+}

@@ -1,0 +1,489 @@
+{
+  "generatedBy": "scripts/fighter_packs.mjs",
+  "version": 1,
+  "cellSize": 192,
+  "columns": 8,
+  "excludedCandidates": {
+    "godinez-free": {
+      "sourceProvenance": "assets-source/open-fighters/2d/godinez-free/PROVENANCE.md",
+      "sourceSha256Manifest": "assets-source/open-fighters/2d/godinez-free/SHA256SUMS",
+      "reason": "The free archive contains two unlabeled sprite sheets without clip metadata or source files; frame-to-action segmentation cannot be established without guessing."
+    }
+  },
+  "fighters": {
+    "wren": {
+      "displayName": "Wren",
+      "author": "Knockoff Isle (Blender, code)",
+      "sourcePage": "https://github.com/ep3-knockoff-isle/art",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "defaultFps": 12,
+      "preferredScale": 1,
+      "actions": {
+        "idle": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/idle.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 10
+        },
+        "crouch": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/crouch.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "run": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/run.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 14
+        },
+        "jump_squat": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/jump_squat.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "jump": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/jump.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "double_jump": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/double_jump.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 14
+        },
+        "fall": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/fall.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 12
+        },
+        "fast_fall": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/fast_fall.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "jab": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/jab.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "forward_tilt": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/forward_tilt.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "down_tilt": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/down_tilt.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "forward_smash": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/forward_smash.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "up_smash": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/up_smash.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "down_smash": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/down_smash.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "neutral_air": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/neutral_air.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "forward_air": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/forward_air.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "down_air": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/down_air.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "up_special": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/up_special.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "down_special": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/down_special.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "spot_dodge": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/spot_dodge.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "roll_forward": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/roll_forward.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "air_dodge": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/air_dodge.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "item_pickup": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/item_pickup.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "item_attack": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/item_attack.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "hurt": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/hurt.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 12
+        },
+        "knockback": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/knockback.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 16
+        },
+        "victory": {
+          "type": "strip",
+          "sheet": "fighters/wren/sprites/victory.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 8
+        }
+      },
+      "slots": {
+        "direct": {
+          "idle": "idle",
+          "crouch": "crouch",
+          "run": "run",
+          "jump_squat": "jump_squat",
+          "jump": "jump",
+          "double_jump": "double_jump",
+          "fall": "fall",
+          "fast_fall": "fast_fall",
+          "jab": "jab",
+          "forward_tilt": "forward_tilt",
+          "down_tilt": "down_tilt",
+          "forward_smash": "forward_smash",
+          "up_smash": "up_smash",
+          "down_smash": "down_smash",
+          "neutral_air": "neutral_air",
+          "forward_air": "forward_air",
+          "down_air": "down_air",
+          "up_special": "up_special",
+          "down_special": "down_special",
+          "spot_dodge": "spot_dodge",
+          "roll_forward": "roll_forward",
+          "air_dodge": "air_dodge",
+          "item_pickup": "item_pickup",
+          "item_attack": "item_attack",
+          "hurt": "hurt",
+          "knockback": "knockback",
+          "victory": "victory"
+        },
+        "adapted": {},
+        "author_required": {
+          "walk": "run",
+          "turn": "idle",
+          "dash": "run",
+          "dash_attack": "forward_tilt",
+          "up_tilt": "neutral_air",
+          "back_air": "neutral_air",
+          "up_air": "jab",
+          "neutral_special": "jab",
+          "side_special": "forward_tilt",
+          "roll_back": "roll_forward",
+          "shield": "crouch",
+          "item_hold": "idle",
+          "grab": "jab",
+          "grab_hold": "jab",
+          "grabbed": "hurt",
+          "forward_throw": "jab",
+          "back_throw": "jab",
+          "up_throw": "jab",
+          "down_throw": "jab",
+          "downed": "hurt",
+          "ledge": "fall",
+          "entrance": "idle",
+          "taunt": "victory"
+        }
+      }
+    },
+    "hob": {
+      "displayName": "Hob",
+      "author": "Knockoff Isle (Blender, code)",
+      "sourcePage": "https://github.com/ep3-knockoff-isle/art",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "defaultFps": 12,
+      "preferredScale": 1,
+      "actions": {
+        "idle": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/idle.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 10
+        },
+        "crouch": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/crouch.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "run": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/run.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 14
+        },
+        "jump_squat": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/jump_squat.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "jump": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/jump.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "double_jump": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/double_jump.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 14
+        },
+        "fall": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/fall.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 12
+        },
+        "fast_fall": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/fast_fall.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "jab": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/jab.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "forward_tilt": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/forward_tilt.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "down_tilt": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/down_tilt.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "forward_smash": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/forward_smash.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "up_smash": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/up_smash.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "down_smash": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/down_smash.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "neutral_air": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/neutral_air.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "forward_air": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/forward_air.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "down_air": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/down_air.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "up_special": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/up_special.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "down_special": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/down_special.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "spot_dodge": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/spot_dodge.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "roll_forward": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/roll_forward.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "air_dodge": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/air_dodge.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "item_pickup": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/item_pickup.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "item_attack": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/item_attack.png",
+          "frameWidth": 192,
+          "frameHeight": 192
+        },
+        "hurt": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/hurt.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 12
+        },
+        "knockback": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/knockback.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 16
+        },
+        "victory": {
+          "type": "strip",
+          "sheet": "fighters/hob/sprites/victory.png",
+          "frameWidth": 192,
+          "frameHeight": 192,
+          "fps": 8
+        }
+      },
+      "slots": {
+        "direct": {
+          "idle": "idle",
+          "crouch": "crouch",
+          "run": "run",
+          "jump_squat": "jump_squat",
+          "jump": "jump",
+          "double_jump": "double_jump",
+          "fall": "fall",
+          "fast_fall": "fast_fall",
+          "jab": "jab",
+          "forward_tilt": "forward_tilt",
+          "down_tilt": "down_tilt",
+          "forward_smash": "forward_smash",
+          "up_smash": "up_smash",
+          "down_smash": "down_smash",
+          "neutral_air": "neutral_air",
+          "forward_air": "forward_air",
+          "down_air": "down_air",
+          "up_special": "up_special",
+          "down_special": "down_special",
+          "spot_dodge": "spot_dodge",
+          "roll_forward": "roll_forward",
+          "air_dodge": "air_dodge",
+          "item_pickup": "item_pickup",
+          "item_attack": "item_attack",
+          "hurt": "hurt",
+          "knockback": "knockback",
+          "victory": "victory"
+        },
+        "adapted": {},
+        "author_required": {
+          "walk": "run",
+          "turn": "idle",
+          "dash": "run",
+          "dash_attack": "forward_tilt",
+          "up_tilt": "neutral_air",
+          "back_air": "neutral_air",
+          "up_air": "jab",
+          "neutral_special": "jab",
+          "side_special": "forward_tilt",
+          "roll_back": "roll_forward",
+          "shield": "crouch",
+          "item_hold": "idle",
+          "grab": "jab",
+          "grab_hold": "jab",
+          "grabbed": "hurt",
+          "forward_throw": "jab",
+          "back_throw": "jab",
+          "up_throw": "jab",
+          "down_throw": "jab",
+          "downed": "hurt",
+          "ledge": "fall",
+          "entrance": "idle",
+          "taunt": "victory"
+        }
+      }
+    }
+  }
+}

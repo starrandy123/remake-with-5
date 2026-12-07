@@ -1,0 +1,519 @@
+{
+  "$schema": "../fighter.schema.json",
+  "schemaVersion": 1,
+  "status": "ready",
+  "id": "hob",
+  "kind": "2d",
+  "order": 20,
+  "identity": {
+    "displayName": "Hob",
+    "archetype": "Anvil Bruiser",
+    "playstyle": "Slow and heavy: big swings, short hops, hard to launch",
+    "colors": {
+      "primary": "#E0823B",
+      "secondary": "#141018",
+      "accent": "#1FA39A"
+    }
+  },
+  "gameplay": {
+    "size": {
+      "width": 56,
+      "height": 88
+    },
+    "spriteReferenceHeight": 93.6,
+    "weight": 130,
+    "dash": 1.6,
+    "dashFrames": 9,
+    "run": 1.43,
+    "air": 0.85,
+    "gravity": 0.1647,
+    "fall": 1.85,
+    "fastFall": 2.3,
+    "jump": 3.458,
+    "doubleJump": 2.067,
+    "jumpSquat": 2,
+    "shortHop": 0.62,
+    "specials": {
+      "neutral-special": {
+        "label": "Airbag Pop",
+        "damage": 8,
+        "projectile": {
+          "kind": "capsule",
+          "speed": 470,
+          "gravity": 560,
+          "launchVelocityY": 260,
+          "lifetimeFrames": 80,
+          "radius": 15,
+          "bounces": 1,
+          "absorbable": true
+        }
+      },
+      "side-special": {
+        "label": "Rocket Sled",
+        "damage": 12,
+        "specialMovement": {
+          "kind": "ground-steered",
+          "speed": 600
+        },
+        "radius": 50
+      },
+      "up-special": {
+        "label": "Ejector Seat",
+        "damage": 8,
+        "specialMovement": {
+          "kind": "steered-rise",
+          "riseSpeed": 700,
+          "horizontalSpeed": 240,
+          "steerFrames": 22
+        },
+        "radius": 46
+      },
+      "down-special": {
+        "label": "Impact Brace",
+        "damage": 13,
+        "startup": 5,
+        "active": 16,
+        "counters": true,
+        "radius": 54
+      }
+    },
+    "attacks": {
+      "jab": {
+        "label": "Hob Jab",
+        "startup": 5,
+        "active": 3,
+        "recovery": 11,
+        "damage": 6,
+        "angle": 45,
+        "baseKnockback": 11,
+        "knockbackGrowth": 4,
+        "hitstun": 14,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 40,
+              "y": 4
+            },
+            "radius": 18,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 18,
+        "offset": {
+          "x": 40,
+          "y": 4
+        }
+      },
+      "forward-tilt": {
+        "label": "Hob Haymaker",
+        "startup": 7,
+        "active": 4,
+        "recovery": 13,
+        "damage": 10,
+        "angle": 38,
+        "baseKnockback": 13,
+        "knockbackGrowth": 5,
+        "hitstun": 17,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 38,
+              "y": 2
+            },
+            "radius": 17,
+            "kind": "normal",
+            "priority": 1
+          },
+          {
+            "offset": {
+              "x": 62,
+              "y": 2
+            },
+            "radius": 16,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 17,
+        "offset": {
+          "x": 38,
+          "y": 2
+        }
+      },
+      "down-tilt": {
+        "label": "Hob Stomp Sweep",
+        "startup": 7,
+        "active": 3,
+        "recovery": 13,
+        "damage": 8,
+        "angle": 68,
+        "baseKnockback": 12,
+        "knockbackGrowth": 5,
+        "hitstun": 16,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 44,
+              "y": -32
+            },
+            "radius": 18,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 18,
+        "offset": {
+          "x": 44,
+          "y": -32
+        }
+      },
+      "up-smash": {
+        "label": "Hob Uppercut",
+        "startup": 13,
+        "active": 5,
+        "recovery": 20,
+        "damage": 18,
+        "angle": 76,
+        "baseKnockback": 21,
+        "knockbackGrowth": 10,
+        "hitstun": 30,
+        "hitstop": 6,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 16,
+              "y": 46
+            },
+            "radius": 26,
+            "kind": "normal",
+            "priority": 1
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 78
+            },
+            "radius": 26,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 26,
+        "offset": {
+          "x": 16,
+          "y": 46
+        }
+      },
+      "forward-smash": {
+        "label": "Hob Haul",
+        "startup": 14,
+        "active": 5,
+        "recovery": 22,
+        "damage": 21,
+        "angle": 38,
+        "baseKnockback": 22,
+        "knockbackGrowth": 10,
+        "hitstun": 32,
+        "hitstop": 6,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 46,
+              "y": 2
+            },
+            "radius": 24,
+            "kind": "normal",
+            "priority": 1
+          },
+          {
+            "offset": {
+              "x": 76,
+              "y": 2
+            },
+            "radius": 24,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 24,
+        "offset": {
+          "x": 46,
+          "y": 2
+        }
+      },
+      "down-smash": {
+        "label": "Hob Quake",
+        "startup": 12,
+        "active": 6,
+        "recovery": 22,
+        "damage": 17,
+        "angle": 50,
+        "baseKnockback": 20,
+        "knockbackGrowth": 9,
+        "hitstun": 30,
+        "hitstop": 6,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 56,
+              "y": -34
+            },
+            "radius": 22,
+            "kind": "normal",
+            "priority": 1
+          },
+          {
+            "offset": {
+              "x": -56,
+              "y": -34
+            },
+            "radius": 22,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 22,
+        "offset": {
+          "x": 56,
+          "y": -34
+        }
+      },
+      "neutral-air": {
+        "label": "Hob Spin",
+        "startup": 6,
+        "active": 5,
+        "recovery": 12,
+        "damage": 7,
+        "angle": 45,
+        "baseKnockback": 11,
+        "knockbackGrowth": 4,
+        "hitstun": 14,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "radius": 46,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 46,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "forward-air": {
+        "label": "Hob Swing",
+        "startup": 7,
+        "active": 4,
+        "recovery": 14,
+        "damage": 10,
+        "angle": 38,
+        "baseKnockback": 13,
+        "knockbackGrowth": 5,
+        "hitstun": 17,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 50,
+              "y": 0
+            },
+            "radius": 26,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 26,
+        "offset": {
+          "x": 50,
+          "y": 0
+        }
+      },
+      "back-air": {
+        "label": "Hob Heel Drop",
+        "startup": 7,
+        "active": 4,
+        "recovery": 14,
+        "damage": 8,
+        "angle": 62,
+        "baseKnockback": 12,
+        "knockbackGrowth": 5,
+        "hitstun": 16,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 20,
+              "y": -42
+            },
+            "radius": 24,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 24,
+        "offset": {
+          "x": 20,
+          "y": -42
+        }
+      },
+      "up-air": {
+        "label": "Hob Rocket Hop",
+        "startup": 8,
+        "active": 8,
+        "recovery": 16,
+        "damage": 13,
+        "angle": 80,
+        "baseKnockback": 19,
+        "knockbackGrowth": 9,
+        "hitstun": 26,
+        "hitstop": 6,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 54
+            },
+            "radius": 30,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 30,
+        "offset": {
+          "x": 0,
+          "y": 54
+        },
+        "movement": {
+          "x": 0,
+          "y": 930
+        },
+        "airMovement": {
+          "x": 0,
+          "y": 930
+        }
+      },
+      "down-air": {
+        "label": "Hob Anvil",
+        "startup": 9,
+        "active": 10,
+        "recovery": 12,
+        "damage": 16,
+        "angle": 290,
+        "baseKnockback": 20,
+        "knockbackGrowth": 9,
+        "hitstun": 28,
+        "hitstop": 6,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 0,
+              "y": -48
+            },
+            "radius": 30,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 30,
+        "offset": {
+          "x": 0,
+          "y": -48
+        },
+        "movement": {
+          "x": 0,
+          "y": -1600
+        },
+        "airMovement": {
+          "x": 0,
+          "y": -1600
+        }
+      }
+    }
+  },
+  "visual": {
+    "sourceFacing": "right",
+    "attribution": "Our own art: Hob rendered by art/render_strips.py (Blender 5.2.2 headless, no image textures, no downloads)",
+    "sourcePage": "https://github.com/ep3-knockoff-isle/art",
+    "license": {
+      "id": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "keyFrames": {
+      "jab": 3,
+      "forward_tilt": 4,
+      "neutral_air": 3,
+      "down_tilt": 3,
+      "forward_air": 3,
+      "down_air": 3,
+      "up_special": 2,
+      "down_special": 8,
+      "up_smash": 6,
+      "forward_smash": 5,
+      "down_smash": 7
+    },
+    "skins": [
+      {
+        "name": "Cobalt",
+        "swaps": [
+          {
+            "from": "#cea521",
+            "to": "#2a5cdc",
+            "tolerance": 30
+          },
+          {
+            "from": "#d14637",
+            "to": "#f0b428",
+            "tolerance": 20
+          }
+        ]
+      },
+      {
+        "name": "Mint",
+        "swaps": [
+          {
+            "from": "#cea521",
+            "to": "#23c48a",
+            "tolerance": 30
+          }
+        ]
+      },
+      {
+        "name": "Rose",
+        "swaps": [
+          {
+            "from": "#cea521",
+            "to": "#e0508c",
+            "tolerance": 30
+          },
+          {
+            "from": "#d14637",
+            "to": "#18b4a0",
+            "tolerance": 20
+          }
+        ]
+      }
+    ]
+  },
+  "effects": {
+    "materials": {
+      "forward-smash": "heavy",
+      "down-air": "heavy",
+      "neutral-special": "energy",
+      "side-special": "fire",
+      "up-special": "wind"
+    },
+    "traits": [
+      "heavy"
+    ]
+  }
+}

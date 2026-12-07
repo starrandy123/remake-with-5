@@ -1,0 +1,519 @@
+{
+  "$schema": "../fighter.schema.json",
+  "schemaVersion": 1,
+  "status": "ready",
+  "id": "wren",
+  "kind": "2d",
+  "order": 10,
+  "identity": {
+    "displayName": "Wren",
+    "archetype": "Quick Skirmisher",
+    "playstyle": "Fast and light: quick strings, a long hop, easy to launch",
+    "colors": {
+      "primary": "#1FA39A",
+      "secondary": "#141018",
+      "accent": "#F2C14E"
+    }
+  },
+  "gameplay": {
+    "size": {
+      "width": 56,
+      "height": 88
+    },
+    "spriteReferenceHeight": 93.6,
+    "weight": 88,
+    "dash": 2.1,
+    "dashFrames": 7,
+    "run": 1.84,
+    "air": 1,
+    "gravity": 0.1607,
+    "fall": 1.75,
+    "fastFall": 2.206,
+    "jump": 3.537,
+    "doubleJump": 2.041,
+    "jumpSquat": 2,
+    "shortHop": 0.62,
+    "specials": {
+      "neutral-special": {
+        "label": "Airbag Pop",
+        "damage": 8,
+        "projectile": {
+          "kind": "capsule",
+          "speed": 470,
+          "gravity": 560,
+          "launchVelocityY": 260,
+          "lifetimeFrames": 80,
+          "radius": 15,
+          "bounces": 1,
+          "absorbable": true
+        }
+      },
+      "side-special": {
+        "label": "Rocket Sled",
+        "damage": 12,
+        "specialMovement": {
+          "kind": "ground-steered",
+          "speed": 600
+        },
+        "radius": 50
+      },
+      "up-special": {
+        "label": "Ejector Seat",
+        "damage": 8,
+        "specialMovement": {
+          "kind": "steered-rise",
+          "riseSpeed": 700,
+          "horizontalSpeed": 240,
+          "steerFrames": 22
+        },
+        "radius": 46
+      },
+      "down-special": {
+        "label": "Impact Brace",
+        "damage": 13,
+        "startup": 5,
+        "active": 16,
+        "counters": true,
+        "radius": 54
+      }
+    },
+    "attacks": {
+      "jab": {
+        "label": "Wren Jab",
+        "startup": 3,
+        "active": 3,
+        "recovery": 8,
+        "damage": 4,
+        "angle": 45,
+        "baseKnockback": 9,
+        "knockbackGrowth": 3,
+        "hitstun": 12,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 36,
+              "y": 4
+            },
+            "radius": 15,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 15,
+        "offset": {
+          "x": 36,
+          "y": 4
+        }
+      },
+      "forward-tilt": {
+        "label": "Wren Flick",
+        "startup": 5,
+        "active": 3,
+        "recovery": 10,
+        "damage": 7,
+        "angle": 40,
+        "baseKnockback": 11,
+        "knockbackGrowth": 4,
+        "hitstun": 15,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 34,
+              "y": 2
+            },
+            "radius": 14,
+            "kind": "normal",
+            "priority": 1
+          },
+          {
+            "offset": {
+              "x": 56,
+              "y": 2
+            },
+            "radius": 13,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 14,
+        "offset": {
+          "x": 34,
+          "y": 2
+        }
+      },
+      "down-tilt": {
+        "label": "Wren Sweep",
+        "startup": 5,
+        "active": 3,
+        "recovery": 10,
+        "damage": 6,
+        "angle": 70,
+        "baseKnockback": 10,
+        "knockbackGrowth": 4,
+        "hitstun": 14,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 40,
+              "y": -32
+            },
+            "radius": 15,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 15,
+        "offset": {
+          "x": 40,
+          "y": -32
+        }
+      },
+      "up-smash": {
+        "label": "Wren Updraft",
+        "startup": 9,
+        "active": 4,
+        "recovery": 15,
+        "damage": 13,
+        "angle": 78,
+        "baseKnockback": 20,
+        "knockbackGrowth": 9.5,
+        "hitstun": 24,
+        "hitstop": 6,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 14,
+              "y": 46
+            },
+            "radius": 22,
+            "kind": "normal",
+            "priority": 1
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 76
+            },
+            "radius": 22,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 22,
+        "offset": {
+          "x": 14,
+          "y": 46
+        }
+      },
+      "forward-smash": {
+        "label": "Wren Lunge",
+        "startup": 10,
+        "active": 4,
+        "recovery": 17,
+        "damage": 15,
+        "angle": 40,
+        "baseKnockback": 23,
+        "knockbackGrowth": 11,
+        "hitstun": 26,
+        "hitstop": 6,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 40,
+              "y": 2
+            },
+            "radius": 20,
+            "kind": "normal",
+            "priority": 1
+          },
+          {
+            "offset": {
+              "x": 66,
+              "y": 2
+            },
+            "radius": 20,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 20,
+        "offset": {
+          "x": 40,
+          "y": 2
+        }
+      },
+      "down-smash": {
+        "label": "Wren Spin",
+        "startup": 8,
+        "active": 5,
+        "recovery": 17,
+        "damage": 13,
+        "angle": 50,
+        "baseKnockback": 19,
+        "knockbackGrowth": 8.5,
+        "hitstun": 24,
+        "hitstop": 6,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 52,
+              "y": -34
+            },
+            "radius": 18,
+            "kind": "normal",
+            "priority": 1
+          },
+          {
+            "offset": {
+              "x": -52,
+              "y": -34
+            },
+            "radius": 18,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 18,
+        "offset": {
+          "x": 52,
+          "y": -34
+        }
+      },
+      "neutral-air": {
+        "label": "Wren Whirl",
+        "startup": 4,
+        "active": 5,
+        "recovery": 9,
+        "damage": 5,
+        "angle": 45,
+        "baseKnockback": 9,
+        "knockbackGrowth": 3,
+        "hitstun": 12,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "radius": 40,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 40,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "forward-air": {
+        "label": "Wren Slash",
+        "startup": 5,
+        "active": 3,
+        "recovery": 11,
+        "damage": 7,
+        "angle": 40,
+        "baseKnockback": 11,
+        "knockbackGrowth": 4,
+        "hitstun": 15,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 46,
+              "y": 0
+            },
+            "radius": 22,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 22,
+        "offset": {
+          "x": 46,
+          "y": 0
+        }
+      },
+      "back-air": {
+        "label": "Wren Dive Kick",
+        "startup": 5,
+        "active": 4,
+        "recovery": 11,
+        "damage": 6,
+        "angle": 65,
+        "baseKnockback": 10,
+        "knockbackGrowth": 4,
+        "hitstun": 14,
+        "hitstop": 3,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 18,
+              "y": -40
+            },
+            "radius": 20,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 20,
+        "offset": {
+          "x": 18,
+          "y": -40
+        }
+      },
+      "up-air": {
+        "label": "Wren Rise",
+        "startup": 6,
+        "active": 8,
+        "recovery": 13,
+        "damage": 10,
+        "angle": 80,
+        "baseKnockback": 18,
+        "knockbackGrowth": 8.5,
+        "hitstun": 22,
+        "hitstop": 6,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 52
+            },
+            "radius": 26,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 26,
+        "offset": {
+          "x": 0,
+          "y": 52
+        },
+        "movement": {
+          "x": 0,
+          "y": 1050
+        },
+        "airMovement": {
+          "x": 0,
+          "y": 1050
+        }
+      },
+      "down-air": {
+        "label": "Wren Plunge",
+        "startup": 7,
+        "active": 10,
+        "recovery": 9,
+        "damage": 12,
+        "angle": 290,
+        "baseKnockback": 19,
+        "knockbackGrowth": 8.5,
+        "hitstun": 24,
+        "hitstop": 6,
+        "hitboxes": [
+          {
+            "offset": {
+              "x": 0,
+              "y": -46
+            },
+            "radius": 26,
+            "kind": "normal",
+            "priority": 1
+          }
+        ],
+        "radius": 26,
+        "offset": {
+          "x": 0,
+          "y": -46
+        },
+        "movement": {
+          "x": 0,
+          "y": -1500
+        },
+        "airMovement": {
+          "x": 0,
+          "y": -1500
+        }
+      }
+    }
+  },
+  "visual": {
+    "sourceFacing": "right",
+    "attribution": "Our own art: Wren rendered by art/render_strips.py (Blender 5.2.2 headless, no image textures, no downloads)",
+    "sourcePage": "https://github.com/ep3-knockoff-isle/art",
+    "license": {
+      "id": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "keyFrames": {
+      "jab": 3,
+      "forward_tilt": 4,
+      "neutral_air": 3,
+      "down_tilt": 3,
+      "forward_air": 3,
+      "down_air": 3,
+      "up_special": 2,
+      "down_special": 8,
+      "up_smash": 6,
+      "forward_smash": 8,
+      "down_smash": 7
+    },
+    "skins": [
+      {
+        "name": "Cobalt",
+        "swaps": [
+          {
+            "from": "#cea521",
+            "to": "#2a5cdc",
+            "tolerance": 30
+          },
+          {
+            "from": "#d14637",
+            "to": "#f0b428",
+            "tolerance": 20
+          }
+        ]
+      },
+      {
+        "name": "Mint",
+        "swaps": [
+          {
+            "from": "#cea521",
+            "to": "#23c48a",
+            "tolerance": 30
+          }
+        ]
+      },
+      {
+        "name": "Rose",
+        "swaps": [
+          {
+            "from": "#cea521",
+            "to": "#e0508c",
+            "tolerance": 30
+          },
+          {
+            "from": "#d14637",
+            "to": "#18b4a0",
+            "tolerance": 20
+          }
+        ]
+      }
+    ]
+  },
+  "effects": {
+    "materials": {
+      "forward-smash": "heavy",
+      "down-air": "heavy",
+      "neutral-special": "energy",
+      "side-special": "fire",
+      "up-special": "wind"
+    },
+    "traits": [
+      "heavy"
+    ]
+  }
+}
