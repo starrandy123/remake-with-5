@@ -57,18 +57,18 @@ def check_game(rel, own_id, skill, worked):
     except Exception as e: allowed = set(); bad(f"tools/chat_copy_paths.json: {e}")
     pkg = json.load(open(os.path.join(g, "package.json"))) if os.path.exists(os.path.join(g, "package.json")) else {}
     ticks = re.findall(r"`([^`\n]+)`", txt)
-    cands = set(re.findall(r"(?<![\w/.])((?:\.\./)?(?:src|tests|tools|public|assets|stages|fighters|scripts|docs|e2e|vendor|\.claude|\.cursor|\.codex|\.gemini)/[\w./-]*[\w-])(?![\w*])", txt))
+    cands = set(re.findall(r"(?<![\w/.])((?:\.\./)?(?:src|tests|tools|public|assets|stages|fighters|scripts|docs|e2e|vendor|\.claude|\.cursor|\.codex|\.gemini)/[\w./-]*[\w-])(?![\w*-])", txt))
     for t in (x.strip() for x in ticks):
         if re.fullmatch(r"\.?[\w-]+(?:\.[\w-]+)*\." + EXT, t) or re.fullmatch(r"[\w./-]+\." + EXT, t): cands.add(t)
     for t in sorted(cands):  # 1. paths (in backticks or in a table)
         if "*" in t or t.startswith(("http", "?")): continue
-        if t.removeprefix("./") in allowed: continue   # a path of the live chat copy, checked against chat_copy_paths.json
+        if t.removeprefix("./") in allowed or any(a.startswith(t.rstrip("/") + "/") for a in allowed): continue   # a path of the live chat copy, checked against chat_copy_paths.json
         if t.rstrip("/").split("/")[-1].count(".") == 0 and not t.endswith("/") and "." not in t: 
             if t.startswith(("vendor", "dist")): continue
         if any(t.startswith(x) or t == x for x in GENERATED) or t in GENERATED_NAMES: continue
         if not os.path.exists(os.path.join(g, t)) and not os.path.exists(os.path.join(ROOT, t)): bad(f"{tag}: path `{t}` does not exist")
     for t in (x.strip() for x in ticks):
-        if "*" in t and "/" in t and re.search(r"\." + EXT + "$", t) and not any(t.startswith(x) for x in GENERATED):
+        if "*" in t and "/" in t and re.search(r"\." + EXT + "$", t) and t not in allowed and not any(t.startswith(x) for x in GENERATED):
             if not glob.glob(os.path.join(g, t)): bad(f"{tag}: glob `{t}` matches nothing")
     for m in re.finditer(r"npm run ([\w:-]+)", txt):  # 2. commands
         if m.group(1) not in pkg.get("scripts", {}): bad(f"{tag}: `npm run {m.group(1)}` is not a script in package.json")

@@ -11,5 +11,34 @@
   "capsule_*.vox.json",
   "assets/LilitaOne-Regular.ttf"
  ],
- "ep-ragdoll/game": []
+ "ep-ragdoll/game": [],
+ "ep-fighter/game": [
+  "src/game/generated/openFighterRegistry.js",
+  "src/game/generated/openStageRegistry.js",
+  "src/game/stageScene.json.js",
+  "stages/isle/assets/*_url.js",
+  "src/game/feel.json.js",
+  "src/game/weapons.json.js",
+  "src/game/weaponMoves.generated.json.js",
+  "src/game/vfx.json.js",
+  "src/game/vfx.js",
+  "src/game/blast.js",
+  "src/game/sfxBank.js",
+  "src/game/engine.js",
+  "src/game/ai.js",
+  "src/main.js",
+  "src/game/input.js",
+  "src/ui/touchControls.js",
+  "src/game/hud.js",
+  "src/ui/ui.js",
+  "assets/src/styles-*.css",
+  "src/game/render.js",
+  "src/game/fighterVisuals.js",
+  "src/game/knockoffCamera.js",
+  "src/game/packArtMarkers.generated.json.js",
+  "src/game/packFrames.generated.json.js",
+  "vendor/",
+  "assets/src/",
+  "assets/characters/open/"
+ ]
 }
