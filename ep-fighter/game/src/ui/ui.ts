@@ -467,7 +467,7 @@ export class UIController extends EventTarget {
     const screenRoot = this.shell.querySelector<HTMLElement>("[data-cc-screen-root]");
     const liveRegion = this.shell.querySelector<HTMLElement>("[data-cc-live]");
     if (!screenRoot || !liveRegion) {
-      throw new Error("Could not initialize the Ultimate Crashout interface.");
+      throw new Error("Could not initialize the Knockoff Isle interface.");
     }
 
     this.screenRoot = screenRoot;
@@ -527,12 +527,12 @@ export class UIController extends EventTarget {
     this.renderScreen(
       "boot",
       `
-        <section class="cc-boot" aria-label="Launching Ultimate Crashout">
+        <section class="cc-boot" aria-label="Launching Knockoff Isle">
           <div class="cc-boot__flash" aria-hidden="true"></div>
           <div class="cc-boot__mark" aria-hidden="true"><i></i><b></b></div>
           <div class="cc-boot__wordmark">
-            <strong>Ultimate</strong>
-            <em>Crashout</em>
+            <strong>Knockoff</strong>
+            <em>Isle</em>
           </div>
           <p>A local battle for two players</p>
           <button class="cc-boot__skip" type="button" data-ui-action="boot-skip" hidden>Skip</button>
@@ -574,7 +574,7 @@ export class UIController extends EventTarget {
         <section class="cc-title-screen cc-enter" aria-labelledby="cc-title-logo">
           <div class="cc-title-screen__burst" aria-hidden="true"></div>
           <div class="cc-title-screen__logo" id="cc-title-logo">
-            <strong>Ultimate</strong><em>Crashout</em>
+            <strong>Knockoff</strong><em>Isle</em>
           </div>
           <button class="cc-title-screen__start" type="button" data-ui-action="title-start">
             <span>Press</span><strong>Enter</strong>
@@ -851,7 +851,7 @@ export class UIController extends EventTarget {
         <section class="cc-home cc-home--mosaic cc-enter" aria-labelledby="cc-home-title">
           <header class="cc-home-masthead">
             <div class="cc-home-masthead__brand" id="cc-home-title">
-              <strong>Ultimate</strong><em>Crashout</em>
+              <strong>Knockoff</strong><em>Isle</em>
             </div>
             <div class="cc-home-masthead__meta"><span>Local battle</span><b>2 players • keyboard or controllers</b></div>
           </header>

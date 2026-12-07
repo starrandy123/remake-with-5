@@ -4397,7 +4397,7 @@ button.cc-home-tile:focus-visible::after { opacity: 1; }
   right: 0;
   left: 0;
   height: clamp(46px, 7vh, 72px);
-  content: "Ultimate Crashout  •  battle results";
+  content: "Knockoff Isle  •  battle results";
   padding: 12px 5vw;
   color: #fff;
   background: linear-gradient(100deg, rgba(206, 22, 31, 0.92), rgba(126, 8, 18, 0.7) 60%, transparent);

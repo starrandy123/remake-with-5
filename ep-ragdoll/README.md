@@ -1,4 +1,4 @@
-# Proof pack: DUMMY RUN ("Can I remake this with 5%?" ep 3)
+# Proof pack: DUMMY RUN ("Can I remake this with 5%?")
 
 Drafted 6 Dec 2026 for the creator's word. Nothing here is posted or pushed.
 

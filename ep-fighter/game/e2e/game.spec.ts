@@ -18,7 +18,7 @@ test.describe("menus", () => {
     // The start prompt pulses forever, so press Enter like a player would.
     await page.keyboard.press("Enter");
     await expect(page.locator("[data-ui-action='home-play']")).toBeVisible();
-    await expect(page).toHaveTitle(/Ultimate Crashout/);
+    await expect(page).toHaveTitle(/Knockoff Isle/);
     expect(problems).toEqual([]);
   });
 
