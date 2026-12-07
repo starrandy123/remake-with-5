@@ -28,7 +28,8 @@ GAMES = {  # folder -> (own game id, skill folder, worked changes [(file, old te
         [("src/dummy.js", "body: 0xEFE8D8"), ("src/dressing.js", "signTexture('THE LONG WAY DOWN')"), ("src/layout.js", "Q('sd', 170)")]),
     "ep2-snipe/game": ("93334bfc-f847-46bd-9c28-6bd69e45e521", "long-shot-ranch-framework",
         [("src/sim.js", "['chick', 3.7, -10.5, 0.5, 0.8, 'COMMON']"), ("src/config.js", "halfWidth: 6"), ("index.html", '<div id="banner">TAKE THE SHOT!</div>')]),
-    "ep-fighter/game": ("5c1a8abc-f338-4b78-a3bb-14a2436cd926", "knockoff-isle-framework", []),
+    "ep-fighter/game": ("5c1a8abc-f338-4b78-a3bb-14a2436cd926", "knockoff-isle-framework",
+        [("fighters/wren/fighter.json", '"jump": 3.537'), ("stages/isle/stage.json", '"x": -300,'), ("src/game/feel.json", "usually 3 stocks")]),
 }
 # paths a clean clone does not have in git on purpose (made by a command the file names), or that live above the game folder
 GENERATED = ("vendor/", "dist/", "node_modules/", "assets/fonts/LilitaOne-Regular.ttf", ".vite-cache/", "../RECEIPTS.md")
