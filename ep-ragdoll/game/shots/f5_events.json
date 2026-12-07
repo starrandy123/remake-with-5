@@ -1,0 +1,4 @@
+[{"t":0.9,"kind":"down","sel":".dr-red"},{"t":1.2,"kind":"up","sel":".dr-red"},
+ {"t":6.6,"kind":"down","sel":".dr-reset"},{"t":6.85,"kind":"up","sel":".dr-reset"},
+ {"t":8.0,"kind":"down","sel":".dr-slow"},{"t":8.2,"kind":"up","sel":".dr-slow"},
+ {"t":9.0,"kind":"down","sel":".dr-red"},{"t":9.3,"kind":"up","sel":".dr-red"}]

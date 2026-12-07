@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DUMMY RUN</title>
+<script type="importmap">{"imports":{"jolt-physics":"./vendor/jolt/jolt-physics.wasm-compat.js","postprocessing":"./vendor/postprocessing/index.js","three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","three/examples/jsm/":"./vendor/three/addons/","zzfx":"./vendor/zzfx/ZzFX.js"}}</script>
+<link rel="stylesheet" href="./style.css">
+<style>html,body{margin:0;height:100%;background:#7db8ee;overflow:hidden}#c{width:100%;height:100%;display:block;touch-action:none;outline:none}
+#jvtag{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);display:none;padding:7px 16px;border-radius:12px;font:900 clamp(13px,3.6vw,22px)/1.1 system-ui,'Arial Black',sans-serif;letter-spacing:.06em;pointer-events:none;z-index:6;white-space:nowrap;box-shadow:0 3px 14px rgba(0,0,0,.35)}
+#jvtag[data-s=locked]{background:#fff;color:#151820}#jvtag[data-s=loose]{background:#ffd21a;color:#151820}
+#plainhud{position:fixed;left:50%;top:14%;transform:translateX(-50%);background:#fff;color:#000;font:700 22px/1.2 system-ui,sans-serif;padding:10px 16px;border-radius:16px;opacity:0;transition:opacity .15s;pointer-events:none}</style>
+</head><body>
+<canvas id="c"></canvas><div id="hud"></div><div id="plainhud"></div><div id="jvtag" data-s="locked"></div>
+<script type="module" src="./src/main.js"></script>
+</body></html>

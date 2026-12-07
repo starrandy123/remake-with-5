@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>DUMMY RUN - look bench</title>
+<script type="importmap">{"imports":{"jolt-physics":"./vendor/jolt/jolt-physics.wasm-compat.js","postprocessing":"./vendor/postprocessing/index.js","three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","three/examples/jsm/":"./vendor/three/addons/","zzfx":"./vendor/zzfx/ZzFX.js"}}</script>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="view" tabindex="0"></canvas><div id="hud"></div>
+<script type="module">
+// Builder B's bench: A's stage + dummy when they exist (read-only), a grey stand-in built from layout.js numbers until then; dressed, with the HUD on sample values.
+import * as THREE from 'three';
+import * as L from './src/layout.js';
+import { createRenderer } from './src/render.js';
+import { dress } from './src/dressing.js';
+import { createHUD } from './src/hud.js';
+import { createFX } from './src/fx.js';
+import { createCameraRig } from './src/camera.js';
+
+const Q = new URLSearchParams(location.search);
+const rend = createRenderer(document.getElementById('view'), { layout: L, preserve: Q.has('preserve'), quality: Q.has('phone') ? 'phone' : undefined });
+const { scene, camera } = rend;
+const stageRoot = new THREE.Group(); stageRoot.name = 'stageRoot'; scene.add(stageRoot);
+let headObj = null, source = 'stand-in';
+
+// ---- the stand-in (deleted when A's stage.js and dummy.js are in) ----
+function box(w, h, d, x, y, z, mat, p = stageRoot) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: 0x999999 })); m.position.set(x, y, z); m.userData.mat = mat; p.add(m); return m; }
+function standInStage() {
+  const D = L.DECK, S = L.STEPS;
+  box(D.x1 - D.x0, D.top, D.z1 - D.z0, 0, D.top / 2, (D.z0 + D.z1) / 2, 'concrete');
+  box(L.PLATE.size, L.PLATE.thick, L.PLATE.size, L.PLATE.cx, L.PLATE.top - L.PLATE.thick / 2, L.PLATE.cz, 'plate');
+  const hz = (w, h, d, x, y, z) => box(w, h, d, x, y, z, 'hazard');
+  hz(6, 0.08, 0.4, 0, D.top + 0.04, D.z1 - 0.2);
+  for (let i = 0; i < S.count; i++) {
+    const top = S.topOf(i), z0 = S.z0(i), z1 = S.z1(i);
+    box(6, top, 1.8, 0, top / 2, (z0 + z1) / 2, 'concrete');
+    box(6, 0.12, 0.34, 0, top + 0.01, z0 + 0.17, 'stepNose');
+    for (const sx of [-1, 1]) { box(0.3, 0.5, 1.8, sx * 3.2, top + 0.25, (z0 + z1) / 2, 'rail'); }
+  }
+  for (const sx of [-1, 1]) box(0.3, 0.5, 5, sx * 3.2, D.top + 0.25, (D.z0 + D.z1) / 2, 'rail');
+  const sw = L.SWEEPER; box(0.4, 0.7, 0.4, sw.post.x, sw.post.y + 0.35, sw.post.z, 'padYellow'); box(sw.armLen, sw.armH, sw.armD, sw.post.x, sw.armY, sw.post.z, 'padRed').rotation.y = 0.7;
+  const h = L.HAMMER; for (const sx of [-1, 1]) box(0.4, h.pivot.y + 1 - 0, 0.4, sx * 3.6, (h.pivot.y + 1) / 2, h.pivot.z, 'steel'); box(7.6, 0.5, 0.5, 0, h.pivot.y + 1, h.pivot.z, 'steel');
+  const arm = box(0.3, h.arm, 0.3, 1.8, h.pivot.y - h.arm / 2 + 0.6, h.pivot.z, 'steel'); arm.rotation.z = 0.5; box(h.headLen, h.headDia, h.headDia, 3.3, h.pivot.y - h.arm + 1.3, h.pivot.z, 'padYellow');
+  const pp = L.POP; const pad = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, pp.thick, 32), new THREE.MeshStandardMaterial()); pad.position.set(pp.cx, pp.thick / 2, pp.cz); pad.userData.mat = 'padRed'; stageRoot.add(pad);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.08, 8, 32), new THREE.MeshStandardMaterial({ color: 0xffffff })); ring.rotation.x = Math.PI / 2; ring.position.set(pp.cx, pp.thick + 0.04, pp.cz); stageRoot.add(ring);
+  const bp = L.BUTTON_POST; box(0.4, 1.1, 0.4, bp.x, bp.y + 0.55, bp.z, 'hazard'); const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 0.2, 24), new THREE.MeshStandardMaterial()); cap.position.set(bp.x, bp.y + 1.2, bp.z); cap.userData.mat = 'button'; stageRoot.add(cap);
+}
+function standInDummy() {   // a cream crash-test dummy on the plate, only so the bench has a subject
+  const g = new THREE.Group(), cream = new THREE.MeshPhysicalMaterial({ color: 0xEFE8D8, roughness: 0.45, clearcoat: 0.3 }), dark = new THREE.MeshStandardMaterial({ color: 0x2B2F36, roughness: 0.5 });
+  const part = (geo, x, y, z, m = cream) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; g.add(o); return o; };
+  const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 6, 14);
+  part(cap(0.2, 0.5), 0, 1.15, 0); part(new THREE.SphereGeometry(0.2, 20, 16), 0, 1.62, 0);
+  headObj = g.children[1]; part(cap(0.09, 0.42), 0, 0.42, 0.11); part(cap(0.09, 0.42), 0, 0.42, -0.11);
+  for (const s of [-1, 1]) { part(cap(0.075, 0.5), 0, 0.97, s * 0.34).rotation.x = s * 0.05; part(cap(0.1, 0.42), 0, 0.5, s * 0.12); part(new THREE.SphereGeometry(0.06, 12, 8), 0, 0.9, s * 0.3, dark); }
+  g.position.set(L.DUMMY_START.x, L.DUMMY_START.y, L.DUMMY_START.z); g.rotation.y = 0.9; scene.add(g); return g;
+}
+let dummyGroup = null;
+async function build() {
+  try {
+    const st = await import('./src/stage.js'); const dm = await import('./src/dummy.js');
+    const names = [Object.keys(st).join(','), Object.keys(dm).join(',')]; console.log('[look] A exports', names);
+    const stage = (st.createStage || st.buildStage || st.default)(THREE, L); const root = stage.root || stage.group || stage; stageRoot.add(root); source = 'A';
+    const d = (dm.createDummy || dm.buildDummy || dm.default)(THREE); dummyGroup = d.root || d.group || d; scene.add(dummyGroup); headObj = d.head || d.bones?.Head || null;
+  } catch (e) { console.log('[look] stand-in (A not usable):', e.message); standInStage(); dummyGroup = standInDummy(); }
+}
+await build();
+const dressed = dress(scene, stageRoot, L);
+console.log('[look] dressed', source, JSON.stringify(dressed.applied), 'missing', dressed.missing);
+
+const hudEl = document.getElementById('hud'), hud = createHUD(hudEl), fx = createFX(scene, camera), rig = createCameraRig(camera, rend.renderer.domElement);
+hud.setZones(Q.has('hurt') ? { head: 90, torso: 55, armL: 12, armR: 70, legL: 35, legR: 100 } : {}); hud.setStatus(Q.has('hurt') ? 'CRITICAL' : 'STABLE');
+hud.say('Is this the fun test?', 0); hud.hint(Q.has('hint'));
+hud.onPress(() => { hud.say('Wait, what does that button d-'); fx.hit(new THREE.Vector3(0, 11, 3), 0.8); });
+hud.onReset(() => rig.reset()); hud.onSlow(() => hud.setSlow(!hud.el.slow.classList.contains('on')));
+
+function resize() { const w = Math.round(innerWidth), h = Math.round(innerHeight); rend.resize(w, h); }
+addEventListener('resize', resize); resize();
+const head = new THREE.Vector3();
+let last = performance.now(), frames = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  rig.update(dt, null, false); fx.update(dt); rend.render(dt);
+  if (headObj) { headObj.getWorldPosition(head); } else head.set(0, 13.8, -1.6);
+  const p = head.clone().project(camera); hud.placeBubble((p.x * 0.5 + 0.5) * innerWidth, (-p.y * 0.5 + 0.5) * innerHeight - 24);
+  if (++frames === 3 && window.__MOSA_BOOT) window.__MOSA_BOOT.ok = true;
+  requestAnimationFrame(frame);
+}
+window.__MOSA_BOOT = window.__MOSA_BOOT || {}; window.__look = { rig, hud, fx, rend, scene, camera, source, THREE, dressed };
+requestAnimationFrame(frame);
+</script></body></html>

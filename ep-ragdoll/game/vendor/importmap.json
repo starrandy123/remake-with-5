@@ -1,0 +1,10 @@
+{
+  "imports": {
+    "jolt-physics": "./vendor/jolt/jolt-physics.wasm-compat.js",
+    "postprocessing": "./vendor/postprocessing/index.js",
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/",
+    "three/examples/jsm/": "./vendor/three/addons/",
+    "zzfx": "./vendor/zzfx/ZzFX.js"
+  }
+}

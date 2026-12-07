@@ -1,0 +1,43 @@
+{
+  "schema": "mosa.rights.v1",
+  "searched": "Searched the repository's own files and the web for each piece: three.js (MIT), JoltPhysics.js (MIT), pmndrs postprocessing (Zlib), ZzFX (MIT) and Lilita One (SIL OFL 1.1, Juan Montoreano) each ship with their licence files in vendor/ and assets/fonts/. DUMMY RUN is an original game written for this project; it imitates only the idea of a ragdoll trap course. Nothing from the Roblox game Realistic Ragdoll Traps (Complex Fun Studios) is used: no code, models, textures, sounds or names.",
+  "mine": "All game code (src/), every model, shape and texture, the level and its sounds were made for this game by the project (built from code, no downloaded art).",
+  "others": [
+    {
+      "what": "Jolt Physics (JoltPhysics.js) (jolt-physics@1.1.1), its fixed memory set to 32 MB",
+      "by": "Jorrit Rouwe",
+      "license": "MIT",
+      "from": "vendor/jolt/ (npm, sha512-checked; licence in vendor/jolt/LICENSE.txt; home https://github.com/jrouwe/JoltPhysics.js)"
+    },
+    {
+      "what": "Jolt Physics (C++), compiled into jolt-physics.wasm-compat.js",
+      "by": "Jorrit Rouwe",
+      "license": "MIT",
+      "from": "vendor/jolt/ (https://github.com/jrouwe/JoltPhysics)"
+    },
+    {
+      "what": "postprocessing (pmndrs) (postprocessing@6.39.6)",
+      "by": "Raoul van R\u00fcschen and the pmndrs contributors",
+      "license": "Zlib",
+      "from": "vendor/postprocessing/ (npm, sha512-checked; licence in vendor/postprocessing/LICENSE.txt; home https://github.com/pmndrs/postprocessing)"
+    },
+    {
+      "what": "three.js (three@0.187.0)",
+      "by": "Ricardo Cabello (mrdoob) and the three.js authors",
+      "license": "MIT",
+      "from": "vendor/three/ (npm, sha512-checked; licence in vendor/three/LICENSE.txt; home https://github.com/mrdoob/three.js)"
+    },
+    {
+      "what": "ZzFX (zzfx@1.4.0)",
+      "by": "Frank Force (KilledByAPixel)",
+      "license": "MIT",
+      "from": "vendor/zzfx/ (npm, sha512-checked; licence in vendor/zzfx/LICENSE.txt; home https://github.com/KilledByAPixel/ZzFX)"
+    },
+    {
+      "what": "Lilita One font",
+      "by": "Juan Montoreano",
+      "license": "OFL-1.1",
+      "from": "assets/fonts/ (licence in assets/fonts/OFL.txt; fonts.google.com/specimen/Lilita+One)"
+    }
+  ]
+}

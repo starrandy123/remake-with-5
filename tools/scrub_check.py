@@ -27,7 +27,7 @@ ALLOW_HOSTS = {
     "www.instagram.com", "instagram.com", "claude.ai", "www.youtube.com", "youtube.com",
     "simonwillison.net", "www.anthropic.com", "www.lennysnewsletter.com",
     "tgvashworth.substack.com", "decrypt.co", "support.claude.com", "claude.com",
-    "vite.dev", "playwright.dev", "www.npmjs.com", "threejs.org",
+    "vite.dev", "playwright.dev", "www.npmjs.com", "devforum.roblox.com", "threejs.org",
 }
 SHA_LINE = re.compile(r"^\s*[0-9a-f]{64}\s{2}\S+.*$")
 
