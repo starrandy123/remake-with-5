@@ -13,8 +13,8 @@ PROGRESS.md: "ON-SCREEN RECORD, start: NOT captured by me. Chrome refuses claude
 ```
 session  [redacted: id]   [sessionId prefix]
 start    2026-12-06T20:47:33.155000+00:00
-$ own 10.94 (112 msgs) + subagents 26.54 (657 msgs, 12 agents) = $37.48 API-equivalent
-% of weekly limit   1.69%   (band 1.67% to 1.71%, from the meter's +-0.5 rounding)   [FINAL, read 19:30 EST 6 Dec after the last agent; the meter's own seven_day read 40 then, 34 at the start, but every session and his own chats fill it]
+$ own 14.22 (135 msgs) + subagents 26.54 (657 msgs, 12 agents) = $40.76 API-equivalent
+% of weekly limit   1.85%   (band 1.84% to 1.87%, from the meter's +-0.5 rounding)   [FINAL, re-read 7 Dec after the publish, cut at 02:52; the meter's own seven_day read 40 then, 34 at the start, but every session and his own chats fill it]
 factor   0.0456 %/$  (meter 40% / $877.74 over 2026-12-02T22:00:00+00:00 .. 2026-12-07T00:09:32+00:00, 14707 msgs)
    sub [redacted: id]  $   1.03  20:50:14 .. 21:07:35  Study the original ragdoll game
    sub [redacted: id]  $   0.60  20:50:14 .. 20:52:45  Run the Jolt rig base demos
@@ -35,12 +35,12 @@ How it works: the tool sums the session's own messages and its subagents' at API
 ## What is counted and what is not
 | Piece | % of weekly | Basis |
 |---|---|---|
-| This session: the Opus lead and all 12 agents (research, builders, clip download, ship, this pack) | 1.69 | the tool's output above (final) |
+| This session: the Opus lead and all 12 agents (research, builders, clip download, ship, this pack) | 1.85 | the tool's output above (final) |
 | The content orchestrator's turns that picked the game and wrote the handoff, and the reel cut | not in this number | other sessions; not read here |
 | the creator's own filming, voice takes, phone, claude.ai use | not in this number | not on this Mac's transcripts; it fills the meter |
 | NotesMosaic server compute for playtest and certify | not on his meter | NotesMosaic's own cost |
 
-So 1.69% is the measured cost of building the game in this session, not of the whole episode including the reel. If the reel says "the whole thing", add the other sessions' number first. Interim figures in PROGRESS.md (0.53% at 16:55 EST, "1.4 of 3.5" at 20:05 EST) were earlier readings of the same tool.
+So 1.85% is the measured cost of building the game in this session; with about 0.04% for the publish the episode's final figure is 1.89%, not counting the reel. If the reel says "the whole thing", add the other sessions' number first. Interim figures in PROGRESS.md (0.53% at 16:55 EST, "1.4 of 3.5" at 20:05 EST) were earlier readings of the same tool.
 
 ## The walls' proof output (`out/r4/walls_prove.txt`, round 4)
 Each wall is run with a planted defect (must go RED), then clean (must go GREEN), in Chromium and WebKit. Whole file: `out/r4/walls_prove.txt`. Chromium section, as written:
