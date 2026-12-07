@@ -106,7 +106,7 @@ def check_game(rel, own_id, skill, worked):
         if "AGENTS.md" not in st or len(st.splitlines()) > 20: bad(f"{s}: must point at AGENTS.md and stay short (no second copy)")
     return True
 
-GENERATED_NAMES = {"vendor/importmap.json"} - set()
+GENERATED_NAMES = {"vendor/importmap.json", "palette.json.js"}  # palette.json.js only exists in the built chat copy
 IDENT_OK = {"HEAD", "CRITICAL", "STABLE", "COMMON", "BIG", "GIANT", "RANGE", "LUCK", "RESET", "SHOOT", "ZOOM", "LARGE", "HUGE"}
 found = [r for r, (i, s, w) in GAMES.items() if check_game(r, i, s, w)]
 root = os.path.join(ROOT, "AGENTS.md")

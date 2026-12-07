@@ -28,6 +28,9 @@ python3 -m http.server 8080
 ```
 Query switches (for tuning and checks): `?seed=N` `?plain=1` (fallback render) `?joints=1` `?film=1`; any number in src/layout.js written `Q('name', default)` can be overridden as `?name=value` for one load (try `?sd=520` for a faster sweeper).
 
+## The chat copy is not the repo
+The live build the chat door remixes holds the game's runtime files: `src/*.js`, `style.css`, `vendor/` (the libraries are already in it), `assets/`, `index.html` (not changeable from the chat). REPO ONLY, not in the chat copy: `fetch_vendor.sh`, `tests/walls.mjs` (the walls), `tools/`, `shots/`, and any README. From the chat there is no way to run the walls: the check there is `playtest_game` then `get_playtest` (a boot and a real device run); tell the person so, and run the walls only in a terminal.
+
 ## Check it (the game's own walls)
 The walls open the real page in Chromium and WebKit and need Playwright from a folder you name:
 ```
@@ -59,7 +62,7 @@ The trick to keep: before the press the dummy is bones animated by code with NO 
 More ideas, same shape: `LINES` in src/run.js (what the dummy says), `LAUNCH` (kick strength), `STEPS.count` is NOT free (the colliders and the sign are placed for 11), `POP.size`, the HUD word "STABLE".
 
 ## Two doors to make it yours
-**Chat door (claude.ai, the Claude app, ChatGPT): the person has no shell.** Use the NotesMosaic tools in this order: `remix_game {game_id: "4b71b67c-c345-4228-9f2f-eda5481bc881"}` (gives the person a private copy, credited to the original) → `read_game_files` on the copy for `["AGENTS.md"]` and the module you will change → `write_game_files` with the changed text file → `playtest_game` (omit engines; the run is inside the chat's panel) then `get_playtest` → `play_game` on the copy so the person plays it right there. Be plain with the person: writing a file into an uploaded build like this one lands once NotesMosaic deploys that change; until it is live, this door can play and remix the game but not change it. If `write_game_files` refuses, say so and offer the terminal door.
+**Chat door (claude.ai, the Claude app, ChatGPT): the person has no shell.** Use the NotesMosaic tools in this order: `remix_game {game_id: "4b71b67c-c345-4228-9f2f-eda5481bc881"}` (gives the person a private copy, credited to the original) → `read_game_files` on the copy for `["AGENTS.md"]` and the module you will change → `write_game_files` with the changed text file → `playtest_game` (omit engines; the run is inside the chat's panel) then `get_playtest` → `play_game` on the copy so the person plays it right there. The door works (it writes your text files into a NEW version of the person's private copy; the version the person plays is the newest). Two limits, say them plainly: (1) the build's own `index.html` cannot be changed from the chat (on an uploaded game that path is the platform's page), so changes go in the JS, CSS and data files: the HUD's chart, buttons and bubbles are styled in `style.css` and built in `src/hud.js`, so HUD changes from the chat go there; only the page background, the joint tag `#jvtag` and the plain-fallback `#plainhud` are styled in index.html's inline style, and from the chat you can override those from `style.css` with a more specific selector or `!important` (the page's inline style comes after the sheet); (2) the build's README.md is not reachable from the chat; AGENTS.md is. If `write_game_files` refuses a file, say what it said and offer the terminal door.
 **Terminal door (Claude Code, Codex, Cursor, Gemini CLI):**
 ```
 git clone --depth 1 https://github.com/starrandy123/remake-with-5 && cd remake-with-5/ep-ragdoll/game && claude
