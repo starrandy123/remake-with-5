@@ -17,7 +17,7 @@ This session (the Opus 5.5 lead and its 12 Sonnet 5.5 agents): **1.89%** of the 
 Original game: Realistic Ragdoll Traps by Complex Fun Studios on Roblox. Footage: Bonko, YouTube `t4LFPhESE-0`, 2:45 to 3:03, one credited window, shown only in the reel's comparison, on screen with credit. No asset, code, sound or text of the original is in the game. Libraries and licences: TOOLS.md.
 
 ## What the record proves, and what it does not
-Proves, with files: the briefs, corrections and design exist in order (PROMPTS.md Part A, copied by script from the lead's transcript with `tools/extract_prompts.py`); the walls pass clean and go red when their defect is planted, in Chromium and WebKit (`out/r4/walls_prove.txt` quoted in RECEIPTS.md); the session's usage was 1.54% by a tool that reads the transcripts.
+Proves, with files: the briefs, corrections and design exist in order (PROMPTS.md Part A, copied by script from the lead's transcript with `tools/extract_prompts.py`); the walls pass clean and go red when their defect is planted, in Chromium and WebKit (`out/r4/walls_prove.txt` quoted in RECEIPTS.md); the session's usage was 1.89% by a tool that reads the transcripts.
 
 Does NOT prove, and the pack says so:
 1. **The meter was never screen-recorded.** Only an integer start reading (34) from the status line, and the transcript sum. the creator chose this; see RECEIPTS.md.
