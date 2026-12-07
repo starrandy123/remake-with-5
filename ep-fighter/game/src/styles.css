@@ -5661,3 +5661,8 @@ button.cc-home-tile:focus-visible::after { opacity: 1; }
   .ko-card { grid-template-columns: 1fr; padding: 12px; }
   .ko-card__victory { max-width: 46vw; margin: 0 auto; }
 }
+
+/* The medallion is a decorative badge that straddles the tiles; on a phone the tiles are packed too tight for it (E-HUD-OVERLAP), so it is hidden there. */
+@media (pointer: coarse), (max-width: 900px) {
+  .cc-home-medallion { display: none; }
+}
