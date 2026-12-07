@@ -23,6 +23,10 @@ ALLOW_STRINGS = [
     "08b8d819a025fa5c49d6eec038323d299a43ec29", "08b8d819", "676fd20afdc8070189e8ff8c1b2a0844e35f0850",
     # The public Instagram credit for the reel (the creator's public handle). Exact string only.
     "instagram.com/mar" + "cel_.williams/reel/DgmJiBjRsom/",
+    # This repo's own public GitHub path (the one-line clone commands name it) and the font author's address in the OFL copyright line.
+    "starran" + "dy123/remake-with-5", "juan@remolacha" + ".biz",
+    # The ids of the four published games (public NotesMosaic game ids named in the AGENTS.md files and tools/agents_check.py).
+    "4b71b67c-c345-4228-9f2f-eda5481bc881", "5c1a8abc-f338-4b78-a3bb-14a2436cd926", "93334bfc-f847-46bd-9c28-6bd69e45e521",
 ]
 ALLOW_HOSTS = {
     "notesmosaic.com", "www.notesmosaic.com", "github.com", "raw.githubusercontent.com",
@@ -34,7 +38,7 @@ ALLOW_HOSTS = {
 # A whole shipped game (ep-fighter/game) is third-party-heavy: lock-file integrity strings, asset hashes, upstream
 # docs and CI links, and binary art/wasm. For files under these prefixes ONLY these hit kinds are waived, and every
 # waiver is counted and printed. Paths, emails, names, IPs, UUIDs, tokens and service/deploy words are never waived.
-GAME_PREFIXES = ("ep-fighter/game/",)
+GAME_PREFIXES = ("ep-fighter/game/", "ep2-snipe/game/")
 GAME_WAIVED_KINDS = {"hex id (8+ chars, letters and digits)", "long base64/secret-looking string",
                      "hostname not on the allowlist", "binary or non-UTF-8 file in the repo",
                      "remote-access / deploy detail", "service identifier", "IPv4 address"}
@@ -121,7 +125,7 @@ def main():
     for rel, n, kind, s in hits:
         print(f"{rel}:{n}: [{kind}] {s}")
     print(f"scanned {scanned} files; {len(hits)} hit(s)")
-    print(f"game waivers used (ep-fighter/game only): {game_waived or 'none'}")
+    print(f"game waivers used (ep-fighter/game, ep2-snipe/game): {game_waived or 'none'}")
     print(f"waivers used: exact strings {waived or 'none'}; SHA-256 listing lines skipped {skipped_sha}; "
           f"hosts allowed {len(ALLOW_HOSTS)}")
     return 1 if hits else 0

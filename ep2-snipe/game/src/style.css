@@ -1,0 +1,14 @@
+@font-face { font-family: 'Lilita One'; src: url('../assets/fonts/LilitaOne-Regular.ttf') format('truetype'); font-display: block; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Lilita One', sans-serif; }
+#stage, #stage canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#hud { position: fixed; inset: 0; pointer-events: none; color: #fff; }
+.outlined { color: #fff; -webkit-text-stroke: 0.012em #111; paint-order: stroke fill;
+  text-shadow: 0 0.04em 0 #111, 0.04em 0 0 #111, -0.04em 0 0 #111, 0 -0.04em 0 #111, 0 0.09em 0.06em rgba(0,0,0,.35); }
+#banner { position: absolute; top: 8.6vh; left: 0; right: 0; text-align: center; font-size: 8.4vh; line-height: 1; letter-spacing: 0.01em;
+  color: #fff; -webkit-text-stroke: 0.014em #111; paint-order: stroke fill;
+  text-shadow: 0 0.04em 0 #111, 0.04em 0 0 #111, -0.04em 0 0 #111, 0 -0.04em 0 #111, 0 0.09em 0.06em rgba(0,0,0,.35); }
+#stats { position: absolute; left: 1.6vh; bottom: 1.6vh; display: flex; flex-direction: column; gap: 0.9vh; }
+.stat { display: flex; align-items: center; gap: 1vh; font-size: 4.4vh; line-height: 1; }
+.stat svg { width: 4.6vh; height: 4.6vh; filter: drop-shadow(0 0.2vh 0 rgba(0,0,0,.45)); }
+.stat span { color: #fff; -webkit-text-stroke: 0.014em #111; paint-order: stroke fill;
+  text-shadow: 0 0.04em 0 #111, 0.04em 0 0 #111, -0.04em 0 0 #111, 0 -0.04em 0 #111; }

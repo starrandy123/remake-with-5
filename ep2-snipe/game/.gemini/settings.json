@@ -1,0 +1,8 @@
+{
+  "context": { "fileName": ["AGENTS.md", "GEMINI.md"] },
+  "mcpServers": {
+    "notesmosaic": {
+      "httpUrl": "https://notesmosaic.com/mcp"
+    }
+  }
+}

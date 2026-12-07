@@ -1,5 +1,17 @@
 # Can I remake this with 5%?
 
+## Make it yours in one line
+
+Open the Claude app (claude.ai) with the NotesMosaic connector, and paste ONE line. Claude clones the game from NotesMosaic, reads the game's own AGENTS.md (the stack, where everything is built, how to check it), makes your change, and you play it right there in the chat:
+
+| Game | Chat prompt (replace the part in angle brackets) | Terminal (Claude Code, Codex, Cursor, Gemini CLI) |
+|---|---|---|
+| DUMMY RUN | `Clone DUMMY RUN on NotesMosaic and make it mine: <your change>. Let me play it here.` | `git clone --depth 1 https://github.com/starrandy123/remake-with-5 && cd remake-with-5/ep-ragdoll/game && claude` |
+| Long Shot Ranch | `Clone Long Shot Ranch on NotesMosaic and make it mine: <your change>. Let me play it here.` | `git clone --depth 1 https://github.com/starrandy123/remake-with-5 && cd remake-with-5/ep2-snipe/game && claude` |
+| Knockoff Isle | `Clone Knockoff Isle on NotesMosaic and make it mine: <your change>. Let me play it here.` | `git clone --depth 1 https://github.com/starrandy123/remake-with-5 && cd remake-with-5/ep-fighter/game && claude` |
+
+In a terminal, the folder's `.mcp.json` declares the NotesMosaic MCP (https://notesmosaic.com/mcp): approve it once and sign in, and your agent can remix the game on NotesMosaic (so your copy is yours and credited), publish your build, and playtest it on Chromium and WebKit. Codex, Cursor and Gemini CLI read the same AGENTS.md and have their own config files beside it. What works today and what does not is stated in each game's `AGENTS.md`: for now the chat door can clone and play the games, and changing a file inside a published build from the chat arrives when NotesMosaic ships that change.
+
 A series. Each episode takes one portion of a viral game and remakes it as an original, playable browser game with Claude and proven open-source tools, inside 5% of one week's Claude usage meter. Every episode is filmed as a reel and published here with its prompts, tools, licences and usage numbers, so you can check it or repeat it.
 
 Nothing is copied from the original games: we copy a mechanic and a feel, never assets, names, music or code.
@@ -24,7 +36,7 @@ What counts: the build session and its agents, plus the research, script, chat a
 | # | Remade | Result | Pack |
 |---|---|---|---|
 | 1 | Oil rig game | pack coming | - |
-| 2 | Snipe For Animals (Roblox), the sniping loop | "Long Shot Ranch". The game build measured 1.72% of the weekly meter; the whole episode, reel included, about 3-4% | [ep2-snipe](ep2-snipe/README.md) |
+| 2 | Snipe For Animals (Roblox), the sniping loop | "Long Shot Ranch". The game build measured 1.72% of the weekly meter; the whole episode, reel included, about 3-4%. The game's source is in `ep2-snipe/game` | [ep2-snipe](ep2-snipe/README.md) |
 | 3 | Realistic Ragdoll Traps (Roblox), the trap-machine ragdoll | "DUMMY RUN", a Jolt Physics ragdoll down eleven giant steps. Measured about 1.8% of the weekly meter for the build session | [ep-ragdoll](ep-ragdoll/README.md) |
 | 3 | Brawlhalla, the platform-fighter feel | "Knockoff Isle", fighters Wren and Hob, a fork of the open-source Ultimate Crashout. The whole episode about 4.65%, under 5% | [ep-fighter](ep-fighter/README.md) |
 
@@ -36,7 +48,7 @@ Episode 3, DUMMY RUN (ragdoll): https://notesmosaic.com/sim/gB3y7CowMNALuNij
 
 ## Before you trust a pack
 
-Each pack says plainly what it does not prove (for episode 2: the caption's one-paragraph prompt is untested, the meter was not screen-recorded, nobody has reproduced it yet). `tools/scrub_check.py` scans this repo for private paths, names, ids, keys and hosts before anything is pushed; run `python3 tools/scrub_check.py`.
+Each pack says plainly what it does not prove (for episode 2: the caption's one-paragraph prompt is untested, the meter was not screen-recorded, nobody has reproduced it yet). `tools/scrub_check.py` scans this repo for private paths, names, ids, keys and hosts before anything is pushed; run `python3 tools/scrub_check.py`; `python3 tools/agents_check.py` checks that every path, command and id the AGENTS.md files name exists and every agent config parses.
 
 ## Licence
 

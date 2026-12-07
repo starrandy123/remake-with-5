@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "notesmosaic": {
+      "type": "http",
+      "url": "https://notesmosaic.com/mcp"
+    }
+  }
+}

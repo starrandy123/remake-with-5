@@ -1,0 +1,293 @@
+{
+ "source": "median of regions of the reference frames (tools/palette.py)",
+ "colors": {
+  "floor_a": "#36cf09",
+  "floor_b": "#4eeb10",
+  "dirt_a": "#663928",
+  "dirt_b": "#7d5c47",
+  "grass_lip": "#2ea802",
+  "grass_lip_dark": "#22a501",
+  "cave_rim": "#51b8ee",
+  "cave_black": "#000006",
+  "sky_top": "#0076f7",
+  "sky_horizon": "#0183ff",
+  "haze": "#5b7be3",
+  "pink_tree": "#be2877",
+  "zone_a": "#99a809",
+  "zone_b": "#afc218",
+  "wall_far": "#a04c4d",
+  "tree_green": "#46c401",
+  "tree_green_dark": "#54c501",
+  "end_wall": "#8690ce",
+  "gate_purple": "#974cd7",
+  "gate_pillar": "#914a94",
+  "band_a": "#8d7999",
+  "band_b": "#daa77d",
+  "band_c": "#5757aa",
+  "band_d": "#47a3e5",
+  "marker_red": "#931518",
+  "marker_text": "#924c42"
+ },
+ "regions": {
+  "floor_a": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    250,
+    400,
+    600,
+    540
+   ],
+   "mode": "darkest"
+  },
+  "floor_b": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    250,
+    400,
+    600,
+    540
+   ],
+   "mode": "lightest"
+  },
+  "dirt_a": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    880,
+    300,
+    1000,
+    400
+   ],
+   "mode": "dark"
+  },
+  "dirt_b": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    880,
+    300,
+    1000,
+    400
+   ],
+   "mode": "light"
+  },
+  "grass_lip": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    960,
+    80,
+    1090,
+    200
+   ],
+   "mode": "median"
+  },
+  "grass_lip_dark": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    960,
+    80,
+    1090,
+    200
+   ],
+   "mode": "dark"
+  },
+  "cave_rim": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    890,
+    320,
+    1112,
+    480
+   ],
+   "mode": "blue"
+  },
+  "cave_black": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    960,
+    420,
+    1090,
+    520
+   ],
+   "mode": "black"
+  },
+  "sky_top": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    430,
+    0,
+    540,
+    30
+   ],
+   "mode": "median"
+  },
+  "sky_horizon": {
+   "frame": "yt1_3m20s_canyon_hud.png",
+   "box": [
+    590,
+    140,
+    650,
+    170
+   ],
+   "mode": "median"
+  },
+  "haze": {
+   "frame": "yt1_3m20s_canyon_hud.png",
+   "box": [
+    500,
+    200,
+    620,
+    235
+   ],
+   "mode": "median"
+  },
+  "pink_tree": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    280,
+    235,
+    325,
+    262
+   ],
+   "mode": "median"
+  },
+  "zone_a": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    300,
+    262,
+    480,
+    290
+   ],
+   "mode": "dark"
+  },
+  "zone_b": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    300,
+    262,
+    480,
+    290
+   ],
+   "mode": "light"
+  },
+  "wall_far": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    180,
+    210,
+    215,
+    250
+   ],
+   "mode": "median"
+  },
+  "tree_green": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    725,
+    335,
+    780,
+    360
+   ],
+   "mode": "median"
+  },
+  "tree_green_dark": {
+   "frame": "yt3_1m28s_shoot_an_animal.png",
+   "box": [
+    140,
+    285,
+    215,
+    310
+   ],
+   "mode": "median"
+  },
+  "end_wall": {
+   "frame": "yt1_3m20s_canyon_hud.png",
+   "box": [
+    588,
+    276,
+    594,
+    281
+   ],
+   "mode": "median"
+  },
+  "gate_purple": {
+   "frame": "yt1_3m20s_canyon_hud.png",
+   "box": [
+    550,
+    270,
+    562,
+    276
+   ],
+   "mode": "median"
+  },
+  "gate_pillar": {
+   "frame": "yt1_3m20s_canyon_hud.png",
+   "box": [
+    571,
+    268,
+    574,
+    278
+   ],
+   "mode": "median"
+  },
+  "band_a": {
+   "frame": "yt1_3m20s_canyon_hud.png",
+   "box": [
+    552,
+    283,
+    560,
+    285
+   ],
+   "mode": "median"
+  },
+  "band_b": {
+   "frame": "yt1_3m20s_canyon_hud.png",
+   "box": [
+    552,
+    286,
+    560,
+    287
+   ],
+   "mode": "median"
+  },
+  "band_c": {
+   "frame": "yt1_3m20s_canyon_hud.png",
+   "box": [
+    552,
+    288,
+    560,
+    290
+   ],
+   "mode": "median"
+  },
+  "band_d": {
+   "frame": "yt1_3m20s_canyon_hud.png",
+   "box": [
+    552,
+    290,
+    560,
+    292
+   ],
+   "mode": "median"
+  },
+  "marker_red": {
+   "frame": "yt1_3m20s_canyon_hud.png",
+   "box": [
+    488,
+    316,
+    512,
+    336
+   ],
+   "mode": "median"
+  },
+  "marker_text": {
+   "frame": "yt1_3m20s_canyon_hud.png",
+   "box": [
+    520,
+    318,
+    590,
+    334
+   ],
+   "mode": "median"
+  }
+ }
+}
