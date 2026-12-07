@@ -33,6 +33,7 @@ import { DEFAULT_SETTINGS as GAME_DEFAULT_SETTINGS } from "../game/settings";
 import { FIGHTER_IDS, getFighterDefinition } from "../game/roster";
 import type { TestLabController } from "./testLab";
 import { publicAsset } from "../game/publicAsset";
+import { isTouchDevice } from "./touchControls";
 import {
   DEFAULT_STAGE_ID,
   STAGE_DEFINITIONS,
@@ -577,9 +578,9 @@ export class UIController extends EventTarget {
             <strong>Knockoff</strong><em>Isle</em>
           </div>
           <button class="cc-title-screen__start" type="button" data-ui-action="title-start">
-            <span>Press</span><strong>Enter</strong>
+            ${isTouchDevice() ? "<span>Tap to</span><strong>Start</strong>" : "<span>Press</span><strong>Enter</strong>"}
           </button>
-          <p>Local battle • 2 players • keyboard &amp; controllers</p>
+          <p>Local battle • 2 players • ${isTouchDevice() ? "touch, keyboard" : "keyboard"} &amp; controllers</p>
         </section>`,
       "[data-ui-action='title-start']",
     );
@@ -881,7 +882,7 @@ export class UIController extends EventTarget {
               <span class="cc-home-tile__stock" aria-hidden="true">×${this.matchStocks}</span>
               <span class="cc-home-tile__copy"><small>Rules</small><strong>${this.matchStocks} stock${this.matchStocks === 1 ? "" : "s"}</strong><em>${homeTimeLabel}</em></span>
             </div>
-            <span class="cc-home-medallion" aria-hidden="true"><i></i><b></b><em>UC</em></span>
+            <span class="cc-home-medallion" aria-hidden="true"><i></i><b></b><em>KI</em></span>
           </nav>
           <footer class="cc-home__footer">
             <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>

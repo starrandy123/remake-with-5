@@ -23,7 +23,7 @@ Each fighter fights unarmed, with the Cleaver or with the Mallet: 11 moves per s
 Online play (rollback was too big on this base), wall jump (the island has no walls), the backdash, music, a person listening to the sounds, thumbs on a real phone.
 
 ## What is in this folder
-- `game/`: the game, tracked files of commit 4d00999 (branch `knockoff-isle`). Upstream's LICENSE is kept with its copyright; our MIT line for our changes sits beside it. Vendored: ZzFX (MIT), three.js and Draco (MIT / Apache-2.0, see `game/public/assets/vendor/draco/`).
+- `game/`: the game, tracked files of commit fecb703 (branch `knockoff-isle`). Upstream's LICENSE is kept with its copyright; our MIT line for our changes sits beside it. Vendored: ZzFX (MIT), three.js and Draco (MIT / Apache-2.0, see `game/public/assets/vendor/draco/`).
 - `PACK.md` (the proof pack's own README), `PROMPTS.md` (the prompts, cleaned), `REPRODUCE.md`, `RECEIPTS.md`, `TOOLS.md`, `CREDITS.md` (one row per shipped asset), `CLEANROOM.md`.
 - Left out on purpose: the verbatim prompt log (it holds local paths and ids), the raw usage-meter files, and all Brawlhalla footage and frames (copyrighted video, local only).
 
