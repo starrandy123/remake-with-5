@@ -13,6 +13,7 @@ import { DEFAULT_STAGE_ID, STAGE_IDS } from "./game/stages";
 import { GamepadMenuNavigation } from "./ui/gamepadNavigation";
 import { CharacterSelectCursors } from "./ui/characterSelectCursors";
 import { TouchControls, isTouchDevice } from "./ui/touchControls";
+
 import {
   UIController,
   VERSUS_SPLASH_MS,
@@ -639,6 +640,7 @@ requestAnimationFrame(tick);
 Object.defineProperty(window, "__ULTIMATE_CRASHOUT__", {
   value: {
     getSnapshot: () => game?.getSnapshot() ?? null,
+    cpuSlots: () => cpuControllers.map(Boolean),
     freeze: (frozen: boolean) => { debugFrozen = frozen; },
     textureBytes: () => renderer?.textureBytes() ?? null,
     bubbles: () => renderer?.lastBubbles ?? [],

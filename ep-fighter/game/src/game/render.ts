@@ -729,6 +729,7 @@ export class GameRenderer {
     for (const kind of ITEM_KINDS) {
       if (this.itemArt.has(kind)) continue;
       const image = new Image();
+      image.crossOrigin = "anonymous"; // the panel runs the page on an opaque origin: pixel reads need CORS images
       image.decoding = "async";
       image.src = ITEM_DEFINITIONS[kind].iconUrl;
       this.itemArt.set(kind, image);
@@ -745,6 +746,7 @@ export class GameRenderer {
     }
     if (!this.stageArt.has(stage)) {
       const arena = new Image();
+      arena.crossOrigin = "anonymous"; // the panel runs the page on an opaque origin: pixel reads need CORS images
       arena.decoding = "async";
       arena.fetchPriority = "high";
       arena.src = definition.renderUrl;
@@ -752,6 +754,7 @@ export class GameRenderer {
     }
     if (!this.stageBackdrops.has(stage)) {
       const backdrop = new Image();
+      backdrop.crossOrigin = "anonymous"; // the panel runs the page on an opaque origin: pixel reads need CORS images
       backdrop.decoding = "async";
       backdrop.fetchPriority = "high";
       backdrop.src = definition.backdropUrl;
@@ -760,6 +763,7 @@ export class GameRenderer {
     for (const { motion } of definition.platforms) {
       if (!motion?.spriteUrl || this.platformSprites.has(motion.spriteUrl)) continue;
       const sprite = new Image();
+      sprite.crossOrigin = "anonymous"; // the panel runs the page on an opaque origin: pixel reads need CORS images
       sprite.decoding = "async";
       sprite.src = motion.spriteUrl;
       this.platformSprites.set(motion.spriteUrl, sprite);

@@ -379,6 +379,9 @@ function portraitMarkup(
  * DOM UI for Ultimate Crashout. The class is deliberately engine-agnostic: game
  * code can use callbacks or listen for `ultimate-crashout:*` CustomEvents.
  */
+/** One person alone fights the computer: P2 is the CPU by default. (Wall INGAME plants this to false: the old two-human gate.) */
+const SOLO_DEFAULT_CPU = true;
+
 export class UIController extends EventTarget {
   readonly root: HTMLElement;
 
@@ -392,6 +395,8 @@ export class UIController extends EventTarget {
   private activePlayer: PlayerSlot = 0;
   private playerCpu: [boolean, boolean] = [false, false];
   private playerConfirmed: [boolean, boolean] = [false, false];
+  /** The CPU's fighter stays "the other one" until a person picks it by hand. */
+  private cpuFighterPicked = false;
   private playerNames: [string, string] = ["Player 1", "Player 2"];
   private cpuLevels: [1 | 2 | 3, 1 | 2 | 3] = [2, 2];
   private selectedStage: StageId = DEFAULT_STAGE_ID;
@@ -482,6 +487,9 @@ export class UIController extends EventTarget {
     this.shell.addEventListener("keydown", this.handleKeydown);
     window.addEventListener("keydown", this.handleUnfocusedKeydown);
     this.shell.addEventListener("pointerdown", this.handlePointerDown);
+    // Inside a frame (the claude.ai panel) the page only hears keys once it has focus: the first press or tap gives it.
+    window.addEventListener("pointerdown", this.takeFocus, true);
+    window.addEventListener("touchstart", this.takeFocus, { capture: true, passive: true });
     this.shell.addEventListener("pointermove", this.handlePointerMove);
     this.shell.addEventListener("pointerover", this.handlePointerOver);
     this.shell.addEventListener("focusin", this.handleFocusIn);
@@ -651,12 +659,14 @@ export class UIController extends EventTarget {
     if (!fighter?.visualReady) return;
     this.activePlayer = slot;
     this.selectedFighters[slot] = fighter.id;
+    if (slot === 1 && this.playerCpu[1]) this.cpuFighterPicked = true;
     const skins = getFighterSkins(fighter.id);
     if (!skins.some(({ id }) => id === this.selectedSkins[slot])) {
       this.selectedSkins[slot] = skins[0]!.id;
     }
     this.avoidMirrorSkin(slot);
     this.playerConfirmed[slot] = false;
+    this.syncCpuFighter();
     this.callbacks.onFighterSelected?.(fighter.id, slot);
     this.showCharacterSelect();
   }
@@ -884,6 +894,7 @@ export class UIController extends EventTarget {
             </div>
             <span class="cc-home-medallion" aria-hidden="true"><i></i><b></b><em>KI</em></span>
           </nav>
+          <p class="cc-input-hint cc-input-hint--home">${isTouchDevice() ? "Tap Play to fight the computer" : "Press Enter to play against the computer"}</p>
           <footer class="cc-home__footer">
             <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
             <span><kbd>Enter</kbd> confirm</span>
@@ -912,7 +923,7 @@ export class UIController extends EventTarget {
         <section class="cc-select cc-select--roster${entering ? " cc-enter" : ""}" data-active-player="${this.activePlayer}" aria-labelledby="cc-select-title">
           <header class="cc-select-header">
             <button class="cc-back-button" type="button" data-ui-action="back-home" aria-label="Back to main menu"><span aria-hidden="true">←</span> Back</button>
-            <div class="cc-select-header__blade"><small>${this.matchStocks}-stock battle • ${timeLabel}</small><h1 id="cc-select-title">Choose your fighters</h1></div>
+            <div class="cc-select-header__blade"><small>${this.matchStocks}-stock battle • ${timeLabel}</small><h1 id="cc-select-title">${this.playerCpu[1] ? "Choose your fighter" : "Choose your fighters"}</h1><p class="cc-input-hint">${isTouchDevice() ? "Tap a fighter, then tap Fight!" : "Pick a fighter, then press Enter to fight"}</p></div>
             <div class="cc-select-header__active"><span>Active cursor</span><strong>Player ${this.activePlayer + 1}</strong><kbd>${this.activePlayer === 0 ? "1" : "2"}</kbd></div>
           </header>
           ${this.rosterGridMarkup()}
@@ -940,17 +951,11 @@ export class UIController extends EventTarget {
                 </select>
               </label>
             </div>
-            ${ready
-              ? `<button class="cc-fight-button is-ready" type="button" data-ui-action="open-stage-select" tabindex="-1" aria-hidden="true">
-              <span>Next step</span>
-              <strong>Stages</strong>
-              <small>Current selection: ${escapeHtml(selectedStage.displayName)}</small>
-            </button>`
-              : `<button class="cc-fight-button" type="button" data-ui-action="open-stage-select" aria-disabled="true">
-              <span>Confirm P1 and P2</span>
-              <strong>Waiting</strong>
-              <small>Duplicate fighters are allowed</small>
-            </button>`}
+            <button class="cc-fight-button is-ready" type="button" data-ui-action="fight">
+              <span>${isTouchDevice() ? "Tap to" : "Press Enter to"}</span>
+              <strong>Fight!</strong>
+              <small>${this.playerCpu[1] ? `You vs the computer (${escapeHtml(fighterById(this.selectedFighters[1]).name)})` : "Both players confirm"} • ${escapeHtml(selectedStage.displayName)}</small>
+            </button>
           </div>
           ${ready ? `
           <button class="cc-ready-banner${justReady ? " is-entering" : ""}" type="button" data-ui-action="open-stage-select">
@@ -1413,6 +1418,8 @@ export class UIController extends EventTarget {
     if (this.destroyed) return;
     this.destroyed = true;
     window.removeEventListener("keydown", this.handleUnfocusedKeydown);
+    window.removeEventListener("pointerdown", this.takeFocus, true);
+    window.removeEventListener("touchstart", this.takeFocus, true);
     this.matchLaunch?.controller.abort(new DOMException("Interface destroyed", "AbortError"));
     this.matchLaunch = undefined;
     this.matchLaunchGeneration += 1;
@@ -1858,6 +1865,32 @@ export class UIController extends EventTarget {
       </div>`;
   }
 
+  /** A CPU slot is always ready: nothing waits on a player the match does not have. */
+  private confirmCpuSlots(): void {
+    for (const slot of [0, 1] as const) if (this.playerCpu[slot]) this.playerConfirmed[slot] = true;
+  }
+
+  /** While nobody picked the CPU's fighter, it takes the other fighter than P1's. */
+  private syncCpuFighter(): void {
+    if (this.cpuFighterPicked || !this.playerCpu[1]) return;
+    const other = FIGHTERS.find((f) => f.visualReady && f.id !== this.selectedFighters[0]);
+    if (other) {
+      this.selectedFighters[1] = other.id;
+      const skins = getFighterSkins(other.id);
+      if (!skins.some(({ id }) => id === this.selectedSkins[1])) this.selectedSkins[1] = skins[0]!.id;
+      this.avoidMirrorSkin(1);
+    }
+  }
+
+  /** The one press that starts the fight: P1 is in, the CPU is in, a second human (if switched on) must confirm. */
+  private fightNow(): void {
+    if (this.currentScreen !== "character-select") return;
+    this.playerConfirmed[0] = true;
+    this.confirmCpuSlots();
+    if (this.playerConfirmed.every(Boolean)) this.startMatch();
+    else { this.activePlayer = 1; this.showCharacterSelect(); this.toast("Player 2: pick a fighter and confirm"); }
+  }
+
   private startMatch(): void {
     if (this.matchLaunch) return;
     const config = this.getMatchConfig();
@@ -2021,7 +2054,12 @@ export class UIController extends EventTarget {
         this.showHome();
         break;
       case "home-play":
+        // One person alone fights the computer: P2 is the CPU until somebody switches it to Human.
+        this.playerCpu = SOLO_DEFAULT_CPU ? [false, true] : [false, false];
+        this.cpuFighterPicked = false;
+        this.syncCpuFighter();
         this.playerConfirmed = [false, false];
+        this.activePlayer = 0;
         this.showCharacterSelect();
         break;
       case "home-settings":
@@ -2062,7 +2100,10 @@ export class UIController extends EventTarget {
         const requestedSlot = this.readSlot(trigger.dataset.fighterSlot);
         const fighter = FIGHTERS.find((candidate) => candidate.id === trigger.dataset.fighter);
         if (requestedSlot !== undefined && fighter) {
-          this.selectFighterForPlayer(this.pointerSelectionSlot(requestedSlot), fighter.id);
+          const slot = this.pointerSelectionSlot(requestedSlot);
+          // Enter on the fighter already chosen for P1 is the third press: fight.
+          if (event.detail === 0 && slot === 0 && this.selectedFighters[0] === fighter.id && this.playerCpu[1]) { this.fightNow(); break; }
+          this.selectFighterForPlayer(slot, fighter.id);
         }
         break;
       }
@@ -2118,9 +2159,14 @@ export class UIController extends EventTarget {
         }
         break;
       }
+      case "fight":
+        this.fightNow();
+        break;
       case "open-stage-select":
+        // A CPU never has to confirm: only a human player the mode asks for does.
+        this.confirmCpuSlots();
         if (this.playerConfirmed.every(Boolean)) this.showStageSelect();
-        else this.toast("Both players must confirm their fighter");
+        else this.toast("Player 2 must confirm their fighter");
         break;
       case "select-stage":
         if (STAGE_IDS.some((stage) => stage === trigger.dataset.stage)) {
@@ -2388,8 +2434,17 @@ export class UIController extends EventTarget {
    * later, and key presses then never reach the shell. Pressing Start in
    * that moment must still work.
    */
+  private readonly takeFocus = (): void => {
+    try { window.focus(); } catch { /* a sandboxed frame may refuse; the press still lands */ }
+  };
+
   private readonly handleUnfocusedKeydown = (event: KeyboardEvent): void => {
     if (event.target !== document.body && event.target !== document.documentElement) return;
+    if (event.code === "Enter" || event.code === "Space") {
+      // Nothing focused (a frame just taken, a screen just drawn): Enter still does the screen's one obvious thing.
+      if (this.currentScreen === "home") { event.preventDefault(); this.screenRoot.querySelector<HTMLElement>("[data-ui-action='home-play']")?.click(); return; }
+      if (this.currentScreen === "character-select" && this.playerCpu[1]) { event.preventDefault(); this.fightNow(); return; }
+    }
     if (this.currentScreen !== "boot" && this.currentScreen !== "title") return;
     this.handleKeydown(event);
   };

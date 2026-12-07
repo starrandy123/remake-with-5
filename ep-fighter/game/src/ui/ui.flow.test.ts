@@ -95,6 +95,7 @@ describe("complete local UI flow", () => {
     }
 
     click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='false']"); // round 7: Play starts vs the CPU; these walks are the two-human flow
     expect(ui.screen).toBe("character-select");
     const p1Name = root.querySelector<HTMLInputElement>("[data-ui-field='player-name'][data-player-slot='0']")!;
     p1Name.value = "Alex";
@@ -199,6 +200,7 @@ describe("complete local UI flow", () => {
     expect(onUiSound).toHaveBeenCalledWith("focus");
 
     click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='false']"); // round 7: Play starts vs the CPU; these walks are the two-human flow
     click(root, `[data-ui-action='pick-fighter'][data-fighter-slot='0'][data-fighter='${OPEN_P1}']`);
     expect(root.querySelectorAll(".cc-portrait--image img.cc-portrait__sprite")).not.toHaveLength(0);
     expect(root.querySelector(".cc-portrait__body")).toBeNull();
@@ -263,6 +265,7 @@ describe("complete local UI flow", () => {
     click(root, "[data-ui-action='boot-skip']");
     click(root, "[data-ui-action='title-start']");
     click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='false']"); // round 7: Play starts vs the CPU; these walks are the two-human flow
 
     const stocks = root.querySelector<HTMLSelectElement>("[data-ui-field='match-stocks']")!;
     stocks.value = "5";
@@ -336,6 +339,7 @@ describe("complete local UI flow", () => {
     click(root, "[data-ui-action='boot-skip']");
     click(root, "[data-ui-action='title-start']");
     click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='false']"); // round 7: Play starts vs the CPU; these walks are the two-human flow
     click(root, "[data-ui-action='toggle-player-ready'][data-player-slot='0']");
     click(root, "[data-ui-action='toggle-player-ready'][data-player-slot='1']");
     click(root, "[data-ui-action='open-stage-select']");
@@ -366,6 +370,7 @@ describe("complete local UI flow", () => {
     click(root, "[data-ui-action='boot-skip']");
     click(root, "[data-ui-action='title-start']");
     click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='false']"); // round 7: Play starts vs the CPU; these walks are the two-human flow
     click(root, "[data-ui-action='toggle-player-ready'][data-player-slot='0']");
     click(root, "[data-ui-action='toggle-player-ready'][data-player-slot='1']");
     click(root, "[data-ui-action='open-stage-select']");
@@ -429,6 +434,7 @@ describe("complete local UI flow", () => {
     click(root, "[data-ui-action='boot-skip']");
     click(root, "[data-ui-action='title-start']");
     click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='false']"); // round 7: Play starts vs the CPU; these walks are the two-human flow
     click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='true']");
     click(root, "[data-ui-action='activate-player'][data-player-slot='1']");
     click(root, `[data-ui-action='pick-fighter'][data-fighter='${OPEN_P2}']`);
@@ -447,6 +453,7 @@ describe("complete local UI flow", () => {
     click(root, "[data-ui-action='boot-skip']");
     click(root, "[data-ui-action='title-start']");
     click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='false']"); // round 7: Play starts vs the CPU; these walks are the two-human flow
     click(root, `[data-ui-action='pick-fighter'][data-fighter-slot='0'][data-fighter='${OPEN_P1}']`);
     click(root, "[data-ui-action='activate-player'][data-player-slot='1']");
     click(root, `[data-ui-action='pick-fighter'][data-fighter-slot='1'][data-fighter='${OPEN_P1}']`);
@@ -480,6 +487,7 @@ describe("complete local UI flow", () => {
     click(root, "[data-ui-action='boot-skip']");
     click(root, "[data-ui-action='title-start']");
     click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='false']"); // round 7: Play starts vs the CPU; these walks are the two-human flow
 
     const selected = () => root.querySelector<HTMLElement>(
       ".cc-player-panel--p1 .cc-selected-fighter__copy h2",

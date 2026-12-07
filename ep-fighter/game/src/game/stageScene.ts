@@ -128,6 +128,7 @@ export class StageScene {
     for (const layer of this.data.layers) {
       if (!layer.image || this.images.has(layer.image)) continue;
       const image = new Image();
+      image.crossOrigin = "anonymous"; // the panel runs the page on an opaque origin: pixel reads need CORS images
       image.decoding = "async";
       image.src = publicAsset(`assets/knockoff/${layer.image}`);
       this.images.set(layer.image, image);

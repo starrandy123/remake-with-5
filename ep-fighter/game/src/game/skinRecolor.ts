@@ -58,6 +58,7 @@ export const recolorToken = (url: string, swaps: readonly SkinSwap[]): string =>
 const loadImage = (url: string): Promise<HTMLImageElement> =>
   new Promise((resolve, reject) => {
     const image = new Image();
+    image.crossOrigin = "anonymous"; // the panel runs the page on an opaque origin: pixel reads need CORS images
     image.decoding = "async";
     image.addEventListener("load", () => resolve(image), { once: true });
     image.addEventListener("error", () => reject(new Error(`Cannot load ${url}`)), { once: true });

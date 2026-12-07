@@ -5666,3 +5666,7 @@ button.cc-home-tile:focus-visible::after { opacity: 1; }
 @media (pointer: coarse), (max-width: 900px) {
   .cc-home-medallion { display: none; }
 }
+
+/* Round 7: the prompt of each step, in the words of the input in use */
+.cc-input-hint { margin: 6px 0 0; font-size: clamp(12px, 1.6vw, 15px); letter-spacing: 0.04em; color: var(--cc-cream, #f4ecd8); opacity: 0.9; }
+.cc-input-hint--home { text-align: center; margin: 4px 0 8px; }

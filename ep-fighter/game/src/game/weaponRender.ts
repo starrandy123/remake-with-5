@@ -31,6 +31,7 @@ export class WeaponLayer {
     for (const kind of ["cleaver", "mallet"] as const) for (const file of [`pickup_${kind}`, `throw_${kind}`]) {
       if (this.images.has(file)) continue;
       const image = new Image();
+      image.crossOrigin = "anonymous"; // the panel runs the page on an opaque origin: pixel reads need CORS images
       image.decoding = "async";
       image.src = publicAsset(`assets/knockoff/icons/${file}.webp`);
       this.images.set(file, image);

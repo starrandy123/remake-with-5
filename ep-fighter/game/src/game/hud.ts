@@ -73,6 +73,7 @@ export class Hud {
     for (const f of fighters) {
       if (this.heads.has(f)) continue;
       const image = new Image();
+      image.crossOrigin = "anonymous"; // the panel runs the page on an opaque origin: pixel reads need CORS images
       image.decoding = "async";
       image.src = publicAsset(`assets/knockoff/hud/head_${f}.webp`);
       this.heads.set(f, image);

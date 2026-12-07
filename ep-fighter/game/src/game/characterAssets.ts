@@ -648,6 +648,7 @@ export class CharacterSpriteLibrary {
       }
       for (const path of paths) {
         const image = new Image();
+        image.crossOrigin = "anonymous"; // the panel runs the page on an opaque origin: pixel reads need CORS images
         image.decoding = "async";
         image.src = path;
         this.images.set(path, image);
@@ -950,6 +951,7 @@ export class CharacterSpriteLibrary {
       return cached;
     }
     const image = new Image();
+    image.crossOrigin = "anonymous"; // the panel runs the page on an opaque origin: pixel reads need CORS images
     image.decoding = "async";
     image.referrerPolicy = "no-referrer";
     image.addEventListener(

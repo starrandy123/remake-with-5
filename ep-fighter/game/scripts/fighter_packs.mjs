@@ -419,7 +419,8 @@ const expandSpriteStrips = async (render, directory, slotNames) => {
     fail(`${id}: spriteStrips.directory ${strips.directory} does not exist`);
   }
   const slotSet = new Set(slotNames);
-  const unknown = files.filter((name) => name.endsWith(".png") && !slotSet.has(name.slice(0, -4)));
+  // Round 6 movement strips (scripts/import_knockoff_art.mjs) are mv_<slot>.png; they are read by packFrames.generated.json, not by this pipeline's slot table.
+  const unknown = files.filter((name) => name.endsWith(".png") && !slotSet.has(name.slice(0, -4)) && !name.startsWith("mv_"));
   assert(unknown.length === 0, `${id}: unknown sprite strip(s) ${unknown.join(", ")}; name files after animation slots`);
   const available = new Set(files.filter((name) => name.endsWith(".png")).map((name) => name.slice(0, -4)));
   assert(available.has("idle"), `${id}: spriteStrips requires at least idle.png`);

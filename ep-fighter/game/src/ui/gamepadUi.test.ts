@@ -150,6 +150,7 @@ describe("controller configuration UI", () => {
     click(root, "[data-ui-action='boot-skip']");
     click(root, "[data-ui-action='title-start']");
     click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='false']"); // round 7: Play starts vs the CPU; this walk is the two-human flow
 
     const controllerFighter = OPEN_FIGHTER_IDS[1];
     const keyboardFighter = OPEN_FIGHTER_IDS[0];
@@ -174,6 +175,7 @@ describe("controller configuration UI", () => {
     click(root, "[data-ui-action='boot-skip']");
     click(root, "[data-ui-action='title-start']");
     click(root, "[data-ui-action='home-play']");
+    click(root, "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='false']"); // round 7: Play starts vs the CPU; this walk is the two-human flow
 
     ui.activateCursorTarget(0, root.querySelector<HTMLElement>(
       "[data-ui-action='set-player-mode'][data-player-slot='1'][data-player-cpu='true']",

@@ -370,3 +370,14 @@ SMOOTH (INTERPOLATE off) - ANIM (landFrames 0) - HITLAG (heavyPx 0) - BLAST (min
 
 ## Not done
 The blast's sound is the existing hit row; no blast-specific ZzFX. The hit-pause shake and the ease are not applied to the afterimages. The phone (upright) view uses the same blast size (30% of the game view's height).
+
+
+# Round 7: into the fight (branch `knockoff-isle`)
+His words: "Knockoff can't let me in the game after choosing character." / "Just make the fight with the computer. It's simpler."
+- ONE PATH, one person alone: title (Enter / tap) -> Play -> **Fight!** (Enter on the chosen fighter, or the Fight button) = 3 presses on every surface. Play makes P2 the CPU (the other fighter); a CPU is always confirmed, nothing waits on it; the stage screen is skipped (default stage; the Stages button is still on the select). Local two-player stays: switch P2 to Human, no extra step on the CPU path. Root and every place that read P2's readiness: `EP/research/ingame/ROOT.md`.
+- Prompts per input: the title (Tap to Start / Press Enter), a hint line on Play ("Press Enter to play against the computer" / "Tap Play ..."), on the select ("Pick a fighter, then press Enter to fight" / "Tap a fighter, then tap Fight!"), the Fight button ("Press Enter to" / "Tap to").
+- The page takes focus on the first pointer or touch press (`window.focus()`), and Enter/Space with nothing focused still plays on home and fights on the select.
+- WebKit in the panel's sandboxed frame: images that feed a pixel read now carry `crossOrigin = "anonymous"` (the canvas was tainted).
+- Pipeline: `scripts/fighter_packs.mjs check` no longer rejects round 6's `mv_<slot>.png` strips (they are read by `packFrames.generated.json`); `npm run content:build` is green from a clean tree, generated registries unchanged.
+- Wall **INGAME** (`tools/pw_ingame.mjs`, in `check_rules.mjs`): serves dist, walks chromium + webkit x top-level + the panel's iframe (sandbox and allow copied from gameFrame.js) x keys / mouse at 1280x720 / touch 390x844 / touch 844x390; asserts a match starts within 3 presses with P1 = wren human, P2 = CPU, no console error. Plant: `SOLO_DEFAULT_CPU = false` (the old two-human gate). Uses a Playwright whose browsers are installed (PW_ROOT, else the NotesMosaic checkout's 1.60, else the game's).
+- Owed, not built: CPU level word on the select, first-fight controls panel, YOU WIN / YOU LOSE results with rematch, CPU play quality (`ai.ts`). Owed, not triaged: the full vitest run of a fresh clone failed 36 tests (testLab slot counts and others read round 6 data); two `testLab.test.ts` tests (slot count 50 vs 52, a jab hitbox) fail and read nothing this round touched.
