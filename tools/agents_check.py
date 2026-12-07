@@ -11,6 +11,7 @@ For each game folder (ep-*/game, ep2-snipe/game) that has an AGENTS.md it checks
   5. every game id in AGENTS.md is one of KNOWN_IDS, and the game's own id is named;
   6. the companions: CLAUDE.md imports @AGENTS.md; .mcp.json, .cursor/mcp.json, .gemini/settings.json parse and point at the
      NotesMosaic MCP URL; .codex/config.toml parses; the project skill has frontmatter whose name is its folder name and points at AGENTS.md;
+  6b. every `chat copy: <path>` in an AGENTS.md is listed in tools/chat_copy_paths.json (the live build's own paths);
   7. AGENTS.md is at most 250 lines; the root AGENTS.md routes to every game that has one.
 """
 import glob, json, os, re, sys, tomllib
@@ -51,6 +52,8 @@ def check_game(rel, own_id, skill, worked):
     txt = open(a, encoding="utf-8").read(); n = len(txt.splitlines()); tag = rel + "/AGENTS.md"
     if n > 250: bad(f"{tag}: {n} lines (max 250)")
     src = source_text(g)
+    try: allowed = set(json.load(open(os.path.join(ROOT, "tools/chat_copy_paths.json"))).get(rel, []))
+    except Exception as e: allowed = set(); bad(f"tools/chat_copy_paths.json: {e}")
     pkg = json.load(open(os.path.join(g, "package.json"))) if os.path.exists(os.path.join(g, "package.json")) else {}
     ticks = re.findall(r"`([^`\n]+)`", txt)
     cands = set(re.findall(r"(?<![\w/.])((?:\.\./)?(?:src|tests|tools|public|assets|stages|fighters|scripts|docs|e2e|vendor|\.claude|\.cursor|\.codex|\.gemini)/[\w./-]*[\w-])(?![\w*])", txt))
@@ -58,6 +61,7 @@ def check_game(rel, own_id, skill, worked):
         if re.fullmatch(r"\.?[\w-]+(?:\.[\w-]+)*\." + EXT, t) or re.fullmatch(r"[\w./-]+\." + EXT, t): cands.add(t)
     for t in sorted(cands):  # 1. paths (in backticks or in a table)
         if "*" in t or t.startswith(("http", "?")): continue
+        if t.removeprefix("./") in allowed: continue   # a path of the live chat copy, checked against chat_copy_paths.json
         if t.rstrip("/").split("/")[-1].count(".") == 0 and not t.endswith("/") and "." not in t: 
             if t.startswith(("vendor", "dist")): continue
         if any(t.startswith(x) or t == x for x in GENERATED) or t in GENERATED_NAMES: continue
@@ -78,6 +82,9 @@ def check_game(rel, own_id, skill, worked):
         p = os.path.join(g, f)
         if not os.path.exists(p) or old not in open(p, encoding="utf-8").read(): bad(f"{tag}: worked change: `{old}` is no longer in {f}")
         if old not in txt: bad(f"{tag}: worked change `{old}` is not quoted in AGENTS.md")
+    for m in re.finditer(r"(?<!the )chat copy:? (?:site root, )?((?:`[^`]+`(?:, )?)+)", txt):   # every `chat copy: <path>` must be a path of the live build
+        for cp in re.findall(r"`([^`]+)`", m.group(1)):
+            if cp not in allowed: bad(f"{tag}: chat copy path `{cp}` is not in tools/chat_copy_paths.json (the live build's paths)")
     ids = set(re.findall(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", txt))  # 5. ids
     for i in ids - set(KNOWN_IDS): bad(f"{tag}: unknown game id {i}")
     if own_id not in ids: bad(f"{tag}: its own game id {own_id} is not named")

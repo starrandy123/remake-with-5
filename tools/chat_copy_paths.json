@@ -1,0 +1,15 @@
+{
+ "_note": "Paths of the LIVE readable build (what read_game_files shows in a chat remix), per game folder, from connector-fixes' check of the live builds on 7 Dec 2026. Every `chat copy: <path>` an AGENTS.md names must be listed here.",
+ "ep2-snipe/game": [
+  "assets/src/style.css",
+  "vendor/three/build/",
+  "palette.json.js",
+  "die.glb",
+  "rancher.glb",
+  "rifle.glb",
+  "animal_*.glb",
+  "capsule_*.vox.json",
+  "assets/LilitaOne-Regular.ttf"
+ ],
+ "ep-ragdoll/game": []
+}
