@@ -38,6 +38,8 @@ Caveat: use on claude.ai or the phone also fills the meter, so any figure derive
 ## Play, and which version
 Live link: https://notesmosaic.com/sim/rIuNu_rCSbaiPLu7. **That link plays version 2, the launch build, which does NOT have the grab.** The code in `game/` here is the later build WITH the grab (the monster's hold and the 8-press break-free, below): it passed NotesMosaic's check (0 errors, 0 warnings), its playtest in Chromium and WebKit, and its certification, but it has not been launched, so no public link plays it yet. To play it today, serve `game/` from any static server and open `index.html` (see REPRODUCE.md).
 
+Fixed 7 Dec: after a catch, tapping to go again works (a guard re-stamped every frame); keys work with or without a key code.
+
 ## Files
 README.md (this) · CREDITS.md and TOOLS.md (every licence; the vendored libraries sit in `game/vendor/` with their LICENSE files) · DESIGN.md · REQUIREMENTS.md (the 28 rows) · `research/` (the reads) · `forma/`, `blender/` (the sources of the meshes) · `proof/prove_final.jsonl` (the final walls log) · PROMPTS.md (cleaned, paste-ready, in order) · PROMPTS_ORIGINAL.md (verbatim) · REPRODUCE.md (the steps and the walls) · RECEIPTS.md (evidence per step) · TOOLS.md (tools and licences). `checkpoints/` and `meter/` are empty: no checkpoint of his was recorded during this build, and the meter was read at the start and the end only.
 

@@ -18,13 +18,16 @@ export function expandRoute(spec, steps = 3600) {
 
 export function createInput({ test = false } = {}) {
   const S = { keys: new Set(), yaw: 0, pitch: 0.0, touch: { mx: 0, mz: 0, leap: 0, sprint: 0 }, record: null, step: 0, fpToggle: false, anyPress: false, onFirst: null, latch: 0, presses: 0 };
-  const key = (e, d) => { if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight', 'Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault(); if (d && e.code === 'Space' && !e.repeat) { S.latch = 1; S.presses++; }   // H3: every press of Space or tap of LEAP is seen by one record, however short
+  // B7: a key is read by its code, and by its key where the source sends no code (the Chrome tool's Space is key ' ' with an empty code). plant=nokeyfallback puts the code-only read back.
+  const NOFB = new URLSearchParams(location.search).get('plant') === 'nokeyfallback', BYKEY = { ' ': 'Space', Spacebar: 'Space', w: 'KeyW', a: 'KeyA', s: 'KeyS', d: 'KeyD', c: 'KeyC', ArrowLeft: 'ArrowLeft', ArrowRight: 'ArrowRight', ArrowUp: 'ArrowUp', ArrowDown: 'ArrowDown', Left: 'ArrowLeft', Right: 'ArrowRight', Up: 'ArrowUp', Down: 'ArrowDown', Enter: 'Enter' };
+  const codeOf = (e) => { if (e.code || NOFB) return e.code; const k = e.key; if (k === 'Shift') return e.location === 2 ? 'ShiftRight' : 'ShiftLeft'; return BYKEY[k] || (typeof k === 'string' && k.length === 1 ? BYKEY[k.toLowerCase()] : null) || (e.keyCode === 32 ? 'Space' : e.keyCode === 16 ? 'ShiftLeft' : '') || ''; };
+  const key = (e0, d) => { const e = { code: codeOf(e0), repeat: e0.repeat, preventDefault: () => e0.preventDefault() }; if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight', 'Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault(); if (d && e.code === 'Space' && !e.repeat) { S.latch = 1; S.presses++; }   // H3: every press of Space or tap of LEAP is seen by one record, however short
     if (d) { S.anyPress = true; if (e.code === 'KeyC' && !e.repeat) S.fpToggle = true; S.onFirst && S.onFirst(); } if (d) S.keys.add(e.code); else S.keys.delete(e.code); };
   addEventListener('keydown', (e) => key(e, true)); addEventListener('keyup', (e) => key(e, false));
   addEventListener('blur', () => S.keys.clear());
   const look = (dx, dy, k) => { S.yaw += dx * k; S.pitch = Math.max(-0.6, Math.min(1.0, S.pitch + dy * k)); };
   addEventListener('mousemove', (e) => { if (document.pointerLockElement) look(e.movementX, e.movementY, 0.0025); });
-  addEventListener('mousedown', () => { S.anyPress = true; S.onFirst && S.onFirst(); const c = document.querySelector('canvas'); if (c && !test && !('ontouchstart' in window) && !document.pointerLockElement) c.requestPointerLock?.(); });
+  addEventListener('mousedown', () => { S.anyPress = true; S.onFirst && S.onFirst(); const c = document.querySelector('canvas'); if (c && !test && !('ontouchstart' in window) && !document.pointerLockElement) { try { const pl = c.requestPointerLock?.(); pl && pl.catch && pl.catch(() => {}); } catch (_) {} } });   // a refused lock (no window focus) is no error for the player
   // touch: left half = floating move pad (where the thumb lands is its centre), right half open screen = look; buttons are HUD elements
   const pads = new Map();
   S.padHandlers = (ui) => {

@@ -163,7 +163,7 @@ with a grab and a lunge too, and Mo goes limp in its fist (arms flop on their sp
 - Nothing overlaps (E-HUD-OVERLAP), and the safe areas are respected.
 
 ## 11. Technical approach (proven tools, pinned, vendored; no build step)
-- `game/`: plain ES modules and an import map. The libraries are vendored by `<proven-stack>/tools/stack.mjs add three jolt
+- `game/`: plain ES modules and an import map. The libraries are vendored by `~/Documents/proven-stack/tools/stack.mjs add three jolt
   recast quarks zzfx --to <game> --jolt-mb 32` (sha-checked, each with its LICENSE). There is no CDN and no remote code.
 - Fixed 60 Hz step with an accumulator, Jolt single-threaded. The input record is per step, so the same inputs give the same hash.
 - `__MOSA_BOOT.ok = true` on the first painted frame. TAP TO START on touch. rights.json (original, clean room) and CREDITS.md.

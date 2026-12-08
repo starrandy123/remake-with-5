@@ -124,6 +124,57 @@ const CHECKS = {
     return { pass: out.problems.length === 0, measured: out };
   } },
 
+  // 29 caught, then the player goes again (B7: "I got caught on the phone and can't go back again to play"). REAL input only, on the real (non-test) page in WebKit: tap TAP TO START, stand still, be caught by the Idol, wait for the card, then go again by
+  // a touch tap on the card (upright 390x844 dsf 3, twice, and turned 844x390), a mouse click on the card, Space, Enter. Each must start a new round inside 1 s with the key light and the catch shot cleared.
+  caught_tap_again: { plant: 'cardguard', fresh: true, async fn(p, plant) {
+    const wk = await pw.webkit.launch(); const out = { walks: [], problems: [] };
+    const walk = async (label, how, vp, rounds) => {
+      const touch = how === 'touch', ctx = await wk.newContext({ viewport: vp, deviceScaleFactor: touch ? 3 : 1, hasTouch: touch, isMobile: touch }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(String(e.message)));
+      await page.goto(url + 'index.html' + (plant ? '?plant=' + plant : '')); await page.waitForFunction(() => window.__gameReady, null, { timeout: 30000 }); await page.waitForTimeout(600);
+      const st = () => page.evaluate(() => { const g = window.__game, s = g.state(); return { phase: s.phase, t: +s.t.toFixed(2), result: s.result, key: g.key.intensity, shot: !!g.camera.S.shot }; });
+      for (let r = 1; r <= rounds; r++) {
+        if (touch) await page.touchscreen.tap(vp.width / 2, vp.height / 2); else if (how === 'mouse') await page.mouse.click(vp.width / 2, vp.height / 2); else await page.keyboard.press('Space');
+        await page.waitForTimeout(400); let s = await st(), n = 0; while (s.phase !== 'result' && n++ < 100) { await page.waitForTimeout(500); s = await st(); }
+        if (s.phase !== 'result' || s.result !== 'caught') { out.problems.push(`${label} round ${r}: never CAUGHT (${s.phase}/${s.result})`); break; }
+        await page.waitForTimeout(1200);
+        const bx = await page.evaluate(() => { const b = document.querySelector('#card').getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, shown: getComputedStyle(document.querySelector('#card')).display !== 'none' }; });
+        if (!bx.shown) { out.problems.push(`${label} round ${r}: no result card`); break; }
+        const t0 = Date.now();
+        if (touch) await page.touchscreen.tap(bx.x, bx.y); else if (how === 'mouse') await page.mouse.click(bx.x, bx.y); else await page.keyboard.press(how);
+        let a = null; for (let i = 0; i < 12; i++) { await page.waitForTimeout(100); a = await st(); if (a.phase !== 'result') break; }
+        const ms = Date.now() - t0, ok = a.phase === 'running' && a.t < 1.5 && a.key === 0 && !a.shot && ms < 1000;
+        out.walks.push({ label, round: r, ms, after: a }); if (!ok) { out.problems.push(`${label} round ${r}: the round did not restart inside 1 s of the tap (${JSON.stringify(a)})`); break; }
+      }
+      if (errs.length) out.problems.push(label + ': ' + errs[0]); await ctx.close();
+    };
+    const U = { width: 390, height: 844 }, T = { width: 844, height: 390 }, D = { width: 1000, height: 640 };
+    await walk('touch upright', 'touch', U, 2); await walk('touch turned', 'touch', T, 1); await walk('mouse', 'mouse', D, 1); await walk('Space', 'Space', D, 1); await walk('Enter', 'Enter', D, 1);
+    await wk.close(); return { pass: out.problems.length === 0, measured: out };
+  } },
+  // 30 no journey wall stands a game internal in for the player's input (B7): the scan of tests/journeys_use_real_input.mjs, in this one prove log
+  journeys_use_real_input: { plant: 'restart', fresh: true, async fn(p, plant) {
+    const r = spawnSync('node', [path.join(GAME, 'tests/journeys_use_real_input.mjs')], { env: { ...process.env, JOURNEY_PLANT: plant ? '1' : '' }, encoding: 'utf8' }); let m = {}; try { m = JSON.parse(r.stdout.trim().split('\n').pop()); } catch (e) { m = { error: r.stdout + r.stderr }; }
+    return { pass: r.status === 0, measured: m };
+  } },
+  // 31 keys that arrive with no code still play (B7: the Chrome tool's Space is key ' ' with an EMPTY code; its presses never counted on "MASH LEAP! 0/8"). Code-less events (key + keyCode only) walk, mash free, start and go again.
+  codeless_keys: { plant: 'nokeyfallback', fresh: true, async fn(p, plant) {
+    const out = { problems: [] };
+    const o = await open(plant, { viewport: { width: 390, height: 844 } }), page = o.page;
+    const send = (type, key, keyCode) => page.evaluate(([t, k, c]) => dispatchEvent(new KeyboardEvent(t, { key: k, code: '', keyCode: c, bubbles: true })), [type, key, keyCode]);
+    await page.evaluate(() => { const g = window.__game; g.reset(1); g.load(null); });
+    const P0 = await page.evaluate(() => window.__game.state().body.pos); await send('keydown', 'w', 87); await page.evaluate(() => window.__game.step(60)); await send('keyup', 'w', 87); out.walkedM = r2(await page.evaluate((P0) => { const b = window.__game.state().body.pos; return Math.hypot(b.x - P0.x, b.z - P0.z); }, P0));
+    if (!(out.walkedM > 0.3)) out.problems.push('a code-less W did not walk Mo (' + out.walkedM + ' m)');
+    await page.evaluate(() => { const g = window.__game; g.reset(1); let n = 0; while (n < 1500 && g.state().idol.state !== 'grab') { g.step(1); n++; } for (let i = 0; i < 18; i++) { g.step(1); g.render(); } });
+    for (let k = 0; k < 8; k++) { await send('keydown', ' ', 32); await send('keyup', ' ', 32); await page.evaluate(() => { const g = window.__game; for (let i = 0; i < 15; i++) { g.step(1); g.render(); } }); }
+    const m = await page.evaluate(() => { const s = window.__game.state(); return { escapes: s.escapes, mash: s.mash, held: s.held }; }); out.mash = m; if (m.escapes !== 1) out.problems.push('8 code-less Space presses did not tear Mo free ' + JSON.stringify(m)); await o.ctx.close();
+    const r = await open(plant, { test: false, viewport: { width: 390, height: 844 } }), rp = r.page, st = () => rp.evaluate(() => { const s = window.__game.state(); return { phase: s.phase, t: +s.t.toFixed(2), result: s.result }; });
+    await rp.waitForTimeout(600);
+    const sendR = (type, key, keyCode) => rp.evaluate(([t, k, c]) => dispatchEvent(new KeyboardEvent(t, { key: k, code: '', keyCode: c, bubbles: true })), [type, key, keyCode]);
+    await sendR('keydown', ' ', 32); await sendR('keyup', ' ', 32); await rp.waitForTimeout(500); let s = await st(), n = 0; if (s.phase !== 'running' && s.phase !== 'result') out.problems.push('a code-less Space did not start the round ' + JSON.stringify(s));
+    while (s.phase !== 'result' && n++ < 100) { await rp.waitForTimeout(500); s = await st(); } await rp.waitForTimeout(1300);
+    if (s.result !== 'caught') out.problems.push('never caught'); else { await sendR('keydown', ' ', 32); await sendR('keyup', ' ', 32); await rp.waitForTimeout(500); const a = await st(); out.afterGoAgain = a; if (a.phase !== 'running') out.problems.push('a code-less Space did not go again ' + JSON.stringify(a)); }
+    await r.ctx.close(); return { pass: out.problems.length === 0, measured: out };
+  } },
   // 14 the look matches the colliders (B1's wall, run as a child so ONE log holds every row)
   look_fits: { plant: 'offset', fresh: true, async fn(p, plant) {
     const env = { ...process.env }; if (plant === 'offset') env.LOOK_WALLS_PLANT = 'terrace:0.10'; else delete env.LOOK_WALLS_PLANT;
@@ -205,7 +256,6 @@ const CHECKS = {
       out.keyOn = g.key.intensity; const cp2 = g.shot() ? g.shot().pos : null; out.keyAtCameraM = cp2 ? Math.hypot(g.key.position.x - cp2.x, g.key.position.z - cp2.z) : null;
       // materials
       const mats = {}; g.idol.root().traverse((o) => { if (o.isMesh) mats[o.name] = o.material; }); const hex = (m) => m.color.getHex(); out.bodyHex = hex(mats.body).toString(16); out.mossHex = mats.mossBody ? hex(mats.mossBody).toString(16) : null; out.eyesFog = mats.eyes.fog; out.eyesEmissive = mats.eyes.emissiveIntensity;
-      g.restart(); out.keyAfterRestart = g.key.intensity; out.shotAfterRestart = !!g.camera.S.shot;
       out.pit = await (async () => {          // the same measures on the pit case: the catch made against stone
         const pit = await (await fetch('tests/pit.json')).json(); g.reset(1); g.load(pit); let n2 = 0; while (n2 < 2400 && g.state().idol.state !== 'grab') { g.step(1); n2++; } if (g.state().idol.state !== 'grab') return { grabbed: false }; for (let i = 0; i < 5; i++) { g.step(1); g.render(); }
         const rows = []; let pm = 0, pe = 0, pmh = null, peh = null, pf = 0; for (let k = 0; k < 70; k++) { g.step(1); g.render(); rows.push(bounds(true)); const o = occ(); pm += o.moBlocked; pe += o.eyesBlocked; pf += o.faceOk; if (o.moBlocked && !pmh) pmh = o.moHit; if (o.eyesBlocked && !peh) peh = o.eyesHit; }
@@ -230,7 +280,7 @@ const CHECKS = {
     clr('still catch', m.clear, m.worstNdc); occF('still catch', m.occ); if (m.pit && m.pit.grabbed) occF('pit catch', m.pit.occ); if (!m.pit || !m.pit.grabbed) fails.push('the pit record never reached a grab'); else clr('pit catch (against stone)', m.pit, m.pit.worstNdc);
     if (!m.cardAbovePair || m.cardOverPair) fails.push('the CAUGHT card is not above the pair (card bottom ' + r2(m.card.bottom) + ' px, pair top ' + r2(m.pairTopPx) + ' px)');
     if (!m.growl || !m.thud) fails.push('growl ' + m.growl + ' thud ' + m.thud);
-    if (!(m.keyOn > 0.5 && m.keyAtCameraM < 1.0 && m.keyBefore === 0 && m.keyAfterRestart === 0 && !m.shotAfterRestart)) fails.push('key light ' + m.keyBefore + '/' + m.keyOn + '/' + m.keyAfterRestart);
+    if (!(m.keyOn > 0.5 && m.keyAtCameraM < 1.0 && m.keyBefore === 0)) fails.push('key light ' + m.keyBefore + '/' + m.keyOn);   // the key light and the shot after a restart are read in caught_tap_again, after the player's own tap
     if (!ch(m.bodyHex, 0x5F6E3F)) fails.push('stone albedo #' + m.bodyHex + ' (want ~#5F6E3F, B1\'s dark mossy stone)'); if (!(((moss >> 8) & 255) > ((moss >> 16) & 255))) fails.push('moss lost: #' + m.mossHex);
     if (m.eyesFog !== false || !(m.eyesEmissive >= 2)) fails.push('eyes fog ' + m.eyesFog + ' emissive ' + m.eyesEmissive);
     return { pass: fails.length === 0, measured: { fails, ticksInFirst04s: m.ticksInFirst04s, ticksInNext04s: m.ticksInNext04s, shotFovDeg: m.shot && r2(m.shot.fov), shotAngleDeg: m.shot && m.shot.angle, offFrontDeg: r2(m.offFrontDeg), occlusion: m.occ, stillClear: m.clear, stillWorstNdc: r2(m.worstNdc), fpCaught: fpc, pit: m.pit && { occlusion: m.pit.occ, offFrontDeg: r2(m.pit.offFrontDeg), angle: m.pit.angle, distM: m.pit.dist, fov: m.pit.fov && r2(m.pit.fov), worstNdc: r2(m.pit.worstNdc), camInStone: m.pit.camInStone, rayEyesHit: m.pit.rayEyesHit, rayMoHeadHit: m.pit.rayMoHeadHit, openHits: m.pit.openHits }, shotDistM: m.shot && r2(m.shot.distToPairM), shotHeightM: m.shot && r2(m.shot.heightAboveFeetM), liftM: m.pivotRise && r2(m.pivotRise), shakes: m.shakes, swingMaxDeg: r2(m.maxSwingDeg), maxArmDegFromDown: r2(m.maxArmDegFromDown), cardBottomPx: m.card && r2(m.card.bottom), pairTopPx: r2(m.pairTopPx), result: m.result, bodyHex: m.bodyHex, eyesEmissive: m.eyesEmissive } };
@@ -259,12 +309,14 @@ const CHECKS = {
   // 20 the camera never sits inside the Idol
   idol_clear: { plant: 'camInIdol', plants: ['camInIdol', 'snapback'], fresh: true, async fn(p, plant) {
     const { ctx, page } = await open(plant, { viewport: { width: 390, height: 844 } });
-    const m = await page.evaluate(() => { const g = window.__game; g.reset(1); g.load({ segments: [{ t: 0, yaw: 0, mz: 1 }, { t: 1.5, yaw: 0, mz: 0 }] }); let minD = 1e9;
+    await page.evaluate(() => { const g = window.__game; g.reset(1); g.load({ segments: [{ t: 0, yaw: 0, mz: 1 }, { t: 1.5, yaw: 0, mz: 0 }] }); let minD = 1e9;
       for (let i = 0; i < 300 && g.state().idol.state !== 'grab'; i++) { g.step(1); g.render(); const c = g.camera.cam.position, ip = g.idol.S.pos; if (c.y > ip.y - 0.5 && c.y < ip.y + 2.8) minD = Math.min(minD, Math.hypot(c.x - ip.x, c.z - ip.z)); }
       g.reset(1); g.load({ segments: [{ t: 0, yaw: 0, mz: 0 }] }); g.step(30); g.render(); const c0 = g.camera.cam.position; g.idol.S.pos = { x: c0.x, y: c0.y - 1.2, z: c0.z }; for (let i = 0; i < 4; i++) g.render(); const c1 = g.camera.cam.position;
       const out = { walkMinM: minD > 1e8 ? null : minD, placedM: Math.hypot(c1.x - g.idol.S.pos.x, c1.z - g.idol.S.pos.z), radius: g.camera.C.idolR };
       // H3: after an ape tears free (8 presses) Mo faces away from the Idol, so the follow camera's place is the Idol's. From the escape to 1.5 s later the camera must ease there, never cut: outside the Idol's capsule, no jump over 0.6 m in a tick, and the first thing on a ray to Mo's head is Mo on 90% of the ticks
-      g.load(null); g.reset(1); let n = 0; while (n < 1500 && g.state().idol.state !== 'grab') { g.step(1); n++; } for (let i = 0; i < 18; i++) { g.step(1); g.render(); } for (let k = 0; k < 8; k++) { g.press(); for (let i = 0; i < 15; i++) { g.step(1); g.render(); } }
+      g.load(null); g.reset(1); let n = 0; while (n < 1500 && g.state().idol.state !== 'grab') { g.step(1); n++; } for (let i = 0; i < 18; i++) { g.step(1); g.render(); } window.__o = out; });
+    for (let k = 0; k < 8; k++) { await page.keyboard.press('Space'); await page.evaluate(() => { const g = window.__game; for (let i = 0; i < 15; i++) { g.step(1); g.render(); } }); }       // B7: the presses are REAL key presses (the input layer's own listener), never the game's press helper
+    const m = await page.evaluate(() => { const g = window.__game, out = window.__o;
       const s0 = g.state(); out.escaped = s0.escapes === 1; const I0 = s0.idol.pos, B0 = s0.body.pos; g.load({ segments: [{ t: 0, yaw: Math.atan2(B0.x - I0.x, B0.z - I0.z), mz: 0 }] });
       const V3 = g.camera.cam.position.constructor; let prev = g.camera.cam.position.clone(), maxJump = 0, minCap = 1e9, clear = 0, N = 90;
       for (let i = 0; i < N; i++) { g.step(1); g.render(); const c = g.camera.cam.position, ip = g.state().idol.pos; maxJump = Math.max(maxJump, c.distanceTo(prev)); prev = c.clone(); if (c.y > ip.y - 0.5 && c.y < ip.y + 2.8) minCap = Math.min(minCap, Math.hypot(c.x - ip.x, c.z - ip.z));

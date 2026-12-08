@@ -394,7 +394,8 @@ hud.els.start.addEventListener('pointerdown', () => { if (round.S.phase === 'rea
 hud.els.card.style.pointerEvents = 'auto'; hud.els.card.addEventListener('pointerdown', () => { if (performance.now() - lastResultMs > 450) restart(); });
 hud.els.eye.addEventListener('pointerdown', (e) => { e.stopPropagation(); camera.toggle(); });
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight, false); camera.resize(innerWidth / innerHeight); });
-const origMode = hud.mode; hud.mode = (p, o) => { if (p === 'result') lastResultMs = performance.now(); return origMode(p, o); };
+let lastModePhase = null;                                                  // B7: the 450 ms guard counts from the card's FIRST frame; setHud calls hud.mode('result') every frame, so stamping on every call kept the guard shut for as long as the card showed (plant=cardguard puts that back)
+const origMode = hud.mode; hud.mode = (p, o) => { if (p === 'result' && (lastModePhase !== 'result' || PLANT === 'cardguard')) lastResultMs = performance.now(); lastModePhase = p; return origMode(p, o); };
 
 reset(1, { start: false });
 window.__MOSA_BOOT = window.__MOSA_BOOT || {};

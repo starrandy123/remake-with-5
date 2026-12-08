@@ -2,7 +2,7 @@
 
 No AI-generated images, models or video anywhere in this game. Every mesh is written in code by us.
 
-## Vendored libraries (game/vendor/, by <proven-stack>/tools/stack.mjs, sha512-checked npm tarballs, each with its LICENSE; game/rights.json lists them)
+## Vendored libraries (game/vendor/, by ~/Documents/proven-stack/tools/stack.mjs, sha512-checked npm tarballs, each with its LICENSE; game/rights.json lists them)
 | library | version | licence |
 |---|---|---|
 | three.js (+ addons GLTFLoader, OrbitControls) | 0.187.0 | MIT |
