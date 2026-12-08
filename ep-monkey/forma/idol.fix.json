@@ -1,0 +1,5 @@
+{ "drop": "^pv_",
+  "pivots": { "head":"pv_neck","brow":"pv_neck","eyes":"pv_neck","mossHead":"pv_neck",
+    "armL":"pv_shoulderL","fistL":"pv_shoulderL","mossL":"pv_shoulderL","armR":"pv_shoulderR","fistR":"pv_shoulderR","mossR":"pv_shoulderR" },
+  "empties": { "shoulderL":"pv_shoulderL","shoulderR":"pv_shoulderR","neck":"pv_neck" },
+  "parent": { "brow":"head","eyes":"head","mossHead":"head","fistL":"armL","mossL":"armL","fistR":"armR","mossR":"armR" } }

@@ -1,0 +1,37 @@
+{
+ "note": "ROUND 3b: the NEAR MISS. The route delayed 2.013 s so the Idol (wake 2.7 s) lunges at WALL A and misses: Mo escapes with the Idol 1.17 m outside its catch volume at the closest. The reel take of the chase.",
+ "segments": [
+  {
+   "t": 0,
+   "yaw": 0,
+   "mz": 0
+  },
+  {
+   "t": 2.013,
+   "yaw": 0,
+   "mz": 1
+  },
+  {
+   "t": 7.713,
+   "yaw": 0,
+   "mz": 1,
+   "sprint": 1
+  },
+  {
+   "t": 10.663,
+   "yaw": -0.08,
+   "mz": 1,
+   "sprint": 0
+  },
+  {
+   "t": 16.063,
+   "yaw": 0,
+   "mz": 1,
+   "sprint": 1
+  }
+ ],
+ "leaps": [
+  9.663,
+  16.263
+ ]
+}

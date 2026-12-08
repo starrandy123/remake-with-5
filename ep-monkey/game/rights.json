@@ -1,0 +1,61 @@
+{
+  "schema": "mosa.rights.v1",
+  "searched": "Searched the game's own files, vendor/ licences and CREDITS.md; the web for the mechanic's origin. The only other studio's work referenced is the mechanic of the browser game HAND OVER FIST (a legless ape climbing with its arms while a stone guardian chases it): its idea and feel only, studied from public footage.",
+  "mine": "An original clean-room game: Mo the ape, the stone Idol and the ruin court, terrace, platform, temple and jungle were made here (Blender script and Forma, output only), the code in src/ was written here, every sound is a ZzFX parameter list, no downloaded assets. Credit: the mechanic is inspired by HAND OVER FIST; none of its names, art, music, code or text is used.",
+  "others": [
+    {
+      "what": "Jolt Physics (JoltPhysics.js) (jolt-physics@1.1.1), its fixed memory set to 32 MB",
+      "by": "Jorrit Rouwe",
+      "license": "MIT",
+      "from": "vendor/jolt/ (npm, sha512-checked; licence in vendor/jolt/LICENSE.txt; home https://github.com/jrouwe/JoltPhysics.js)"
+    },
+    {
+      "what": "Jolt Physics (C++), compiled into jolt-physics.wasm-compat.js",
+      "by": "Jorrit Rouwe",
+      "license": "MIT",
+      "from": "vendor/jolt/ (https://github.com/jrouwe/JoltPhysics)"
+    },
+    {
+      "what": "three.quarks (three.quarks@0.17.1, quarks.core@0.17.1)",
+      "by": "Alchemist0823 (Ziwei Chen)",
+      "license": "MIT",
+      "from": "vendor/quarks/ (npm, sha512-checked; licence in vendor/quarks/LICENSE.txt; home https://github.com/Alchemist0823/three.quarks)"
+    },
+    {
+      "what": "Recast & Detour (recast-navigation-js) (@recast-navigation/core@0.44.0, @recast-navigation/generators@0.44.0, @recast-navigation/three@0.44.0, @recast-navigation/wasm@0.44.0)",
+      "by": "Mikko Mononen and the Recast contributors (C++); Isaac Mason (JS)",
+      "license": "MIT",
+      "from": "vendor/recast/ (npm, sha512-checked; licence in vendor/recast/LICENSE.txt; home https://github.com/isaac-mason/recast-navigation-js)"
+    },
+    {
+      "what": "Recast & Detour (C++), compiled into recast-navigation.wasm-compat.js",
+      "by": "Mikko Mononen and the Recast & Detour contributors",
+      "license": "Zlib",
+      "from": "vendor/recast/ (https://github.com/recastnavigation/recastnavigation)"
+    },
+    {
+      "what": "three.js (three@0.187.0)",
+      "by": "Ricardo Cabello (mrdoob) and the three.js authors",
+      "license": "MIT",
+      "from": "vendor/three/ (npm, sha512-checked; licence in vendor/three/LICENSE.txt; home https://github.com/mrdoob/three.js)"
+    },
+    {
+      "what": "ZzFX (zzfx@1.4.0)",
+      "by": "Frank Force (KilledByAPixel)",
+      "license": "MIT",
+      "from": "vendor/zzfx/ (npm, sha512-checked; licence in vendor/zzfx/LICENSE.txt; home https://github.com/KilledByAPixel/ZzFX)"
+    },
+    {
+      "what": "GorillaLocomotion (Player.cs / Surface.cs), ported to JavaScript/Jolt as src/hands.js",
+      "by": "Another-Axiom",
+      "license": "MIT",
+      "from": "https://github.com/Another-Axiom/GorillaLocomotion at commit bc42e959cf3e69178f9147d89bd3ffeab1c432c4; licence text in the header of src/hands.js and in CREDITS.md"
+    },
+    {
+      "what": "three.js addons lines/LineMaterial.js, LineSegments2.js, LineSegmentsGeometry.js (three@0.187.0), used by @recast-navigation/three",
+      "by": "three.js authors",
+      "license": "MIT",
+      "from": "src/lines_shim/ (copied unchanged from proven-stack's painted-ronin vendor; licence in src/lines_shim/LICENSE.txt)"
+    }
+  ]
+}

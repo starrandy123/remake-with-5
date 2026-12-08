@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>C3: the ruin assembling</title>
+<style>html,body{margin:0;background:#5B8279;overflow:hidden}canvas{display:block}#ft{position:fixed;left:24px;bottom:24px;color:#F3D9A4;font:700 30px ui-monospace,Menlo,monospace;text-shadow:0 2px 6px #0008}</style><div id="ft"></div>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+<script type="module">
+import { THREE, stage, loadGlb, dress, meshesInOrder, ease, clock } from './_common.js';
+const q = new URLSearchParams(location.search); const W = +q.get('w') || innerWidth, H = +q.get('h') || innerHeight, assemble = q.has('assemble');
+const S = stage(W, H); document.body.appendChild(S.renderer.domElement);
+const FILES = ['ruin_court', 'ruin_terrace', 'ruin_platform', 'ruin_temple', 'ruin_jungle'];   // the order the .forma files build the ruin
+const seq = []; for (const f of FILES) { const g = await loadGlb('../assets/' + f + '.glb'); dress(g, S.M, 'ruin'); S.scene.add(g); for (const m of meshesInOrder(g)) seq.push({ m, file: f }); }
+const STAG = 3, SETTLE = 8, total = seq.length * STAG + SETTLE + 60;       // one part every 3 frames, each settles over 8
+seq.forEach((s, i) => { s.t0 = assemble ? 10 + i * STAG : -1e9; s.y = s.file === 'ruin_jungle' ? 3 : 1.8; });
+const ft = document.getElementById('ft'); let lastFile = '';
+function draw(f) {
+  let n = 0, cur = ''; for (const s of seq) { const t = (f - s.t0) / SETTLE; s.m.visible = t > 0; if (t > 0) { n++; cur = s.file; s.m.position.y = s.y * (1 - ease(t)) * (t < 1 ? 1 : 0); } }
+  S.scene.fog.density = 0.006; const a = 0.6 + f * 0.0105; const R = 40; S.cam.position.set(Math.sin(a) * R * 0.8 - 4, 24, -Math.cos(a) * R); S.cam.lookAt(0, 3, 2); S.cam.fov = 52; S.cam.updateProjectionMatrix();
+  ft.textContent = assemble ? `${cur.replace('ruin_', '')}.forma  ${n}/${seq.length} parts` : ''; S.rig.followCamera(S.cam); S.renderer.render(S.scene, S.cam);
+}
+clock(draw, total);
+</script>

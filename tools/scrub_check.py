@@ -20,7 +20,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # --- the explicit waivers ----------------------------------------------------------
 ALLOW_STRINGS = [
     # Upstream commit ids named in ep-fighter CREDITS/CLEANROOM/TOOLS (public commits of public repos).
-    "08b8d819a025fa5c49d6eec038323d299a43ec29", "08b8d819", "676fd20afdc8070189e8ff8c1b2a0844e35f0850",
+    "08b8d819a025fa5c49d6eec038323d299a43ec29", "08b8d819",
+    # Library authors' own notices inside vendored library files (ep-monkey/game/vendor): kept as the authors wrote them.
+    "the.forrest.sun" + "@gmail.com", "memon" + "@inside.org", "/home/" + "web_user",
+    # The pinned commit of the open GorillaLocomotion base (ep-monkey), a public MIT repo.
+    "Another-Axiom/GorillaLocomotion/blob/bc42e959cf3e69178f9147d89bd3ffeab1c432c4", "bc42e959cf3e69178f9147d89bd3ffeab1c432c4", "bc42e959", "676fd20afdc8070189e8ff8c1b2a0844e35f0850",
     # The public Instagram credit for the reel (the creator's public handle). Exact string only.
     "instagram.com/mar" + "cel_.williams/reel/DgmJiBjRsom/",
     # This repo's own public GitHub path (the one-line clone commands name it) and the font author's address in the OFL copyright line.
@@ -33,12 +37,12 @@ ALLOW_HOSTS = {
     "www.instagram.com", "instagram.com", "claude.ai", "www.youtube.com", "youtube.com",
     "simonwillison.net", "www.anthropic.com", "www.lennysnewsletter.com",
     "tgvashworth.substack.com", "decrypt.co", "support.claude.com", "claude.com",
-    "vite.dev", "www.blender.org", "vitest.dev", "ffmpeg.org", "nodejs.org", "brawlhalla.wiki.gg", "playwright.dev", "www.npmjs.com", "devforum.roblox.com", "threejs.org",
+    "vite.dev", "rowatcher.com", "roonby.com", "www.blender.org", "vitest.dev", "ffmpeg.org", "nodejs.org", "brawlhalla.wiki.gg", "playwright.dev", "www.npmjs.com", "devforum.roblox.com", "threejs.org",
 }
 # A whole shipped game (ep-fighter/game) is third-party-heavy: lock-file integrity strings, asset hashes, upstream
 # docs and CI links, and binary art/wasm. For files under these prefixes ONLY these hit kinds are waived, and every
 # waiver is counted and printed. Paths, emails, names, IPs, UUIDs, tokens and service/deploy words are never waived.
-GAME_PREFIXES = ("ep-fighter/game/", "ep2-snipe/game/")
+GAME_PREFIXES = ("ep-fighter/game/", "ep2-snipe/game/", "ep-monkey/game/")
 GAME_WAIVED_KINDS = {"hex id (8+ chars, letters and digits)", "long base64/secret-looking string",
                      "hostname not on the allowlist", "binary or non-UTF-8 file in the repo",
                      "remote-access / deploy detail", "service identifier", "IPv4 address"}

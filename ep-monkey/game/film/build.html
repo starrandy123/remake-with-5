@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>C2: a model typed in code</title>
+<style>html,body{margin:0;background:#16282b;overflow:hidden;width:1080px;height:1920px}
+#code{position:absolute;left:0;top:0;width:540px;height:1920px;box-sizing:border-box;padding:28px 22px;background:#101c1e;color:#F3D9A4;font:15px/1.38 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;overflow:hidden}
+#code .c{color:#7f9c93}#code .h{color:#F2A33A}#cur{display:inline-block;width:8px;height:15px;background:#F2A33A;vertical-align:-2px}
+#hd{position:absolute;left:560px;top:22px;color:#F2A33A;font:700 26px ui-monospace,Menlo,monospace;z-index:2}#ft{position:absolute;left:560px;bottom:26px;color:#F3D9A4;font:600 22px ui-monospace,Menlo,monospace;z-index:2}
+canvas{position:absolute;left:540px;top:0}</style>
+<div id="code"></div><div id="hd"></div><div id="ft"></div>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+<script type="module">
+import { THREE, stage, loadGlb, dress, meshesInOrder, ease, clock } from './_common.js';
+const q = new URLSearchParams(location.search), which = q.get('src') || 'idol';            // idol = C2, mo = C2b
+const CFG = { idol: { code: 'src/idol.forma', glb: '../assets/idol.glb', fam: 'idol', title: 'idol.forma  ->  idol.glb', cps: 9, hold: 90, cam: [0, 2.3, 15], look: [0, 1.25, 0], parts: (ln) => (ln.match(/^([A-Za-z]\w*) = /) || [])[1] },
+  mo: { code: 'src/mo.py', glb: '../assets/mo.glb', fam: 'mo', title: 'mo.py (Blender, headless)', cps: 26, hold: 40, cam: [0, 1.5, 8.6], look: [0, 0.75, 0], parts: (ln) => { const m = ln.match(/^(?:skin|blob)\('(\w+)'/) || ln.match(/blob\('(\w+)'/); if (m) return m[1]; const a = ln.match(/^arm\((-?1), '([LR])'\)/); return a ? 'ARM' + a[2] : null; } } }[which];
+const text = await (await fetch(CFG.code)).text(); const lines = text.split('\n'); const W = 540, H = 1920;
+const S = stage(W, H); document.body.appendChild(S.renderer.domElement); S.renderer.domElement.style.left = '540px';
+const root = await loadGlb(CFG.glb); dress(root, S.M, CFG.fam); const turn = new THREE.Group(); turn.add(root); S.scene.add(turn); root.position.y = 0;
+const ms = meshesInOrder(root); const byName = Object.fromEntries(ms.map((m) => [m.name, m]));
+const ground = new THREE.Mesh(new THREE.CircleGeometry(CFG.fam === 'idol' ? 1.9 : 1.3, 40), new THREE.MeshStandardMaterial({ color: 0x33524f, roughness: 1, flatShading: true })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; S.scene.add(ground);
+S.cam.position.set(...CFG.cam); S.cam.lookAt(...CFG.look);
+// when each part's line is finished typing
+let chars = 0; const appear = {}; lines.forEach((ln) => { chars += ln.length + 1; const p = CFG.parts(ln); if (p) { if (p.startsWith('ARM')) for (const n of Object.keys(byName)) { if (new RegExp('^(upperArm|foreArm|hand)' + p.slice(3)).test(n)) appear[n] = chars; } else if (byName[p]) appear[p] = chars; } });
+for (const m of ms) if (!(m.name in appear)) appear[m.name] = chars;   // anything unnamed lands when the file ends
+const typeFrames = Math.ceil(chars / CFG.cps), stages = which === 'mo' ? 3 : 0, stageLen = 60, total = typeFrames + CFG.hold + stages * stageLen;
+const skel = which === 'mo' ? await (await fetch('../assets/mo_skeleton.json')).json() : null; const skin = which === 'mo' ? await loadGlb('../assets/mo_skin.glb') : null;
+let skelG = null, skinG = null; if (skel) { skelG = new THREE.Group(); const lm = new THREE.LineBasicMaterial({ color: 0xF2A33A }), sm = new THREE.MeshBasicMaterial({ color: 0xF3D9A4, wireframe: true, transparent: true, opacity: 0.45 });
+  const sc = (v) => new THREE.Vector3(v[0], v[2], -v[1]);   // Blender (x,y,z) Z-up -> three Y-up, same as the glb export
+  for (const p of skel) { const pts = []; for (const e of p.edges) pts.push(sc(p.verts[e[0]]), sc(p.verts[e[1]])); skelG.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), lm));
+    for (const v of p.verts) { const s = new THREE.Mesh(new THREE.SphereGeometry(v[3] || 0.05, 10, 7), sm); s.position.copy(sc(v)); skelG.add(s); } }
+  skinG = skin; dress(skinG, S.M, 'mo'); skinG.traverse((o) => { if (o.isMesh) o.material = o.material.clone(), o.material.flatShading = false, o.material.needsUpdate = true; }); S.scene.add(skelG, skinG); }
+const codeEl = document.getElementById('code'), hd = document.getElementById('hd'), ft = document.getElementById('ft'); hd.textContent = CFG.title; let lastN = -1;
+function draw(f) {
+  const typed = Math.min(Math.floor(f * CFG.cps), chars); if (typed !== lastN) { lastN = typed; const t = text.slice(0, typed); const parts = t.split('\n'); codeEl.innerHTML = parts.map((l, i) => { const e = l.replace(/&/g, '&amp;').replace(/</g, '&lt;'); return (/^\s*#/.test(l) ? '<span class="c">' + e + '</span>' : e) + (i < parts.length - 1 ? '\n' : ''); }).join('') + '<span id="cur"></span>'; codeEl.scrollTop = codeEl.scrollHeight; }
+  const showBuild = f <= typeFrames + CFG.hold || !skel; let done = 0;
+  for (const m of ms) { const a = appear[m.name] / CFG.cps; const t = (f - a) / 8; m.visible = showBuild && t > 0; if (m.visible) { const e = ease(t); done++; m.scale.setScalar(Math.max(e, 0.001)); } }
+  turn.rotation.y = f * 0.016; turn.visible = showBuild;
+  if (skel) { const st = Math.floor((f - typeFrames - CFG.hold) / stageLen); skelG.visible = !showBuild && st === 0; skinG.visible = !showBuild && st === 1; const fin = !showBuild && st >= 2; if (fin) { turn.visible = true; ms.forEach((m) => { m.visible = true; m.scale.setScalar(1); }); } skelG.rotation.y = skinG.rotation.y = f * 0.016;
+    ft.textContent = showBuild ? `${done}/${ms.length} parts` : ['1  skeleton + skin radii', '2  Skin modifier + Subsurf 1', '3  Decimate 0.5, flat shaded: Mo'][Math.min(Math.max(st, 0), 2)]; } else ft.textContent = `${done}/${ms.length} parts`;
+  S.rig.followCamera(S.cam); S.renderer.render(S.scene, S.cam);
+}
+clock(draw, total);
+</script>

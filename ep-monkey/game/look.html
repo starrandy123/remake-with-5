@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAND OVER FIST: the look</title>
+<style>html,body{margin:0;height:100%;background:#2F5A5E;overflow:hidden}canvas{display:block}#t{position:fixed;left:8px;top:6px;color:#F2A33A;font:12px/1.3 monospace;pointer-events:none}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","three/examples/jsm/":"./vendor/three/addons/"}}</script>
+<div id="t">look page: drag to orbit, ?view=wide|gap|columntop|mo_front|mo_34|mo_side|mo_cam|idol</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { setupLook, loadArt, poseApe } from './src/look.js';
+const q = new URLSearchParams(location.search), view = q.get('view') || 'wide', phone = q.has('phone');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(innerWidth, innerHeight); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); const rig = setupLook(THREE, renderer, scene, { phone });
+const cam = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 400); const ctl = new OrbitControls(cam, renderer.domElement);
+const art = await loadArt(THREE, scene);
+const MO_AT = view.startsWith('mo_') ? [0, 0, -15] : [0, 0, -15];
+if (art.mo) { art.mo.root.position.set(...MO_AT); poseApe(THREE, art.mo, { L: [0.58, 0.12, 0.78], R: [-0.58, 0.12, 0.78] }); }
+if (art.idol) art.idol.root.position.set(13.5, 0, -18.5);
+const V = { // [camera], [target], fov
+  wide: [[-15, 9, -18], [4, 4, 4], 62], gap: [[-3, 5.2, 4.2], [0, 4.5, 11], 62], columntop: [[0, 11.2, 9.0], [0, 9.0, 17], 64],
+  mo_front: [[0, 1.0, -10.2], [0, 0.85, -15], 30], mo_34: [[3.4, 1.5, -11.2], [0, 0.85, -15], 30], mo_side: [[5.0, 0.9, -15], [0, 0.85, -15], 30], mo_back: [[0, 1.2, -19.6], [0, 0.85, -15], 30],
+  mo_cam: [[0, 1.6, -19], [0, 1.0, -12], 55], idol: [[8, 2.4, -13.5], [13.5, 1.4, -18.5], 40],
+  start: [[0, 2.6, -19.6], [0, 3.2, -4], 58],
+};
+const v = V[view] || V.wide; cam.position.set(...v[0]); ctl.target.set(...v[1]); cam.fov = v[2]; cam.updateProjectionMatrix(); ctl.update();
+function size() { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); } addEventListener('resize', size);
+const draw = () => { ctl.update(); rig.followCamera(cam); renderer.render(scene, cam); }; window.__step = draw; window.__art = art; window.__cam = cam; window.__ctl = ctl; window.__THREE = THREE; window.__scene = scene;
+window.__MOSA_BOOT = { ok: true }; (function loop() { draw(); if (!q.has('still')) requestAnimationFrame(loop); })();
+</script>

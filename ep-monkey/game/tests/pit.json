@@ -1,0 +1,25 @@
+{
+ "note": "HAND OVER FIST pit record (row 15c): the route's start, then no leap at the gap (a sprint off the edge at 5.7 s, the leap at 7.0 s too early) so Mo drops into the pit, then west (yaw -1.8) toward the pit stairs.",
+ "segments": [
+  {
+   "t": 0,
+   "yaw": 0,
+   "mz": 1
+  },
+  {
+   "t": 5.7,
+   "yaw": 0,
+   "mz": 1,
+   "sprint": 1
+  },
+  {
+   "t": 8.0,
+   "yaw": -1.8,
+   "mz": 1,
+   "sprint": 0
+  }
+ ],
+ "leaps": [
+  7.0
+ ]
+}

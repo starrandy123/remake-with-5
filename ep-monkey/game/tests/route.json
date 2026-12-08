@@ -1,0 +1,32 @@
+{
+ "note": "HAND OVER FIST route record: W held toward WALL A from the spawn run, over the terrace, sprint and leap the gap, steer to the column, climb it, sprint and leap to the temple ledge. Timed segments (state from t on) + leap presses; expanded to a record per 1/60 s step by input.js. ROUND 3: retimed after the gait stall fixes (the climb tops sooner): everything from the gap on is 0.35 s later than B2's record (B2's: leaps 7.3 and 13.9).",
+ "segments": [
+  {
+   "t": 0,
+   "yaw": 0,
+   "mz": 1
+  },
+  {
+   "t": 5.7,
+   "yaw": 0,
+   "mz": 1,
+   "sprint": 1
+  },
+  {
+   "t": 8.65,
+   "yaw": -0.08,
+   "mz": 1,
+   "sprint": 0
+  },
+  {
+   "t": 14.05,
+   "yaw": 0,
+   "mz": 1,
+   "sprint": 1
+  }
+ ],
+ "leaps": [
+  7.65,
+  14.25
+ ]
+}
