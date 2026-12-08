@@ -16,6 +16,12 @@ export const WALLS = {
   G3: { words: 'Nothing on the screen sits on top of anything else, upright or turned.', plants: [{ desc: 'the clock moved onto the razed panel (game/index.html)', file: 'game/index.html', find: '#clock { right: calc(var(--u) * 3);', replace: '#clock { left: calc(var(--u) * 3);' },
     { desc: 'the x1/x2 speed buttons laid over the list title (game/index.html)', file: 'game/index.html', find: '#raidsPanel .spd { display: flex; gap: calc(var(--u) * 0.6); margin: 0 0 calc(var(--u) * 0.8); }', replace: '#raidsPanel .spd { position: absolute; right: calc(var(--u) * 2); top: calc(var(--u) * 1.2); display: flex; gap: calc(var(--u) * 0.6); }' }] },
   G4: { words: 'After a raid ends, the player taps their way back to their own harbour, and from there back to raiding.', plants: [{ desc: 'the results card\'s MY HARBOUR press does nothing (game/src/game.js)', file: 'game/src/game.js', find: "press($('resMine'), () => this.enterBuild()); ", replace: '' }] },
+  G5: { words: 'A player is shown where raiders may land before the first tap, a tap on the visible sand ring lands at every screen size, and a refused tap says why.', plants: [{ desc: 'the landing zone is no longer held on the water before the first landing (game/src/game.js)', file: 'game/src/game.js', find: 'this.margin.hold(!!this.hud', replace: 'false && this.margin.hold(!!this.hud' },
+    { desc: 'the pointer to ground mapping reads the canvas 1.25x too tall (game/src/input.js)', file: 'game/src/input.js', find: '/ r.height) * 2 - 1)]; }\n  ground(e)', replace: '/ (r.height * 1.25)) * 2 - 1)]; }\n  ground(e)' },
+    { desc: 'a refused tap says nothing on screen (game/src/game.js)', file: 'game/src/game.js', find: 'if (this.hud) this.hud.say(', replace: 'if (false) this.hud.say(' }] },
+  G6: { words: 'A stray tap near SOUND THE RETREAT goes to the world; a tap on it asks first, and the raid runs on until End raid.', plants: [{ desc: 'a tap outside the retreat button is no longer handed on to the world (game/src/hud.js)', file: 'game/src/hud.js', find: 'if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {', replace: 'if (false) {' },
+    { desc: 'the retreat button ends the raid at once, no confirm (game/src/hud.js)', file: 'game/src/hud.js', find: 'e.stopPropagation(); ask(true); });', replace: 'e.stopPropagation(); game.retreat(); });' }] },
+  G7: { words: 'The island and its sand ring sit in the free screen: at most 5% of the sand is under a painted HUD box at any size, and the raiders stay readable.', plants: [{ desc: 'the old framing: the camera is not fitted to the free screen (game/src/game.js)', file: 'game/src/game.js', find: 'this.rig.fitFree(this.hud.paintedBoxes()', replace: '0 && this.rig.fitFree(this.hud.paintedBoxes()' }] },
   X1: { words: 'The phone plays the same raid, to the same ending, as the test machine.', plants: [{ desc: 'Math.random in the render-side call into the sim (game/src/game.js)', file: 'game/src/game.js', find: 'sim.deploy(d.type, d.x, d.z, d.count', replace: 'sim.deploy(d.type, d.x + Math.random() * 0.02, d.z, d.count' }] },
   C1: { words: 'Nothing of the other game: no name, no colour.', plants: [{ desc: '"Elixir" in a string (game/src/game.js)', file: 'game/src/game.js', find: "const TICK = 1 / RULES.hz,", replace: "const TICK = (globalThis.__x = 'Elixir', 1) / RULES.hz," },
     { desc: 'a palette colour set to the original\'s wall gold (forma/palette.json)', file: 'forma/palette.json', find: '"mud": "7C6448"', replace: '"mud": "EAC86E"' }] },
@@ -53,11 +59,87 @@ const CHECKS = {
     await p.__ctx.close(); const pass = r.tapStarts && r.touch && r.shown && /TAP TO START/i.test(r.text) && !r.started && !r.coversCentre;
     return { pass, tests: 1, msg: pass ? 'TAP TO START is shown on the touch page, the game waits, the plate is off the village centre' : `touch=${r.touch} shown=${r.shown} text="${r.text}" started=${r.started} coversCentre=${r.coversCentre} tapOnCardStarts=${r.tapStarts}` };
   },
+  async G5(b, base) {   // REAL TAPS (mouse on the desktop sizes, a finger on the phones); the page is only read. Between taps the harness resets the raid so every tap meets a fresh one.
+    const SIZES = [[710, 560, false, 2], [800, 560, false, 1], [1280, 720, false, 1], [390, 844, true, 2], [844, 390, true, 2]]; const bad = [], good = [];
+    for (const [w, h, touch, dsf] of SIZES) {
+      const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch, deviceScaleFactor: dsf }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+      await p.goto(`${base}/game/index.html`); await p.waitForFunction('window.__ready===true', null, { timeout: 180000 }); await p.waitForTimeout(500);
+      if (touch) { const bx = await p.locator('#start').boundingBox(); await p.touchscreen.tap(bx.x + bx.width / 2, bx.y + bx.height / 2); await p.waitForFunction('window.__game.started===true', null, { timeout: 20000 }); }
+      await p.waitForFunction("!document.getElementById('tray').classList.contains('hidden')", null, { timeout: 30000 }); await p.waitForTimeout(1500);
+      // (a) BEFORE ANY TAP the zone is on the water: the margin layer is held, and its own picture washes a sand-ring tile and leaves an island tile bare
+      const zone = await p.evaluate(() => { const g = window.__game, m = g.margin, S = m.S, x = m.cv.getContext('2d'); const a = (tx, tz) => x.getImageData(Math.floor(tx * S), Math.floor(tz * S), 1, 1).data[3]; return { spent: g.spent, started: g.started, visible: m.mesh.visible, opacity: m.mat.opacity, sandA: a(3.5, 19.5), islandA: a(20.5, 20.5) }; });
+      const zoneOk = zone.spent === 0 && zone.visible && zone.opacity >= 0.5 && zone.sandA > 20 && zone.islandA === 0;
+      // (b) the visible sand ring: every grid point whose ground is sand, not within the margin of a building, with the canvas (not a button or panel) on top; 30 spread by angle round the island
+      const pts = await p.evaluate(({ w, h }) => { const g = window.__game, c = document.getElementById('c').getBoundingClientRect(), M = 1.0, bs = g.sim.snapshot().buildings, out = [];
+        for (let y = 4; y < h; y += 6) for (let x = 4; x < w; x += 6) { const q = g.rig.groundAt(((x - c.left) / c.width) * 2 - 1, -(((y - c.top) / c.height) * 2 - 1)); if (!q) continue; const tx = Math.floor(q.x), tz = Math.floor(q.z); if (tx < 0 || tz < 0 || tx >= 40 || tz >= 40 || g.base.terrain[tz][tx] !== '.') continue;
+          if (bs.some((b) => Math.hypot(Math.max(b.x - q.x, 0, q.x - (b.x + b.w)), Math.max(b.z - q.z, 0, q.z - (b.z + b.h))) < M + 0.25)) continue; if (g.base.walls && g.sim.snapshot().walls.some((wl) => wl.alive && q.x >= wl.x - 0.25 && q.x <= wl.x + (wl.dir === 'h' ? wl.len : 1) + 0.25 && q.z >= wl.z - 0.25 && q.z <= wl.z + (wl.dir === 'h' ? 1 : wl.len) + 0.25)) continue;
+          const e = document.elementFromPoint(x, y); if (!e || e.id !== 'c') continue; out.push({ x, y, a: Math.atan2(q.z - 20, q.x - 20) }); }
+        out.sort((u, v) => u.a - v.a); const n = 30, pick = []; for (let i = 0; i < n && out.length; i++) pick.push(out[Math.floor((i + 0.5) * out.length / n)]); return { total: out.length, pick }; }, { w, h });
+      await p.evaluate(() => { const g = window.__game; window.__rec = []; const o = g.tryDeploy.bind(g); g.tryDeploy = (x, z, op) => { const r = o(x, z, op); window.__rec.push(r ? { ok: r.ok, reason: r.reason } : null); return r; }; });
+      let acc = 0; const refused = [];
+      for (const pt of pts.pick) { await p.evaluate(() => { window.__rec.length = 0; window.__game.fullReset(); }); await p.waitForTimeout(30); if (touch) await p.touchscreen.tap(pt.x, pt.y); else await p.mouse.click(pt.x, pt.y); await p.waitForTimeout(60);
+        const r = await p.evaluate(() => window.__rec.slice()); if (r.some((q) => q && q.ok)) acc++; else refused.push(`(${pt.x},${pt.y}):${r[0] ? r[0].reason : 'no deploy call'}`); }
+      // (c) a tap on the island (mud) is refused AND the screen says why
+      await p.evaluate(() => { window.__game.fullReset(); }); await p.waitForTimeout(50);
+      const mud = await p.evaluate(({ w, h }) => { const g = window.__game, c = document.getElementById('c').getBoundingClientRect(); for (let y = 4; y < h; y += 6) for (let x = 4; x < w; x += 6) { const q = g.rig.groundAt(((x - c.left) / c.width) * 2 - 1, -(((y - c.top) / c.height) * 2 - 1)); if (!q || Math.hypot(q.x - 20, q.z - 20) > 3) continue; const e = document.elementFromPoint(x, y); if (e && e.id === 'c') return { x, y }; } return null; }, { w, h });
+      let says = null; if (mud) { if (touch) await p.touchscreen.tap(mud.x, mud.y); else await p.mouse.click(mud.x, mud.y); await p.waitForTimeout(200); says = await p.evaluate(() => { const e = document.getElementById('hint'), cs = getComputedStyle(e); return { text: e.textContent, shown: !e.classList.contains('hidden') && !e.classList.contains('fade') && cs.display !== 'none' }; }); }
+      const saysOk = !!says && says.shown && /not inland/i.test(says.text);
+      const frac = pts.pick.length ? acc / pts.pick.length : 0; const ok = zoneOk && pts.pick.length >= 20 && frac >= 0.8 && saysOk && errs.length === 0;
+      (ok ? good : bad).push(`${w}x${h}: zone ${zoneOk ? 'held' : 'NOT held ' + JSON.stringify(zone)}; ${acc}/${pts.pick.length} real taps on the visible sand ring landed (${(frac * 100) | 0}%, ${pts.total} sand points visible)${refused.length ? ' refused ' + refused.slice(0, 3).join(' ') : ''}; refusal says ${says ? '"' + says.text + '"' + (says.shown ? '' : ' (hidden)') : 'nothing (no island point on the canvas)'}${errs.length ? ' errors ' + errs[0] : ''}`);
+      await ctx.close();
+    }
+    const pass = bad.length === 0; return { pass, tests: SIZES.length, msg: pass ? good.join(' | ') : bad.join(' | ') };
+  },
+  async G6(b, base) {   // REAL TAPS; the page is only read
+    const SIZES = [[710, 560, false, 2], [800, 560, false, 1], [1280, 720, false, 1], [390, 844, true, 2], [844, 390, true, 2]]; const bad = [], good = [];
+    for (const [w, h, touch, dsf] of SIZES) {
+      const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch, deviceScaleFactor: dsf }); const p = await ctx.newPage();
+      await p.goto(`${base}/game/index.html`); await p.waitForFunction('window.__ready===true', null, { timeout: 180000 }); await p.waitForTimeout(500);
+      const cdp = touch ? await ctx.newCDPSession(p) : null;   // a fingertip has an area (radius 24 css px), which is what makes a browser snap a touch to a nearby button
+      const tap = async (x, y) => { if (touch) { const pt = [{ x, y, id: 1, radiusX: 24, radiusY: 24, force: 1 }]; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); } else await p.mouse.click(x, y); };
+      if (touch) { const bx = await p.locator('#start').boundingBox(); await p.touchscreen.tap(bx.x + bx.width / 2, bx.y + bx.height / 2); await p.waitForFunction('window.__game.started===true', null, { timeout: 20000 }); }
+      await p.waitForFunction("!document.getElementById('tray').classList.contains('hidden')", null, { timeout: 30000 }); await p.waitForTimeout(1200);
+      if (!touch) { const sp = await p.evaluate(() => window.__game.visibleSandNear(3.5, 19.5)); await tap(sp.x, sp.y); }   // on the desktop the button appears with the first landing
+      await p.waitForFunction("document.getElementById('retreat').offsetParent !== null", null, { timeout: 30000 }); await p.waitForTimeout(600);
+      const st = () => p.evaluate(() => ({ over: window.__game.over, confirmShown: !document.getElementById('endConfirm').classList.contains('hidden'), tick: window.__game.sim.tick }));
+      const box = await p.evaluate(() => { const r = document.getElementById('retreat').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }); const cx = box.x + box.w / 2, cy = box.y + box.h / 2;
+      // a point 20 px outside the painted box with the world (the canvas) under it
+      const why = [];
+      for (const d of [20, 8]) {   // 20 px outside (the spec) and 8 px outside (where a fingertip's snap used to reach)
+        const spots = [[box.x - d, cy], [box.x + box.w + d, cy], [cx, box.y - d], [cx, box.y + box.h + d]]; let out = null;
+        for (const [x, y] of spots) { if (x < 2 || y < 2 || x > w - 2 || y > h - 2) continue; if (await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.id === 'c', [x, y])) { out = [x, y]; break; } }
+        if (!out) { why.push(`no world point ${d} px outside the button`); continue; }
+        await tap(out[0], out[1]); await p.waitForTimeout(300); const a = await st(); if (a.over || a.confirmShown) { why.push(`a tap ${d} px outside ${a.over ? 'ended the raid' : 'opened the confirm'}`); break; } }
+      await tap(cx, cy); await p.waitForTimeout(250); const s1 = await st(); await p.waitForTimeout(700); const s2 = await st();
+      if (!s1.confirmShown) why.push('a tap on the button shows no confirm'); if (s1.over || s2.over) why.push('the raid ended before End raid'); if (!(s2.tick > s1.tick)) why.push(`the clock stopped under the confirm (tick ${s1.tick} to ${s2.tick})`);
+      const q = await p.evaluate(() => { const g = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, shown: !document.getElementById(id).classList.contains('hidden') && r.width > 2, text: document.getElementById(id).textContent.trim() }; }; return { no: g('endNo'), yes: g('endYes') }; });
+      if (!q.no.shown || !/keep raiding/i.test(q.no.text) || !/end raid/i.test(q.yes.text)) why.push(`the confirm shows "${q.yes.text}" / "${q.no.text}"`);
+      else { await tap(q.no.x, q.no.y); await p.waitForTimeout(250); const s3 = await st(); if (s3.confirmShown || s3.over) why.push('Keep raiding did not return to play');
+        await tap(cx, cy); await p.waitForTimeout(250); await tap(q.yes.x, q.yes.y); await p.waitForTimeout(600); const s4 = await st(); if (!s4.over) why.push('End raid did not end the raid'); }
+      (why.length ? bad : good).push(`${w}x${h}: ${why.length ? why.join('; ') : 'outside tap goes to the world, the button asks, the clock runs, Keep raiding returns, End raid ends'}`); await ctx.close();
+    }
+    const pass = bad.length === 0; return { pass, tests: SIZES.length, msg: pass ? good.join(' | ') : bad.join(' | ') };
+  },
+  async G7(b, base) {   // the page is only read
+    const SIZES = [[710, 560, false, 2], [800, 560, false, 1], [1280, 720, false, 1], [390, 844, true, 2], [844, 390, true, 2]]; const bad = [], good = [];
+    for (const [w, h, touch, dsf] of SIZES) {
+      const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch, deviceScaleFactor: dsf }); const p = await ctx.newPage();
+      await p.goto(`${base}/game/index.html`); await p.waitForFunction('window.__ready===true', null, { timeout: 180000 }); await p.waitForTimeout(500);
+      if (touch) { const bx = await p.locator('#start').boundingBox(); await p.touchscreen.tap(bx.x + bx.width / 2, bx.y + bx.height / 2); await p.waitForFunction('window.__game.started===true', null, { timeout: 20000 }); }
+      await p.waitForFunction("!document.getElementById('tray').classList.contains('hidden')", null, { timeout: 30000 }); await p.waitForTimeout(2500);
+      const r = await p.evaluate(({ w, h }) => { const g = window.__game, T = g.rig.cam.position.constructor;
+        const rects = [...document.querySelectorAll('#hud .panel, #hud button, #hud #hint, #hud #tray')].filter((e) => { const cs = getComputedStyle(e), q = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05 && q.width > 2 && !e.closest('.hidden') && !e.closest('#results,#credits,#start,#harboursPanel,#raidsPanel,#harbourBar,#watchBar,#harbourBtn,#creditsBtn') && e.id !== 'harbourBtn' && e.id !== 'creditsBtn'; }).map((e) => e.getBoundingClientRect());
+        let sand = 0, hidden = 0; for (let z = 0; z < 40; z++) for (let x = 0; x < 40; x++) { if (g.base.terrain[z][x] !== '.') continue; sand++; const v = new T(x + 0.5, 0.1, z + 0.5).project(g.rig.cam), px = (v.x + 1) / 2 * w, py = (1 - v.y) / 2 * h; if (px < 0 || py < 0 || px > w || py > h || rects.some((q) => px >= q.left && px <= q.right && py >= q.top && py <= q.bottom)) hidden++; }
+        const f = new T(3.5, 0.1, 19.5).project(g.rig.cam), t = new T(3.5, 1.495, 19.5).project(g.rig.cam); return { sand, hidden, boxes: rects.length, troopPx: Math.abs(f.y - t.y) / 2 * h }; }, { w, h });
+      const pct = r.hidden / r.sand * 100, ok = pct <= 5 && r.troopPx >= 9.5 && r.boxes >= 3; (ok ? good : bad).push(`${w}x${h}: ${pct.toFixed(1)}% of the sand under a HUD box or off screen (${r.boxes} boxes), a raider ${r.troopPx.toFixed(1)} px tall`); await ctx.close();
+    }
+    const pass = bad.length === 0; return { pass, tests: SIZES.length, msg: pass ? good.join(' | ') : bad.join(' | ') };
+  },
   async G4(b, base) {   // REAL TAPS ONLY: start card, sand, retreat, then the results card's MY HARBOUR, then BACK; the page is only read
     const p = await touchPage(b, base, 390, 844); const tapSel = async (q) => { const bx = await p.locator(q).first().boundingBox(); if (!bx) throw new Error('nothing to tap: ' + q); await p.touchscreen.tap(bx.x + bx.width / 2, bx.y + bx.height / 2); };
     await tapSel('#start'); await p.waitForFunction("!document.getElementById('tray').classList.contains('hidden')", null, { timeout: 20000 });
     const sand = await p.evaluate(() => { const g = window.__game; const v = new (g.rig.cam.position.constructor)(3.5, 0.1, 19.5).project(g.rig.cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }); await p.touchscreen.tap(sand[0], sand[1]); await p.waitForTimeout(500);
-    await tapSel('#retreat'); await p.waitForFunction("!document.getElementById('results').classList.contains('hidden')", null, { timeout: 30000 }); await p.waitForTimeout(700);
+    await tapSel('#retreat'); await tapSel('#endYes'); await p.waitForFunction("!document.getElementById('results').classList.contains('hidden')", null, { timeout: 30000 }); await p.waitForTimeout(700);
     let toBuild = false, backToRaid = false, err = null;
     try { await tapSel('#resMine'); await p.waitForTimeout(600); toBuild = await p.evaluate(() => document.getElementById('hud').classList.contains('build') && getComputedStyle(document.getElementById('hbBack')).display !== 'none');
       await tapSel('#hbBack'); await p.waitForTimeout(800); backToRaid = await p.evaluate(() => !document.getElementById('hud').classList.contains('build') && !document.getElementById('tray').classList.contains('hidden') && document.getElementById('results').classList.contains('hidden')); } catch (e) { err = String(e.message).slice(0, 120); }

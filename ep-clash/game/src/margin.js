@@ -17,11 +17,15 @@ export class Margin {
       ok[j * n + i] = land ? 1 : 0; }
     // faint rust tint over the refused tiles that are sand (so the margin reads), then the dashed tide line on every landable edge
     x.fillStyle = 'rgba(180,83,42,0.22)'; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (!ok[j * n + i] && this.base.terrain[Math.floor(j / G)][Math.floor(i / G)] === '.') x.fillRect(i * S / G, j * S / G, S / G, S / G);
+    // the landable sand itself gets a soft bone wash, so a player sees WHERE a raider may land before any tap (the mud island and the water stay bare)
+    x.fillStyle = 'rgba(230,220,198,0.28)'; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (ok[j * n + i]) x.fillRect(i * S / G, j * S / G, S / G, S / G);
     x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#E6DCC6'; x.lineWidth = 3.4; x.setLineDash([7, 5]); x.shadowColor = '#241913'; x.shadowBlur = 3;
     x.beginPath(); const c = S / G;
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = ok[j * n + i]; if (i + 1 < n && a !== ok[j * n + i + 1]) { x.moveTo((i + 1) * c, j * c); x.lineTo((i + 1) * c, (j + 1) * c); } if (j + 1 < n && a !== ok[(j + 1) * n + i]) { x.moveTo(i * c, (j + 1) * c); x.lineTo((i + 1) * c, (j + 1) * c); } }
     x.stroke(); this.tex.needsUpdate = true;
   }
+  // HOLD: while a raid has had no landing yet (the scout, or a player's first look) the landing zone stays on the water; it lets go 0.6 s after the first landing.
+  hold(on, snap) { if (on) { if (!this.holding) { this.holding = true; this.draw(snap); this.mesh.visible = true; } this.t = 0; this.mat.opacity = 0.9; } else if (this.holding) { this.holding = false; this.t = 0.6; } }
   show(snap) { this.draw(snap); this.t = FEEL.refusal.seconds; this.mesh.visible = true; }
-  update(dt) { if (this.t > 0) { this.t -= dt; const k = this.t / FEEL.refusal.seconds; this.mat.opacity = Math.min(1, k * 3) * 0.95; if (this.t <= 0) { this.mesh.visible = false; this.mat.opacity = 0; } } }
+  update(dt) { if (this.holding) return; if (this.t > 0) { this.t -= dt; const k = this.t / FEEL.refusal.seconds; this.mat.opacity = Math.min(1, k * 3) * 0.95; if (this.t <= 0) { this.mesh.visible = false; this.mat.opacity = 0; } } }
 }

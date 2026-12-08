@@ -62,6 +62,12 @@
           "tap": "#retreat"
         },
         {
+          "wait": 400
+        },
+        {
+          "tap": "#endYes"
+        },
+        {
           "until": "result",
           "timeoutS": 20
         }

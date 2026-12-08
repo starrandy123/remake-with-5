@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Stiltwater Raid</title>
 <style>
-:root { --u: clamp(3.3px, min(0.93vw, 1.75vh), 7px); --tar: #241913; --tarsoft: #3A2A21; --bone: #E6DCC6; --sail: #EFE6D2; --rust: #B4532A; --ochre: #D9A23E; --wood: #8C6B4D; }
+:root { --u0: clamp(3.3px, min(0.93vw, 1.75vh), 7px); --u: var(--u0); --tar: #241913; --tarsoft: #3A2A21; --bone: #E6DCC6; --sail: #EFE6D2; --rust: #B4532A; --ochre: #D9A23E; --wood: #8C6B4D; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 html, body { margin: 0; height: 100%; background: #1F6F73; overflow: hidden; touch-action: none; overscroll-behavior: none; font-family: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif; font-weight: 700; color: var(--bone); }
 canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
@@ -49,6 +49,14 @@ canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block;
 .tag span { font-size: calc(var(--u) * 4.4); line-height: 1; font-weight: 800; color: #F2E8CC; }
 #retreat { position: absolute; right: calc(var(--u) * 3.4); bottom: calc(var(--u) * 27); pointer-events: auto; cursor: pointer; font: inherit; font-size: calc(var(--u) * 3.3); text-transform: uppercase; letter-spacing: 0.06em; color: var(--bone); border: 0; padding: calc(var(--u) * 1.1) calc(var(--u) * 2.6); border-radius: calc(var(--u) * 1.1);
   background: linear-gradient(#6E3A22, #4D2816); box-shadow: 0 0 0 calc(var(--u) * 0.3) var(--tar), inset 0 0 0 calc(var(--u) * 0.2) rgba(230,220,198,0.45), 0 calc(var(--u) * 0.6) calc(var(--u) * 1.2) rgba(0,0,0,0.4); }
+#endScrim { position: absolute; inset: 0; pointer-events: auto; background: rgba(20,12,8,0.45); }
+#endScrim.hidden, #endConfirm.hidden { display: none; }
+#endConfirm { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(var(--u) * 46); text-align: center; pointer-events: auto; padding: calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 3.4); z-index: 5; }
+#endConfirm .ttl { font-size: calc(var(--u) * 6); color: var(--bone); }
+#endConfirm button { display: block; width: 100%; margin-top: calc(var(--u) * 1.8); font: inherit; font-size: calc(var(--u) * 4.4); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tar); border: 0; padding: calc(var(--u) * 1.1) calc(var(--u) * 3); border-radius: calc(var(--u) * 1.3); cursor: pointer; background: linear-gradient(#F6D58A, #D9A23E); box-shadow: 0 0 0 calc(var(--u) * 0.35) var(--tar), 0 calc(var(--u) * 0.6) calc(var(--u) * 1.2) rgba(0,0,0,0.4); }
+#endConfirm button#endNo { background: linear-gradient(#F6EEDC, #D6C9A8); }
+/* a phone on its side is 390 px tall: the raid's own HUD boxes scale down so the island has room (the sand is never under them) */
+@media (orientation: landscape) and (max-height: 450px) { #tray, #razed, #clock, #retreat, #hint { --u: calc(var(--u0) * 0.6); } }
 #retreat.hidden, #hint.hidden { display: none; }
 #hint { position: absolute; left: 50%; bottom: calc(var(--u) * 36); transform: translateX(-50%); font-size: calc(var(--u) * 3.6); letter-spacing: 0.05em; text-transform: uppercase; padding: calc(var(--u) * 0.7) calc(var(--u) * 2.4); border-radius: calc(var(--u) * 1); background: rgba(36,25,19,0.62); white-space: nowrap; transition: opacity .6s; }
 #hint.fade { opacity: 0; }
@@ -127,8 +135,10 @@ canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block;
 <div id="hud">
   <div id="razed" class="panel"><div class="lbl txt">Razed</div><div class="pct txt"><span id="pctN">0</span><small>%</small></div><div class="bar"><i id="barFill"></i></div><div class="stars" id="starSlots"></div></div>
   <div id="clock" class="panel"><div class="lbl txt" id="clockLbl">Scout</div><div class="t txt" id="clockT">0:30</div></div>
-  <div id="hint" class="txt hidden">Tap the sand to land your raiders</div>
+  <div id="hint" class="txt hidden">Tap the SAND ring to land raiders</div>
   <button id="retreat" class="hidden">Sound the retreat</button>
+  <div id="endScrim" class="hidden"></div>
+  <div id="endConfirm" class="panel hidden"><i class="pin" style="left:calc(var(--u)*3)"></i><i class="pin" style="right:calc(var(--u)*3)"></i><div class="ttl txt">End the raid?</div><button id="endYes">End raid</button><button id="endNo">Keep raiding</button></div>
   <div id="tray" class="hidden"></div>
   <button id="creditsBtn">Credits</button>
   <div id="credits" class="panel hidden"><h3 class="txt">Credits</h3>

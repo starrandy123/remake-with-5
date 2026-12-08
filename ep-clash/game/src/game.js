@@ -23,6 +23,8 @@ import { layoutOf, applyLayout, hashLayout } from './layout.js';
 import { Harbour } from './harbour.js';
 import { RaidRecorder, makeRaidRow, RaidsPanel, HarboursPanel } from './raids.js';
 
+// what a refused tap says on screen (the reason is the sim's own word): the player is told, never left guessing why nothing landed
+const REFUSAL_SAYS = { island: 'Land on the SAND ring, not inland', margin: 'Too close to a building', water: 'Land on the SAND, not the water', bounds: 'Land on the SAND ring', army: 'None left: pick another raider' };
 const TICK = 1 / RULES.hz, TYPES = ['brute', 'slinger', 'bulwark', 'breacher'];
 const replayFiles = import.meta.glob('../../sim/replays/*.json', { eager: true, import: 'default' });
 export const getReplay = (n) => replayFiles[`../../sim/replays/${n}.json`];
@@ -66,8 +68,8 @@ export class Game {
     if (o.assemble) this.assembler = new Assembler(this);
     if (o.hud) { this.hud = new Hud(this); this.hud.setPortraits(this._portraits()); this.hud.setSelected(this.selected); this.hud.setArmy(this.curr.army); this.hud.showStart(!this.started); this.input = new Input(canvas, this); this.harbour = new Harbour(this, layoutOf(this.base)); this.harbourUi(); }
     if (o.replay && !o.assemble) this.loadReplay(o.replay);
-    this.resize(o.w, o.h);
-    if (o.hud && !this.o.touch && !o.replay) this.hud.showHint(true), this.hud.hintT = FEEL.ui.hintSeconds;
+    this.resize(o.w, o.h); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.refit());
+    if (o.hud && !this.o.touch && !o.replay) this.hud.showHint(true);
     this.trayAt = o.manual ? 0 : 1.4; this.trayShown = false;
     if (o.hud && o.manual) { this.hud.showTray(true, true); }
   }
@@ -114,11 +116,18 @@ export class Game {
     if (!r.ok) { this.refusal(r.reason, x, z); return r; }
     this.spent += r.count; if (this.hud) { this.hud.setArmy(this.sim.snapshot().army); this.hud.fadeHint(); } return r;
   }
-  refusal(reason, x, z) { this.margin.show(this.curr); this.fx.ring(x, z, 1.3, FEEL.refusal.ripple, 0xB4532A, 0.95, 0.15, this.T.groundH(x, z)); sound.play('refuse'); }
+  refusal(reason, x, z) { this.margin.show(this.curr); if (this.hud) this.hud.say(REFUSAL_SAYS[reason] || REFUSAL_SAYS.island); this.fx.ring(x, z, 1.3, FEEL.refusal.ripple, 0xB4532A, 0.95, 0.15, this.T.groundH(x, z)); sound.play('refuse'); }
   retreat() { if (this.over) return; this.rec.retreat(this.sim); }
   again() { this.fullReset(); }
   fullReset() { this.newSim(); this.buildings.reset(); this.walls.reset(); this.raiders.reset(); this.fx.reset(); for (const o of this.buildings.list) this.fx.setDamage(o.id, new THREE.Vector3(0, -50, 0), 0, 0);
     if (this.replay) { this.replay.k = 0; } if (this.hud) { this.hud.hideResults(); this.hud.setPct(0); this.hud.setStars([false, false, false]); this.hud.setArmy(this.curr.army); this.hud.showTray(true); } this.shadowKick = true; }
+  // READ-ONLY: the screen point (CSS px) of the landable sand nearest a world point that is really visible (the canvas is on top of it and no button is within a finger's reach of it); the player walk taps with it
+  visibleSandNear(wx, wz) { const el = this.renderer.domElement, r = el.getBoundingClientRect(), snap = this.sim.snapshot(), M = RULES.deploy.margin + 0.3;
+    for (let d = 0; d <= 16; d += 0.5) for (let k = 0; k < (d === 0 ? 1 : 24); k++) { const a = k / 24 * Math.PI * 2, x = wx + d * Math.cos(a), z = wz + d * Math.sin(a), tx = Math.floor(x), tz = Math.floor(z);
+      if (tx < 0 || tz < 0 || tx >= this.base.size || tz >= this.base.size || this.base.terrain[tz][tx] !== '.') continue; if (snap.buildings.some((b) => b.alive && Math.hypot(Math.max(b.x - x, 0, x - (b.x + b.w)), Math.max(b.z - z, 0, z - (b.z + b.h))) < M)) continue;
+      const v = new THREE.Vector3(x, 0.1, z).project(this.rig.cam), sx = r.left + (v.x + 1) / 2 * r.width, sy = r.top + (1 - v.y) / 2 * r.height; if (sx < 6 || sy < 6 || sx > r.width - 6 || sy > r.height - 6) continue;
+      if ([[0, 0], [26, 0], [-26, 0], [0, 26], [0, -26], [18, 18], [-18, 18], [18, -18], [-18, -18]].every(([ox, oy]) => document.elementFromPoint(sx + ox, sy + oy) === el)) return { x: sx, y: sy }; }   // a finger snaps to a button within ~26 px, so the point keeps that clear of every button
+    return null; }
   camUser() { this.camMode = 'user'; }
   // ---------------------------------------------------------------------------------------------------- sim stepping and events
   stepSim() {
@@ -165,12 +174,12 @@ export class Game {
     this.raiders.update(dt, this.prev, this.curr, alpha, this.time); this.proj.update(dt, this.curr, this.time); this.fx.update(dt);
     this.damageFx(); if (this.harbour) this.harbour.update(dt); this.syncHarbourUi();
     for (let i = this.deferred.length - 1; i >= 0; i--) if (this.deferred[i].t <= this.time) this.deferred.splice(i, 1)[0].fn();
-    this.margin.update(dt);
+    this.margin.hold(!!this.hud && this.mode === 'raid' && this.started && !this.over && !this.replay && this.spent === 0, this.curr); this.margin.update(dt);
     // ambient
     for (const b of this.boats) { const t = this.time + b.ph; b.m.position.y = this.T.WL + 0.02 + Math.sin(t * 1.3) * 0.04; b.m.rotation.set(Math.sin(t * 1.1) * 0.05, b.ry + Math.sin(t * 0.4) * 0.05, Math.cos(t * 0.9) * 0.06); }
     for (const g of this.gulls) { const a = g.ph + this.time * g.sp; g.m.position.set(20 + Math.cos(a) * g.rad, g.alt + Math.sin(this.time * 0.8 + g.ph) * 0.4, 20 + Math.sin(a) * g.rad * 0.8); g.m.rotation.set(0, -a + (g.sp > 0 ? 0 : Math.PI) + Math.PI / 2 * (g.sp > 0 ? -1 : 1) + (g.sp > 0 ? 0 : 0), Math.sign(g.sp) * -0.35); }
     // hud
-    if (this.hud) { this.hud.update(dt); this.hudClock(); if (this.input) this.input.tick(); if (!this.trayShown && this.started && this.time >= this.trayAt) { this.trayShown = true; this.hud.showTray(true); } if (this.hud && this.over && !this.resultsShown && this.time >= this.resultsAt) { this.resultsShown = true; this.showResults(); } if (this.started && this.hud && !this.hudHintDone && this.o.touch) { this.hudHintDone = true; this.hud.showHint(true); this.hud.hintT = FEEL.ui.hintSeconds; } }
+    if (this.hud) { this.hud.update(dt); this.hudClock(); if (this.input) this.input.tick(); if (!this.trayShown && this.started && this.time >= this.trayAt) { this.trayShown = true; this.refit(); this.hud.showTray(true); } if (this.hud && this.over && !this.resultsShown && this.time >= this.resultsAt) { this.resultsShown = true; this.showResults(); } if (this.started && this.hud && !this.hudHintDone && this.o.touch) { this.hudHintDone = true; this.hud.showHint(true); } }
     if (this.dbg) this.dbg.update(this.curr, this.time);
     this.camFollow(dt); this.rig.apply(dt);
     if (this.buildings.shadowDirty || this.walls.shadowDirty || this.shadowKick) { this.shadowDue = true; this.buildings.shadowDirty = this.walls.shadowDirty = this.shadowKick = false; }
@@ -190,7 +199,7 @@ export class Game {
   // ---------------------------------------------------------------------------------------------------- the harbour (the build view, a friend's raid, WATCH)
   // a new base for the village: buildings move, the sim is made again from it (unless the build view is only easing a house onto its tile)
   setBase(base, { keepSim = false } = {}) {
-    this.base = base; this.buildings.relayout(base, keepSim); this.margin.base = base; this.rebake();
+    this.base = base; this.buildings.relayout(base, keepSim); this.margin.base = base; this.margin.holding = false; this.rebake();
     if (!keepSim) { this.replay = null; this.watching = false; this.speed = 1; this.o.seed = this.o.seed || 1; this.fullReset(); }
     this.shadowKick = true;
   }
@@ -209,8 +218,8 @@ export class Game {
   }
   // who is saving: the id arrives with the host, so wait for it (up to 5 s) and SAY it; never a silent refusal
   async whoToSave() { let me = this.store.me(); if (me.id) { this.harbour.toast(`Saving as ${me.name}`); return me; } this.harbour.toast('Looking for who you are...'); me = await this.store.identify(5000); this.harbour.toast(me.id ? `Saving as ${me.name}` : 'Sign in to save your harbour'); return me; }
-  enterBuild() { if (!this.store) return; this.ui.hud.classList.remove('watching'); if (this.mode === 'build') return; this.fullResetKeepBase(); const me0 = this.store.me(), own = me0.id && this.store.harbourOf(me0.id); this.harbourCtx = null; this.setBase(own ? applyLayout(this.baseOrig, own.layout) : this.baseOrig); this.rig.setZoom(1); this.rig.target.copy(this.rig.center); this.rig.apply(0); this.harbour.setLayout(layoutOf(this.base)); this.harbour.enter(); this.ui.hud.classList.add('build'); this.raidsPanel.show(true); const me = this.store.me(); this.raidsPanel.render(me.id ? this.store.raidsOn(me.id) : []); this.camMode = 'wide'; this.store.refresh().then(() => { const m = this.store.me(); if (this.mode === 'build') this.raidsPanel.render(m.id ? this.store.raidsOn(m.id) : []); }); }
-  leaveBuild() { this.harbour.leave(); this.mode = 'raid'; this.ui.hud.classList.remove('build'); this.raidsPanel.show(false); this.fullResetKeepBase(); }
+  enterBuild() { if (!this.store) return; this.ui.hud.classList.remove('watching'); if (this.mode === 'build') return; this.fullResetKeepBase(); const me0 = this.store.me(), own = me0.id && this.store.harbourOf(me0.id); this.harbourCtx = null; this.setBase(own ? applyLayout(this.baseOrig, own.layout) : this.baseOrig); this.rig.setZoom(1); this.rig.setAspect(this.o.w / this.o.h); this.rig.target.copy(this.rig.center); this.rig.apply(0); this.harbour.setLayout(layoutOf(this.base)); this.harbour.enter(); this.ui.hud.classList.add('build'); this.raidsPanel.show(true); const me = this.store.me(); this.raidsPanel.render(me.id ? this.store.raidsOn(me.id) : []); this.camMode = 'wide'; this.store.refresh().then(() => { const m = this.store.me(); if (this.mode === 'build') this.raidsPanel.render(m.id ? this.store.raidsOn(m.id) : []); }); }
+  leaveBuild() { this.harbour.leave(); this.mode = 'raid'; this.ui.hud.classList.remove('build'); this.raidsPanel.show(false); this.fullResetKeepBase(); this.refit(); }
   fullResetKeepBase() { this.replay = null; this.watching = false; this.speed = 1; this.fullReset(); }
   // a live raid on somebody's saved harbour (a friend's, or your own)
   raidHarbour(row) {
@@ -252,7 +261,11 @@ export class Game {
     const z = this.camMode === 'close' ? 0.52 : 0.4; this.rig.zoom += (z - this.rig.zoom) * Math.min(1, dt * 2); const k = Math.min(1, dt * 2.2); this.rig.target.x += (cx - this.rig.target.x) * k; this.rig.target.z += (cz - this.rig.target.z) * k;
   }
   render() { if (!this.painted) window.__BOOT_AT_FIRST_RENDER = !!(window.__MOSA_BOOT && window.__MOSA_BOOT.ok); this.renderer.render(this.scene, this.rig.cam); this.info = this.renderer.info.render; if (!this.painted) { this.painted = true; if (window.__MOSA_BOOT) window.__MOSA_BOOT.ok = true; window.__PAINTED = true; } }
-  resize(w, h) { this.o.w = w; this.o.h = h; this.renderer.setSize(w, h, this.o.fixedSize ?? false); this.rig.setAspect(w / h); }
+  resize(w, h) { this.o.w = w; this.o.h = h; this.renderer.setSize(w, h, this.o.fixedSize ?? false); this.rig.setAspect(w / h); this.refit(); }
+  // the island sits in the FREE screen: no sand under a painted HUD box (camera.js fitFree); on every resize and turn, in the raid view only
+  refit() { if (!this.hud || this.replay || this.mode !== 'raid' || this.o.manual) return; const pts = []; for (let z = 0; z < this.base.size; z++) for (let x = 0; x < this.base.size; x++) if (this.base.terrain[z][x] === '.') pts.push([x + 0.5, z + 0.5]);
+    const T = this.rig.cam.position.constructor, f = new T(3.5, 0.1, 19.5).project(this.rig.cam), t = new T(3.5, 0.1 + 1.395, 19.5).project(this.rig.cam), px0 = Math.abs(f.y - t.y) / 2 * this.o.h;   // a raider's height on screen at the plain fit
+    this.rig.fitFree(this.hud.paintedBoxes(), this.o.w, this.o.h, pts, 0.05, Math.max(1, px0 / 10)); }   // never farther than a raider of 10 px
   frame(dt) { this.update(dt); this.render(); }
   advance(n, all = false) { for (let i = 0; i < n; i++) { this.update(1 / 60); if (all || i === n - 1) this.render(); } }
   run() { let last = performance.now(); const loop = (t) => { const dt = Math.min(0.1, (t - last) / 1000); last = t; this.frame(dt); this.raf = requestAnimationFrame(loop); }; this.raf = requestAnimationFrame(loop); }

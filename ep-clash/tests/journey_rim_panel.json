@@ -1,0 +1,205 @@
+{
+ "name": "ep_clash_rim_panel",
+ "root": "../game/dist",
+ "entry": "index.html",
+ "ready": {
+  "read": "window.__ready === true"
+ },
+ "settleMs": 1500,
+ "stateRead": "[document.getElementById('clockLbl').textContent, document.getElementById('pctN').textContent, document.getElementById('results').className, document.getElementById('credits').className, document.getElementById('hud').className]",
+ "screens": {
+  "ready": {
+   "selector": "#start",
+   "text": "tap to start"
+  },
+  "result": {
+   "selector": "#results",
+   "text": "raid again"
+  },
+  "playing": {
+   "selector": "#tray .tag",
+   "not": [
+    "ready",
+    "result"
+   ]
+  }
+ },
+ "start": [
+  {
+   "wait": 400
+  },
+  {
+   "tap": "#start"
+  },
+  {
+   "until": "playing",
+   "timeoutS": 10
+  }
+ ],
+ "again": {
+  "playing": "playing",
+  "steps": [
+   {
+    "wait": 700
+   },
+   {
+    "tap": "#again"
+   }
+  ]
+ },
+ "ends": [
+  {
+   "name": "razed-above-zero-by-taps",
+   "screen": "result",
+   "reach": [
+    {
+     "wait": 2200
+    },
+    {
+     "tapRead": "((e)=>({x:e.x+e.width/2,y:e.y+e.height/2}))(document.querySelectorAll('#tray .tag')[2].getBoundingClientRect())"
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,19.5)"
+    },
+    {
+     "wait": 600
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,19.5)"
+    },
+    {
+     "wait": 600
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,19.5)"
+    },
+    {
+     "wait": 600
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,19.5)"
+    },
+    {
+     "wait": 600
+    },
+    {
+     "tapRead": "((e)=>({x:e.x+e.width/2,y:e.y+e.height/2}))(document.querySelectorAll('#tray .tag')[0].getBoundingClientRect())"
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,16.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "__game.visibleSandNear(35.5,19.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "__game.visibleSandNear(19.5,3.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,22.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "__game.visibleSandNear(35.5,19.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "__game.visibleSandNear(19.5,3.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "((e)=>({x:e.x+e.width/2,y:e.y+e.height/2}))(document.querySelectorAll('#tray .tag')[1].getBoundingClientRect())"
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,19.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,17.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,21.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "__game.visibleSandNear(35.5,19.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "((e)=>({x:e.x+e.width/2,y:e.y+e.height/2}))(document.querySelectorAll('#tray .tag')[3].getBoundingClientRect())"
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,19.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,19.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "tapRead": "__game.visibleSandNear(3.5,19.5)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "untilRead": "+document.getElementById('pctN').textContent > 0",
+     "timeoutS": 60
+    },
+    {
+     "wait": 300
+    },
+    {
+     "tap": "#retreat"
+    },
+    {
+     "wait": 400
+    },
+    {
+     "tap": "#endYes"
+    },
+    {
+     "until": "result",
+     "timeoutS": 20
+    }
+   ]
+  }
+ ],
+ "buttons": {
+  "spotEnds": [
+   "razed-above-zero-by-taps"
+  ],
+  "exempt": []
+ },
+ "viewport": {
+  "width": 710,
+  "height": 560
+ }
+}
