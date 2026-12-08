@@ -29,3 +29,4 @@ Online play (rollback was too big on this base), wall jump (the island has no wa
 
 ## Credits and licences
 Code: MIT. Base: Ultimate Crashout and its fork source Super Bash Folds (MIT). Our art and sounds: CC0, made by code (Blender headless, Python, ZzFX). Full rows: CREDITS.md. The original game being remade, Brawlhalla (Blue Mammoth Games), is credited in the reel only.
+Fixed 7 Dec: no more freeze on a platform's edge (standing used the body's centre, landing the feet), the Fight button and the results card fit a phone screen; a real-touch walk is in tests/journey.json.

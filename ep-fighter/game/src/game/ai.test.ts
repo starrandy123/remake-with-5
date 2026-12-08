@@ -92,3 +92,63 @@ describe("CpuController", () => {
     expect(hitCount).toBeGreaterThan(0);
   });
 });
+
+describe("CpuController against a player who stands still (phone walk, 7 Dec)", () => {
+  const idle = () => ({ held: new Set<never>(), pressed: new Set<never>(), released: new Set<never>(), direction: { x: 0, y: 0 } });
+  for (const level of [1, 2, 3] as const) {
+    for (const seed of [1, 7, 42]) {
+      it(`level ${level} (seed ${seed}) lands a hit on an idle player within 10 s of game time`, () => {
+        const still: MatchConfig = {
+          ...config,
+          players: [
+            { fighter: "wren", skin: "00", name: "P1", slot: 0, cpu: false, cpuLevel: 1 },
+            { fighter: "hob", skin: "00", name: "CPU", slot: 1, cpu: true, cpuLevel: level },
+          ],
+        };
+        const game = createGame(still, { countdownFrames: 0, seed });
+        const cpu = createCpuController(1, level, seed);
+        let damage = 0;
+        for (let frame = 0; frame < 600 && damage === 0; frame += 1) {
+          const snapshot = game.step([idle(), cpu.next(game.getSnapshot())]);
+          damage = snapshot.fighters[0].percent;
+        }
+        expect(damage).toBeGreaterThan(0);
+      });
+    }
+  }
+});
+
+describe("a still player is fought to the end (phone walk, 7 Dec: the CPU hovered for 90 s, then 5 min)", () => {
+  const idle = () => ({ held: new Set<never>(), pressed: new Set<never>(), released: new Set<never>(), direction: { x: 0, y: 0 } });
+  it("with items on, the CPU is never left standing wedged: every seeded match against an idle player finishes inside 5 minutes of game time", () => {
+    const unfinished: string[] = [];
+    for (let seed = 1; seed <= 24; seed += 1) {
+      const wedge: MatchConfig = {
+        ...config,
+        items: true,
+        players: [
+          { fighter: "wren", skin: "00", name: "P1", slot: 0, cpu: false, cpuLevel: 1 },
+          { fighter: "hob", skin: "00", name: "CPU", slot: 1, cpu: true, cpuLevel: 2 },
+        ],
+      };
+      const game = createGame(wedge, { countdownFrames: 0, seed });
+      const cpu = createCpuController(1, 2, seed * 7_919);
+      let finished = false;
+      let last = "";
+      let stillFrames = 0;
+      let longestStill = 0;
+      for (let frame = 0; frame < 18_000 && !finished; frame += 1) {
+        const snapshot = game.step([idle(), cpu.next(game.getSnapshot())]);
+        finished = snapshot.phase === "finished";
+        const me = snapshot.fighters[1];
+        const key = `${me.position.x}|${me.position.y}|${me.state}`;
+        stillFrames = key === last ? stillFrames + 1 : 0;
+        last = key;
+        longestStill = Math.max(longestStill, stillFrames);
+      }
+      // a body that stands in one state at one spot for 10 s while the match runs is wedged, not "thinking"
+      if (!finished || longestStill >= 600) unfinished.push(`seed ${seed}: finished=${finished} longestStill=${longestStill}`);
+    }
+    expect(unfinished).toEqual([]);
+  });
+});

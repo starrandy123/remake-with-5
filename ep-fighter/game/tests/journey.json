@@ -1,0 +1,113 @@
+{
+  "name": "ep3_fighter_2b8254b",
+  "root": "../dist",
+  "entry": "index.html",
+  "ready": {
+    "selector": "[data-ui-action='title-start']"
+  },
+  "settleMs": 500,
+  "screens": {
+    "result": {
+      "selector": "[data-ui-action='result-rematch']"
+    },
+    "playing": {
+      "selector": "canvas[data-orientation]",
+      "not": [
+        "result",
+        "title"
+      ]
+    },
+    "title": {
+      "selector": "[data-ui-action='title-start']"
+    }
+  },
+  "start": [
+    {
+      "tap": "[data-ui-action='title-start']"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "tap": "[data-ui-action='home-play']"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "scrollTo": "[data-ui-action='fight']"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "tap": "[data-ui-action='fight']"
+    },
+    {
+      "until": "playing",
+      "timeoutS": 20
+    },
+    {
+      "wait": 4000
+    }
+  ],
+  "ends": [
+    {
+      "name": "ko-by-walking-off",
+      "screen": "result",
+      "reach": [
+        {
+          "repeat": {
+            "n": 12,
+            "stopWhenScreen": "result",
+            "steps": [
+              {
+                "hold": {
+                  "at": [
+                    0.256,
+                    0.825
+                  ],
+                  "to": [
+                    0.5,
+                    0.825
+                  ],
+                  "travelMs": 100,
+                  "ms": 4000
+                },
+                "landscape": {
+                  "hold": {
+                    "at": [
+                      0.118,
+                      0.69
+                    ],
+                    "to": [
+                      0.2,
+                      0.69
+                    ],
+                    "travelMs": 100,
+                    "ms": 4000
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "until": "result",
+          "timeoutS": 60
+        }
+      ]
+    }
+  ],
+  "again": {
+    "playing": "playing",
+    "steps": [
+      {
+        "tap": "[data-ui-action='result-rematch']"
+      }
+    ]
+  },
+  "buttons": {
+    "exempt": []
+  }
+}

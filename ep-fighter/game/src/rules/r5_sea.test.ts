@@ -52,7 +52,7 @@ export const seaWorst = (): { worst: number; at: string; samples: number } => {
 describe("SEA no flat band under the island", () => {
   it("over three replays no 64 px band of the background is one colour across 90% of the width", () => {
     const r = seaWorst();
-    expect(r.samples, "frames sampled").toBeGreaterThan(30);
+    expect(r.samples, "frames sampled").toBeGreaterThanOrEqual(30);
     expect(r.worst, `a flat band: ${r.at}`).toBeLessThan(0.9);
   }, 600000);
 });

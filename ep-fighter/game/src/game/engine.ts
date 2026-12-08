@@ -3390,12 +3390,18 @@ export class CombatGame {
   private updateGroundSupport(fighter: FighterRuntime): void {
     if (!fighter.grounded) return;
     const footY = fighter.position.y - fighter.definition.size.height / 2;
+    // The foot box that LANDS on a platform (LANDING_FOOT_HALF_WIDTH_RATIO) is also the foot box that STANDS on it. Asking
+    // for the body's centre here ungrounded a fighter that had just landed with its centre past the lip, and the landing
+    // then fired again every frame: permanent landing lag, no input moved it (phone walk 7 Dec).
+    const foot = fighter.definition.size.width * LANDING_FOOT_HALF_WIDTH_RATIO;
+    const supports = (platform: PlatformSnapshot): boolean =>
+      platformContainsX(platform, fighter.position.x - foot) || platformContainsX(platform, fighter.position.x + foot);
     const currentSupport = fighter.supportPlatform
       ? this.stage.platforms.find((platform) => platform.id === fighter.supportPlatform)
       : undefined;
     const adjacent = this.stage.platforms
       .filter((platform) =>
-        platformContainsX(platform, fighter.position.x) &&
+        supports(platform) &&
         platformTop(platform, fighter.position.x) >= footY - 12 &&
         platformTop(platform, fighter.position.x) <= footY + 28,
       )
@@ -3416,7 +3422,7 @@ export class CombatGame {
     // farther than that down a steep slope in one frame. Keep that support
     // until its actual horizontal endpoint instead of making speed launch the
     // fighter off an otherwise continuous roof.
-    if (currentSupport && platformContainsX(currentSupport, fighter.position.x)) {
+    if (currentSupport && supports(currentSupport)) {
       fighter.position.y =
         platformTop(currentSupport, fighter.position.x) + fighter.definition.size.height / 2;
       return;

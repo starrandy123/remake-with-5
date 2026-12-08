@@ -5670,3 +5670,71 @@ button.cc-home-tile:focus-visible::after { opacity: 1; }
 /* Round 7: the prompt of each step, in the words of the input in use */
 .cc-input-hint { margin: 6px 0 0; font-size: clamp(12px, 1.6vw, 15px); letter-spacing: 0.04em; color: var(--cc-cream, #f4ecd8); opacity: 0.9; }
 .cc-input-hint--home { text-align: center; margin: 4px 0 8px; }
+
+/* Phone walk, 7 Dec: the screen is exactly the VISIBLE viewport, and the one button a player came for is always inside it. */
+.cc-ui { height: 100vh; height: 100dvh; }
+
+/* Character select, portrait phone: the screen scrolls INSIDE itself and Fight is pinned to its bottom edge. */
+@media (max-width: 760px) {
+  .cc-select.cc-select--roster {
+    height: 100%;
+    min-height: 0;
+    padding-bottom: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .cc-select--roster .cc-match-strip { display: contents; }
+  .cc-select--roster .cc-rules-card { margin-top: 8px; }
+  .cc-select--roster .cc-fight-button {
+    position: sticky;
+    bottom: max(env(safe-area-inset-bottom, 0px), 32px);
+    z-index: 6;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: 0 -10px 16px rgba(5, 6, 10, 0.85);
+  }
+}
+
+/* Character select, phone turned: the strip that holds Fight is pinned to the bottom edge of the screen. */
+@media (max-height: 520px) and (min-width: 761px) {
+  .cc-select.cc-select--roster {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+  }
+  .cc-select.cc-select--roster > .cc-select-header { flex: 0 0 68px; }
+  .cc-select.cc-select--roster > .cc-roster-zone { flex: 1 0 180px; }
+  .cc-select.cc-select--roster > .cc-player-grid { flex: 1 0 125px; }
+  .cc-select.cc-select--roster > .cc-match-strip { flex: 0 0 auto; }
+  .cc-select--roster .cc-match-strip--players { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); min-height: 0; padding-top: 6px; }
+  .cc-select--roster .cc-fight-button { grid-column: auto; min-height: 64px; padding-block: 6px; }
+  .cc-select--roster .cc-rules-card { min-height: 64px; }
+  .cc-select--roster .cc-match-strip {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    background: #0b0d12;
+    box-shadow: 0 -8px 14px rgba(5, 6, 10, 0.85);
+  }
+}
+
+/* The results card is sized from the viewport: border and padding sit INSIDE the width it is given. */
+.ko-card { box-sizing: border-box; max-width: 100%; grid-template-columns: minmax(180px, 38%) minmax(0, 1fr); }
+.ko-card__main { min-width: 0; }
+.ko-card h1 { overflow-wrap: anywhere; }
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  .ko-card { grid-template-columns: minmax(0, 1fr); }
+}
+/* turned phone: the card gives the picture the height that is left, never more than the screen holds */
+@media (max-height: 520px) {
+  .ko-results { padding: 8px; }
+  .ko-card { gap: 12px; padding: 10px 14px; max-height: 100%; }
+  .ko-card__victory { width: min(100%, calc(100dvh - 60px)); justify-self: center; }
+  .ko-card h1 { margin-bottom: 6px; font-size: clamp(1.4rem, 5vw, 2.4rem); }
+  .ko-card__cols { margin-bottom: 8px; }
+  .ko-card__rematch { padding: 8px 0; }
+  .ko-card__links { margin-top: 6px; }
+}
