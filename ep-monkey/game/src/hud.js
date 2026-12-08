@@ -3,6 +3,7 @@
 // card centred. Every element that can be seen carries class "hud-box"; the touch_hud wall reads their rectangles (no two overlap, all inside the
 // safe area, upright and turned). A pad's glyph is its own content, so the PULL hint never makes a second box.
 const GOLD = '#F2A33A', TEAL = '#2F5A5E', CREAM = '#FFEBC8';
+export const GO_AGAIN_GUARD_MS = 450;                       // the ONE source: main.js's anti-accidental-tap guard and the card's TAP TO GO AGAIN prompt both read it
 export function createHud({ plant = '', touch = false } = {}) {
   const css = document.createElement('style');
   css.textContent = `
@@ -40,18 +41,24 @@ export function createHud({ plant = '', touch = false } = {}) {
   hud.innerHTML = `<div id="timer" class="hud-box">1:00</div><div id="goal" class="hud-box"><i></i><span>0 m</span></div>
    <div id="stam" class="hud-box"><b></b></div><div id="padL" class="pad hud-box"><div id="nub"></div></div>
    <div id="btnLeap" class="pad hud-box"><span class="ring"></span><b>LEAP</b></div><div id="btnSprint" class="pad hud-box">SPRINT</div><button id="eye" class="hud-box" aria-label="camera">&#128065;</button>
-   <div id="mash" class="hud-box"><h1>MASH LEAP!</h1><p></p></div><div id="banner" class="hud-box">GET TO THE TOP</div><div id="card" class="hud-box"><h1></h1><p>TAP TO GO AGAIN</p></div>
+   <div id="mash" class="hud-box"><h1>MASH LEAP!</h1><p></p></div><div id="banner" class="hud-box">GET TO THE TOP</div><div id="card" class="hud-box"><h1></h1><p style="visibility:hidden;opacity:0">TAP TO GO AGAIN</p></div>
    <div id="start" class="hud-box"><h1>TAP TO START</h1><p>${touch ? 'left thumb moves  -  right thumb looks' : 'WASD move  -  SHIFT sprint  -  SPACE leap  -  C camera'}</p></div>`;
   document.body.appendChild(hud);
   const fear = document.createElement('div'); fear.id = 'fear'; document.body.appendChild(fear);          // the gold-red screen-edge vignette: not a hud-box (a screen-wide overlay is no element's rival)
   const $ = (id) => hud.querySelector('#' + id), show = (id, on, disp = 'block') => { $(id).style.display = on ? disp : 'none'; };
   const els = { timer: $('timer'), goal: $('goal'), stam: $('stam'), padL: $('padL'), leap: $('btnLeap'), sprint: $('btnSprint'), eye: $('eye'), banner: $('banner'), card: $('card'), start: $('start'), mash: $('mash') };
   if (plant === 'hudstack') { els.timer.style.top = 'auto'; els.timer.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + 4px)'; }   // plant: the timer drawn over the stamina bar
+  let cardShownMs = 0, promptOn = false;
   const fmt = (s) => { s = Math.ceil(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const api = {
     els, touch, fear,
     vignette(op) { fear.style.opacity = String(Math.max(0, Math.min(1, op)).toFixed(3)); },
     mode(phase, o = {}) {                                   // 'ready' | 'banner' | 'running' | 'result'
+      const cp = els.card.querySelector('p');                  // the prompt keeps its line (the card never jumps) but is hidden, so innerText is empty, until a tap would count
+      const showP = (on, fade) => { cp.style.transition = fade ? 'opacity 120ms ease-out' : 'none'; cp.style.visibility = on ? 'visible' : 'hidden'; if (fade && on) requestAnimationFrame(() => { cp.style.opacity = '1'; }); else cp.style.opacity = on ? '1' : '0'; };
+      if (phase !== 'result') { cardShownMs = 0; promptOn = false; showP(false, false); }
+      else { if (!cardShownMs) { cardShownMs = performance.now(); promptOn = plant === 'promptearly'; showP(promptOn, false); }
+        if (!promptOn && performance.now() - cardShownMs > GO_AGAIN_GUARD_MS) { promptOn = true; showP(true, true); } }
       show('start', phase === 'ready'); show('banner', phase === 'banner'); show('card', phase === 'result'); if (phase === 'result' || phase === 'ready') api.mash(0, 8, false);
       const live = phase === 'banner' || phase === 'running';
       show('timer', phase !== 'ready' || true); els.timer.style.display = 'block';

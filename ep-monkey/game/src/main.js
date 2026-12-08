@@ -9,7 +9,7 @@ import { createGait } from './gait.js';
 import { createMo } from './mo.js';
 import { createIdol, IDOL } from './idol.js';
 import { createRound, ROUND } from './round.js';
-import { createHud } from './hud.js';
+import { createHud, GO_AGAIN_GUARD_MS } from './hud.js';
 import { createInput, rec as mkRec } from './input.js';
 import { createCamera } from './camera.js';
 import { createFx } from './fx.js';
@@ -387,11 +387,11 @@ function render(dt = 1 / 60) {
 
 // ---- the loop and the API ------------------------------------------------------------------------------------------------------
 input.padHandlers && input.padHandlers({ padAt: hud.padAt });
-input.onFirst = () => { if (round.S.phase === 'ready') { startRound(); } else if (round.S.phase === 'result' && round.S.t - (round.S.resultAt ?? 0) >= 0 && performance.now() - lastResultMs > 450) { restart(); } };
+input.onFirst = () => { if (round.S.phase === 'ready') { startRound(); } else if (round.S.phase === 'result' && round.S.t - (round.S.resultAt ?? 0) >= 0 && performance.now() - lastResultMs > GO_AGAIN_GUARD_MS) { restart(); } };
 let lastResultMs = 0;
 function restart() { reset(1, { start: true }); }
 hud.els.start.addEventListener('pointerdown', () => { if (round.S.phase === 'ready') startRound(); });
-hud.els.card.style.pointerEvents = 'auto'; hud.els.card.addEventListener('pointerdown', () => { if (performance.now() - lastResultMs > 450) restart(); });
+hud.els.card.style.pointerEvents = 'auto'; hud.els.card.addEventListener('pointerdown', () => { if (performance.now() - lastResultMs > GO_AGAIN_GUARD_MS) restart(); });
 hud.els.eye.addEventListener('pointerdown', (e) => { e.stopPropagation(); camera.toggle(); });
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight, false); camera.resize(innerWidth / innerHeight); });
 let lastModePhase = null;                                                  // B7: the 450 ms guard counts from the card's FIRST frame; setHud calls hud.mode('result') every frame, so stamping on every call kept the guard shut for as long as the card showed (plant=cardguard puts that back)

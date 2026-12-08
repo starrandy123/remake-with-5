@@ -1,0 +1,124 @@
+{
+  "name": "ep_monkey",
+  "root": "..",
+  "entry": "index.html",
+  "ready": {
+    "read": "!!window.__gameReady"
+  },
+  "settleMs": 1500,
+  "screens": {
+    "ready": {
+      "selector": "#start",
+      "text": "TAP TO START"
+    },
+    "result": {
+      "selector": "#card",
+      "text": "TAP TO GO AGAIN"
+    },
+    "playing": {
+      "selector": "#timer",
+      "not": [
+        "ready",
+        "result"
+      ]
+    }
+  },
+  "start": [
+    {
+      "tapAt": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "until": "playing",
+      "timeoutS": 5
+    }
+  ],
+  "ends": [
+    {
+      "name": "caught-running",
+      "screen": "result",
+      "reach": [
+        {
+          "repeat": {
+            "n": 40,
+            "stopWhenScreen": "result",
+            "steps": [
+              {
+                "hold": {
+                  "at": [
+                    0.2,
+                    0.8
+                  ],
+                  "to": [
+                    0.2,
+                    0.62
+                  ],
+                  "travelMs": 120,
+                  "ms": 2000
+                }
+              }
+            ]
+          }
+        },
+        {
+          "until": "result",
+          "timeoutS": 80
+        }
+      ],
+      "again": {
+        "playing": "playing",
+        "steps": [
+          {
+            "tap": "#card"
+          }
+        ]
+      }
+    },
+    {
+      "name": "caught-finger-still-on-pad",
+      "screen": "result",
+      "reach": [
+        {
+          "down": [
+            0.2,
+            0.8
+          ]
+        },
+        {
+          "until": "result",
+          "timeoutS": 80
+        }
+      ],
+      "again": {
+        "playing": "playing",
+        "steps": [
+          {
+            "wait": 600
+          },
+          {
+            "tap": "#card"
+          },
+          {
+            "up": true
+          }
+        ]
+      }
+    }
+  ],
+  "again": {
+    "playing": "playing",
+    "steps": [
+      {
+        "wait": 600
+      },
+      {
+        "tap": "#card"
+      }
+    ]
+  },
+  "buttons": {
+    "exempt": []
+  }
+}

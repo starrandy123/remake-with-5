@@ -175,6 +175,27 @@ const CHECKS = {
     if (s.result !== 'caught') out.problems.push('never caught'); else { await sendR('keydown', ' ', 32); await sendR('keyup', ' ', 32); await rp.waitForTimeout(500); const a = await st(); out.afterGoAgain = a; if (a.phase !== 'running') out.problems.push('a code-less Space did not go again ' + JSON.stringify(a)); }
     await r.ctx.close(); return { pass: out.problems.length === 0, measured: out };
   } },
+  // 32 the go-again prompt tells the truth (B8): TAP TO GO AGAIN is on the card only once a tap would count (the 450 ms guard, one constant in hud.js). REAL touch only, WebKit 390x844 dsf 3, hasTouch, isMobile.
+  go_again_prompt_truthful: { plant: 'promptearly', fresh: true, async fn(p, plant) {
+    const wk = await pw.webkit.launch(), ctx = await wk.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true }), page = await ctx.newPage(), out = { problems: [] };
+    await page.goto(url + 'index.html' + (plant ? '?plant=' + plant : '')); await page.waitForFunction(() => window.__gameReady, null, { timeout: 30000 }); await page.waitForTimeout(600);
+    await page.evaluate(() => { window.__samp = []; const smp = () => { const c = document.querySelector('#card'), pp = c.querySelector('p'); window.__samp.push({ n: performance.now(), shown: getComputedStyle(c).display !== 'none', txt: pp.innerText.trim(), head: c.querySelector('h1').innerText.trim() }); requestAnimationFrame(smp); }; requestAnimationFrame(smp); });
+    const st = () => page.evaluate(() => { const s = window.__game.state(); return { phase: s.phase, t: +s.t.toFixed(2), result: s.result }; });
+    await page.touchscreen.tap(195, 422); await page.waitForTimeout(400); let s = await st(), n = 0; while (s.phase !== 'result' && n++ < 100) { await page.waitForTimeout(500); s = await st(); }
+    if (s.phase !== 'result') { out.problems.push('never reached the card'); await wk.close(); return { pass: false, measured: out }; }
+    const vis = await page.evaluate(() => new Promise((res) => { const t0 = performance.now(); const f = () => { const pp = document.querySelector('#card p'); if (pp.innerText.trim()) res(performance.now()); else if (performance.now() - t0 > 4000) res(-1); else setTimeout(f, 4); }; f(); }));
+    if (vis < 0) out.problems.push('the prompt never appeared on the card');
+    const a = await page.evaluate(() => { const b = document.querySelector('#card').getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; });
+    const t0 = Date.now(); await page.touchscreen.tap(a.x, a.y); let r = null; for (let i = 0; i < 12; i++) { await page.waitForTimeout(100); r = await st(); if (r.phase !== 'result') break; }
+    out.afterFirstTap = { ms: Date.now() - t0, ...r }; if (!(r.phase === 'running' && r.t < 1.5 && Date.now() - t0 < 1000)) out.problems.push('the first tap made when the prompt showed did not restart the round ' + JSON.stringify(r));
+    const sm = await page.evaluate(() => window.__samp), first = sm.find((x) => x.shown && x.head); let early = 0, shownSamples = 0, firstTxt = null;
+    if (!first) out.problems.push('the card never sampled'); else for (const x of sm) { if (!x.shown || x.n < first.n || x.n - first.n > 3000) continue; shownSamples++; if (x.txt && firstTxt === null) firstTxt = x.n - first.n; if (x.txt && x.n - first.n < 430) early++; }
+    if (first && !first.head) out.problems.push('no heading at the first frame');
+    out.shownSamples = shownSamples; out.promptFirstVisibleAfterMs = firstTxt === null ? null : Math.round(firstTxt); out.samplesWithPromptWhileGuardShut = early;
+    if (first && firstTxt === null) out.problems.push('the sampler never saw the prompt');
+    if (early) out.problems.push(early + ' samples at 16 ms show the prompt while a tap would be ignored');
+    await wk.close(); return { pass: out.problems.length === 0, measured: out };
+  } },
   // 14 the look matches the colliders (B1's wall, run as a child so ONE log holds every row)
   look_fits: { plant: 'offset', fresh: true, async fn(p, plant) {
     const env = { ...process.env }; if (plant === 'offset') env.LOOK_WALLS_PLANT = 'terrace:0.10'; else delete env.LOOK_WALLS_PLANT;

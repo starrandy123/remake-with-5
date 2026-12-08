@@ -40,6 +40,8 @@ Live link: https://notesmosaic.com/sim/rIuNu_rCSbaiPLu7. **That link plays versi
 
 Fixed 7 Dec: after a catch, tapping to go again works (a guard re-stamped every frame); keys work with or without a key code.
 
+And the "tap to go again" prompt now shows only once a tap works.
+
 ## Files
 README.md (this) · CREDITS.md and TOOLS.md (every licence; the vendored libraries sit in `game/vendor/` with their LICENSE files) · DESIGN.md · REQUIREMENTS.md (the 28 rows) · `research/` (the reads) · `forma/`, `blender/` (the sources of the meshes) · `proof/prove_final.jsonl` (the final walls log) · PROMPTS.md (cleaned, paste-ready, in order) · PROMPTS_ORIGINAL.md (verbatim) · REPRODUCE.md (the steps and the walls) · RECEIPTS.md (evidence per step) · TOOLS.md (tools and licences). `checkpoints/` and `meter/` are empty: no checkpoint of his was recorded during this build, and the meter was read at the start and the end only.
 
