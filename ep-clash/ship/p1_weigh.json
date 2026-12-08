@@ -1,0 +1,100 @@
+{
+ "wall": "P1 phone weight",
+ "source": "NotesMosaic playtest <playtest id> (merged ship, snapshot_1453, the NotesMosaic server commit); first reading of the original was <playtest id>",
+ "ceiling_mb": 192,
+ "warn_mb": 128,
+ "surface_limit": "4096x4096",
+ "readings_mb": {
+  "chromium": {
+   "upright": 23,
+   "turned": 26,
+   "turned_back_again": [
+    26,
+    26,
+    26
+   ]
+  },
+  "webkit": {
+   "upright": 23,
+   "turned": 26,
+   "turned_back_again": [
+    26,
+    26,
+    26
+   ]
+  }
+ },
+ "max_mb": 26,
+ "grows_when_turned": false,
+ "largest_surface_px_measured_by_touch_walk": {
+  "chromium_portrait": {
+   "canvases": [
+    [
+     780,
+     1688
+    ]
+   ],
+   "shadowMap": [
+    1024,
+    1024
+   ],
+   "dpr": 3,
+   "canvasCss": [
+    390,
+    844
+   ]
+  },
+  "chromium_landscape": {
+   "canvases": [
+    [
+     1688,
+     780
+    ]
+   ],
+   "shadowMap": [
+    1024,
+    1024
+   ],
+   "dpr": 3,
+   "canvasCss": [
+    844,
+    390
+   ]
+  },
+  "webkit_portrait": {
+   "canvases": [
+    [
+     780,
+     1688
+    ]
+   ],
+   "shadowMap": [
+    1024,
+    1024
+   ],
+   "dpr": 3,
+   "canvasCss": [
+    390,
+    844
+   ]
+  },
+  "webkit_landscape": {
+   "canvases": [
+    [
+     1688,
+     780
+    ]
+   ],
+   "shadowMap": [
+    1024,
+    1024
+   ],
+   "dpr": 3,
+   "canvasCss": [
+    844,
+    390
+   ]
+  }
+ },
+ "verdict": "PASS (26 MB max vs 192; flat when turned back and again, so the terrain re-bake grows nothing; no W-GROWS-WHEN-TURNED)"
+}

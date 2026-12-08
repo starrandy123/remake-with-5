@@ -1,0 +1,33 @@
+{
+ "name": "watch_spire",
+ "ok": true,
+ "parts": 8,
+ "tris": 1386,
+ "tris_by_part": {
+  "braces": 424,
+  "dart": 38,
+  "lamp": 224,
+  "lamp_cap": 28,
+  "lamp_glow": 48,
+  "legs": 80,
+  "nest": 404,
+  "thrower": 140
+ },
+ "watertight": true,
+ "ms": 61.8,
+ "nodes": [
+  "braces",
+  "dart",
+  "lamp",
+  "lamp_cap",
+  "lamp_glow",
+  "legs",
+  "nest",
+  "thrower"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/watch_spire.glb forma/assets/watch_spire.forma",
+ "forma_output": "OK [61.80ms] parts=8\n- braces: V=200 F=424 WT=ok NM=0 B=0 g=7 vol=0.113 bbox=[-0.90,-0.90,1.55]..[0.90,0.90,3.25] size=[1.80,1.80,1.70]\n  tags: cap_end(42) cap_start(42) tube(340)\n- dart: V=21 F=38 WT=ok NM=0 B=0 g=0 vol=0.003 bbox=[0.40,-0.07,5.86]..[1.45,0.07,6.00] size=[1.05,0.14,0.14]\n  tags: bottom(18) side(20)\n- lamp: V=108 F=224 WT=ok NM=0 B=0 g=3 vol=0.007 bbox=[-0.12,-0.12,6.05]..[0.12,0.12,6.80] size=[0.25,0.25,0.75]\n  tags: back(12) bottom(36) cap_end(4) front(12) left(12) right(12) side(80) top(44)\n- lamp_cap: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.313 bbox=[-0.80,-0.80,6.75]..[0.80,0.80,7.25] size=[1.60,1.60,0.50]\n  tags: bottom(1) side(8) top(1)\n- lamp_glow: V=26 F=32 WT=ok NM=0 B=0 g=0 vol=0.008 bbox=[-0.10,-0.10,6.10]..[0.10,0.10,6.42] size=[0.20,0.20,0.32]\n  tags: cap(16) profile(16)\n- legs: V=48 F=80 WT=ok NM=0 B=0 g=0 vol=0.644 bbox=[-1.16,-1.14,-0.02]..[1.16,1.14,5.07] size=[2.32,2.29,5.09]\n  tags: cap_end(16) cap_start(16) tube(48)\n- nest: V=192 F=404 WT=ok NM=0 B=0 g=6 vol=0.584 bbox=[-0.95,-0.95,5.00]..[0.95,0.95,6.75] size=[1.90,1.90,1.75]\n  tags: back(2) bottom(2) front(2) left(4) right(4) side(192) top(94) tube(104)\n- thrower: V=72 F=140 WT=ok NM=0 B=0 g=0 vol=0.059 bbox=[-0.15,-0.62,5.14]..[1.15,0.62,6.00] size=[1.30,1.24,0.86]\n  tags: back(16) bottom(18) cap_end(4) cap_start(4) front(16) left(8) right(8) side(12)\ndiff: +braces (vol=0.113); +dart (vol=0.003); +lamp (vol=0.007); +lamp_cap (vol=0.313); +lamp_glow (vol=0.008); +legs (vol=0.644); +nest (vol=0.584); +thrower (vol=0.059)\n"
+}

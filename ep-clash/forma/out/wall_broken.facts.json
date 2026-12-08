@@ -1,0 +1,21 @@
+{
+ "name": "wall_broken",
+ "ok": true,
+ "parts": 2,
+ "tris": 132,
+ "tris_by_part": {
+  "splinters": 24,
+  "stumps": 108
+ },
+ "watertight": true,
+ "ms": 13.11,
+ "nodes": [
+  "splinters",
+  "stumps"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/wall_broken.glb forma/assets/wall_broken.forma",
+ "forma_output": "OK [13.11ms] parts=2\n- splinters: V=14 F=18 WT=ok NM=0 B=0 g=0 vol=0.009 bbox=[-0.51,0.24,0.00]..[0.24,0.46,0.15] size=[0.75,0.22,0.15]\n  tags: cap(12) profile(6)\n- stumps: V=60 F=72 WT=ok NM=0 B=0 g=0 vol=0.016 bbox=[-0.46,-0.07,0.00]..[0.38,0.08,0.55] size=[0.83,0.16,0.55]\n  tags: cap(36) profile(36)\ndiff: +splinters (vol=0.009); +stumps (vol=0.016)\n"
+}

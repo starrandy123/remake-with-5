@@ -1,0 +1,35 @@
+{
+ "name": "stilt_cottage",
+ "ok": true,
+ "parts": 9,
+ "tris": 704,
+ "tris_by_part": {
+  "deck": 28,
+  "ladder": 172,
+  "line": 56,
+  "line_cloth": 24,
+  "roof": 8,
+  "roof_ridge": 12,
+  "stilts": 280,
+  "walls": 76,
+  "walls_shutters": 48
+ },
+ "watertight": true,
+ "ms": 38.78,
+ "nodes": [
+  "deck",
+  "ladder",
+  "line",
+  "line_cloth",
+  "roof",
+  "roof_ridge",
+  "stilts",
+  "walls",
+  "walls_shutters"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/stilt_cottage.glb forma/assets/stilt_cottage.forma",
+ "forma_output": "OK [38.78ms] parts=9\n- deck: V=16 F=28 WT=ok NM=0 B=0 g=0 vol=0.837 bbox=[-1.30,-1.40,0.58]..[1.30,1.10,0.72] size=[2.60,2.50,0.14]\n  tags: back(2) bottom(6) front(8) left(4) right(4) top(4)\n- ladder: V=84 F=172 WT=ok NM=0 B=0 g=2 vol=0.011 bbox=[-0.36,-1.58,-0.02]..[0.36,-1.17,0.72] size=[0.72,0.41,0.73]\n  tags: cap_end(21) cap_start(21) tube(130)\n- line: V=30 F=56 WT=ok NM=0 B=0 g=0 vol=0.014 bbox=[1.04,-1.00,0.00]..[1.55,-0.84,2.00] size=[0.51,0.16,2.00]\n  tags: bottom(6) cap_end(4) side(26) top(6) tube(14)\n- line_cloth: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.001 bbox=[1.20,-0.95,1.30]..[1.50,-0.90,1.70] size=[0.30,0.05,0.40]\n  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)\n- roof: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=3.003 bbox=[-1.30,-1.10,1.90]..[1.30,1.10,2.95] size=[2.60,2.20,1.05]\n  tags: bottom(1) side(3) top(1)\n- roof_ridge: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.043 bbox=[-1.33,-0.08,2.90]..[1.33,0.08,3.00] size=[2.66,0.16,0.10]\n  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)\n- stilts: V=144 F=280 WT=ok NM=0 B=0 g=0 vol=0.138 bbox=[-1.21,-1.01,0.00]..[1.21,1.01,0.60] size=[2.42,2.02,0.60]\n  tags: bottom(36) side(160) top(36) tube(48)\n- walls: V=40 F=76 WT=ok NM=0 B=0 g=0 vol=3.947 bbox=[-1.05,-0.80,0.72]..[1.05,0.80,1.95] size=[2.10,1.60,1.23]\n  tags: back(10) bottom(12) front(20) left(14) right(10) top(10)\n- walls_shutters: V=32 F=48 WT=ok NM=0 B=0 g=0 vol=0.038 bbox=[-1.00,-0.92,1.20]..[1.00,-0.78,1.65] size=[2.00,0.14,0.45]\n  tags: back(8) bottom(8) front(8) left(8) right(8) top(8)\ndiff: +deck (vol=0.837); +ladder (vol=0.011); +line (vol=0.014); +line_cloth (vol=0.001); +roof (vol=3.003); +roof_ridge (vol=0.043); +stilts (vol=0.138); +walls (vol=3.947); +walls_shutters (vol=0.038)\n"
+}

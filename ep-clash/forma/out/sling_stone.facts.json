@@ -1,0 +1,19 @@
+{
+ "name": "sling_stone",
+ "ok": true,
+ "parts": 1,
+ "tris": 60,
+ "tris_by_part": {
+  "stone": 60
+ },
+ "watertight": true,
+ "ms": 11.42,
+ "nodes": [
+  "stone"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/sling_stone.glb forma/assets/sling_stone.forma",
+ "forma_output": "OK [11.42ms] parts=1\n- stone: V=32 F=40 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[-0.06,-0.05,-0.04]..[0.06,0.05,0.04] size=[0.11,0.10,0.09]\n  tags: cap(20) profile(20)\ndiff: +stone (vol=0.000)\n"
+}

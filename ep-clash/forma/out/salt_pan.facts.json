@@ -1,0 +1,25 @@
+{
+ "name": "salt_pan",
+ "ok": true,
+ "parts": 4,
+ "tris": 268,
+ "tris_by_part": {
+  "heaps": 140,
+  "pans": 24,
+  "rake": 40,
+  "rims": 64
+ },
+ "watertight": true,
+ "ms": 17.44,
+ "nodes": [
+  "heaps",
+  "pans",
+  "rake",
+  "rims"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/salt_pan.glb forma/assets/salt_pan.forma",
+ "forma_output": "OK [17.44ms] parts=4\n- heaps: V=80 F=140 WT=ok NM=0 B=0 g=0 vol=0.278 bbox=[-1.15,-1.10,0.10]..[1.25,1.20,0.60] size=[2.40,2.30,0.50]\n  tags: bottom(30) side(80) top(30)\n- pans: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.605 bbox=[-1.30,-1.25,0.04]..[1.30,1.25,0.15] size=[2.60,2.50,0.11]\n  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)\n- rake: V=24 F=40 WT=ok NM=0 B=0 g=0 vol=0.010 bbox=[0.27,-0.38,0.10]..[1.43,1.52,0.57] size=[1.17,1.89,0.47]\n  tags: cap_end(8) cap_start(8) tube(24)\n- rims: V=32 F=48 WT=ok NM=0 B=0 g=2 vol=0.397 bbox=[-1.40,-1.35,0.00]..[1.40,1.35,0.22] size=[2.80,2.70,0.22]\n  tags: bottom(16) hole(8) side(8) top(16)\ndiff: +heaps (vol=0.278); +pans (vol=0.605); +rake (vol=0.010); +rims (vol=0.397)\n"
+}

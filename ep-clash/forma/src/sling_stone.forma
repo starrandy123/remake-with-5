@@ -1,0 +1,2 @@
+# SLING STONE (projectile of the Slinger): a smooth little slate stone, r ~0.05. Parts: stone.
+stone = slate(revolve([(0,-0.045),(0.04,-0.03),(0.055,0.0),(0.04,0.035),(0,0.045)], segs=10))

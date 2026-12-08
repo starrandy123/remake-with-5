@@ -1,0 +1,5 @@
+Can I remake Clash of Clans with less than 5% of my Claude usage?  The raid: Stiltwater Raid
+Reading taken: Mon 07 Dec 2026 12:50 EST (from remake5/ep_clash/PROGRESS.md, "The meter (C7)")
+
+Weekly meter (the usage state file, written by the Claude Code status line):
+  seven_day = 52 %   written 12:49:48

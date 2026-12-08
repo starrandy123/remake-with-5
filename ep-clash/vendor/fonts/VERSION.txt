@@ -1,0 +1,1 @@
+Sofia Sans Extra Condensed (variable woff2, latin), SIL OFL 1.1. File found on disk at UnrealProjects/DrownedCity/reel/engine/fonts/SofiaSansExtraCondensed-normal-700.woff2 (copied, not downloaded). Used by the HUD of the raid game.

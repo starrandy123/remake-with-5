@@ -1,0 +1,1455 @@
+{
+ "_doc": "Forma coordinates (Z up, +x forward, left +y, 1 unit = 1 tile, footprint centred on the origin, base z=0). glTF Y-up equals (x, z, -y) of these. GLB nodes are alphabetical: use `order` (build order) for assembly and the crumble throw. Vertices are baked in world space: re-pivot each part at load.",
+ "models": {
+  "hearth": {
+   "tiles": [
+    4,
+    4
+   ],
+   "order": [
+    "stilts",
+    "deck",
+    "walls",
+    "walls_trim",
+    "walls_glow",
+    "roof",
+    "roof_cloth",
+    "chimney",
+    "chimney_glow",
+    "cupola",
+    "cupola_roof",
+    "cupola_bell",
+    "pennant_mast",
+    "pennant"
+   ],
+   "pivots": {
+    "smoke_emitter": [
+     -1.15,
+     0.45,
+     5.0
+    ],
+    "pennant_mount": [
+     0.9,
+     0,
+     6.15
+    ],
+    "door": [
+     0,
+     -1.3,
+     1.14
+    ],
+    "bell": [
+     0.9,
+     0,
+     4.6
+    ],
+    "chimney_glow_center": [
+     -1.15,
+     0.45,
+     4.95
+    ]
+   },
+   "fx": {
+    "crumble_camera_shake": true
+   },
+   "file": "hearth.glb",
+   "tris": 1426,
+   "bbox_min": [
+    -2.05,
+    -2.25,
+    0.0
+   ],
+   "bbox_max": [
+    2.05,
+    1.95,
+    6.15
+   ],
+   "height_measured": 6.15,
+   "part_tris": {
+    "stilts": 480,
+    "deck": 44,
+    "walls": 76,
+    "walls_trim": 84,
+    "walls_glow": 36,
+    "roof": 8,
+    "roof_cloth": 24,
+    "chimney": 224,
+    "chimney_glow": 48,
+    "cupola": 170,
+    "cupola_roof": 44,
+    "cupola_bell": 100,
+    "pennant_mast": 28,
+    "pennant": 60
+   }
+  },
+  "bolt_post": {
+   "tiles": [
+    3,
+    3
+   ],
+   "order": [
+    "stilts",
+    "deck",
+    "turntable",
+    "bow",
+    "bow_string",
+    "harpoon",
+    "harpoon_head"
+   ],
+   "turret": {
+    "parts": [
+     "turntable",
+     "bow",
+     "bow_string",
+     "harpoon",
+     "harpoon_head"
+    ],
+    "pivot": [
+     0,
+     0,
+     2.06
+    ],
+    "axis": "z",
+    "recoil_parts": [
+     "bow",
+     "bow_string",
+     "harpoon",
+     "harpoon_head"
+    ],
+    "recoil_dir": [
+     -1,
+     0,
+     0
+    ],
+    "recoil": 0.08
+   },
+   "pivots": {
+    "muzzle": [
+     2.7,
+     0,
+     3.0
+    ]
+   },
+   "file": "bolt_post.glb",
+   "tris": 788,
+   "bbox_min": [
+    -1.45,
+    -1.728,
+    0.0
+   ],
+   "bbox_max": [
+    2.7,
+    1.728,
+    3.18
+   ],
+   "height_measured": 3.18,
+   "part_tris": {
+    "stilts": 392,
+    "deck": 44,
+    "turntable": 132,
+    "bow": 146,
+    "bow_string": 32,
+    "harpoon": 28,
+    "harpoon_head": 14
+   }
+  },
+  "watch_spire": {
+   "tiles": [
+    3,
+    3
+   ],
+   "order": [
+    "legs",
+    "braces",
+    "nest",
+    "thrower",
+    "dart",
+    "lamp",
+    "lamp_glow",
+    "lamp_cap"
+   ],
+   "turret": {
+    "parts": [
+     "nest",
+     "thrower",
+     "dart"
+    ],
+    "pivot": [
+     0,
+     0,
+     5.0
+    ],
+    "axis": "z",
+    "recoil_parts": [
+     "thrower",
+     "dart"
+    ],
+    "recoil_dir": [
+     -1,
+     0,
+     0
+    ],
+    "recoil": 0.06
+   },
+   "pivots": {
+    "muzzle": [
+     1.3,
+     0,
+     5.93
+    ],
+    "lamp": [
+     0,
+     0,
+     6.26
+    ],
+    "pennant_mount": [
+     0,
+     0,
+     7.4
+    ]
+   },
+   "file": "watch_spire.glb",
+   "tris": 1386,
+   "bbox_min": [
+    -1.159,
+    -1.145,
+    -0.018
+   ],
+   "bbox_max": [
+    1.45,
+    1.145,
+    7.25
+   ],
+   "height_measured": 7.25,
+   "part_tris": {
+    "legs": 80,
+    "braces": 424,
+    "nest": 404,
+    "thrower": 140,
+    "dart": 38,
+    "lamp": 224,
+    "lamp_glow": 48,
+    "lamp_cap": 28
+   }
+  },
+  "lobber": {
+   "tiles": [
+    3,
+    3
+   ],
+   "order": [
+    "base",
+    "turntable",
+    "turntable_bands",
+    "frame",
+    "arm",
+    "weight",
+    "bucket",
+    "bucket_stone"
+   ],
+   "turret": {
+    "parts": [
+     "turntable",
+     "turntable_bands",
+     "frame",
+     "arm",
+     "weight",
+     "bucket",
+     "bucket_stone"
+    ],
+    "pivot": [
+     0,
+     0,
+     1.16
+    ],
+    "axis": "z"
+   },
+   "arm": {
+    "parts": [
+     "arm",
+     "weight",
+     "bucket",
+     "bucket_stone"
+    ],
+    "pivot": [
+     0,
+     0,
+     3.03
+    ],
+    "axis": "y",
+    "rest_angle_deg": 0,
+    "note": "rest = bucket low (+x), weight high; to fire rotate about +y so the bucket end swings up and over (negative x-forward direction of the glTF z axis: sign to be checked in game)"
+   },
+   "pivots": {
+    "stone_launch": [
+     1.78,
+     0,
+     1.6
+    ]
+   },
+   "file": "lobber.glb",
+   "tris": 1474,
+   "bbox_min": [
+    -1.4,
+    -1.4,
+    0.0
+   ],
+   "bbox_max": [
+    2.2,
+    1.4,
+    3.573
+   ],
+   "height_measured": 3.573,
+   "part_tris": {
+    "base": 200,
+    "turntable": 140,
+    "turntable_bands": 512,
+    "frame": 356,
+    "arm": 20,
+    "weight": 44,
+    "bucket": 130,
+    "bucket_stone": 72
+   }
+  },
+  "smokehouse": {
+   "tiles": [
+    3,
+    3
+   ],
+   "order": [
+    "deck",
+    "walls",
+    "walls_trim",
+    "roof",
+    "chimney",
+    "racks",
+    "racks_fish"
+   ],
+   "pivots": {
+    "smoke_emitter": [
+     0.65,
+     0.25,
+     3.3
+    ]
+   },
+   "file": "smokehouse.glb",
+   "tris": 810,
+   "bbox_min": [
+    -1.5,
+    -1.45,
+    0.0
+   ],
+   "bbox_max": [
+    1.5,
+    1.45,
+    3.3
+   ],
+   "height_measured": 3.3,
+   "part_tris": {
+    "deck": 12,
+    "walls": 60,
+    "walls_trim": 76,
+    "roof": 8,
+    "chimney": 196,
+    "racks": 134,
+    "racks_fish": 324
+   }
+  },
+  "stilt_cottage": {
+   "tiles": [
+    3,
+    3
+   ],
+   "order": [
+    "stilts",
+    "deck",
+    "walls",
+    "walls_shutters",
+    "roof",
+    "roof_ridge",
+    "ladder",
+    "line",
+    "line_cloth"
+   ],
+   "pivots": {
+    "door": [
+     0,
+     -1.0,
+     0.72
+    ]
+   },
+   "file": "stilt_cottage.glb",
+   "tris": 704,
+   "bbox_min": [
+    -1.33,
+    -1.581,
+    -0.015
+   ],
+   "bbox_max": [
+    1.55,
+    1.1,
+    3.0
+   ],
+   "height_measured": 3.0,
+   "part_tris": {
+    "stilts": 280,
+    "deck": 28,
+    "walls": 76,
+    "walls_shutters": 48,
+    "roof": 8,
+    "roof_ridge": 12,
+    "ladder": 172,
+    "line": 56,
+    "line_cloth": 24
+   }
+  },
+  "net_loft": {
+   "tiles": [
+    3,
+    3
+   ],
+   "order": [
+    "posts",
+    "roof",
+    "nets",
+    "floats"
+   ],
+   "pivots": {},
+   "file": "net_loft.glb",
+   "tris": 1440,
+   "bbox_min": [
+    -1.5,
+    -1.3,
+    0.0
+   ],
+   "bbox_max": [
+    1.5,
+    1.3,
+    2.75
+   ],
+   "height_measured": 2.75,
+   "part_tris": {
+    "posts": 216,
+    "roof": 8,
+    "nets": 916,
+    "floats": 300
+   }
+  },
+  "boat_shed": {
+   "tiles": [
+    3,
+    3
+   ],
+   "order": [
+    "slip",
+    "posts",
+    "roof",
+    "boat",
+    "boat_oars"
+   ],
+   "pivots": {
+    "boat_bow": [
+     1.3,
+     0,
+     0.5
+    ]
+   },
+   "file": "boat_shed.glb",
+   "tris": 666,
+   "bbox_min": [
+    -1.5,
+    -1.4,
+    0.0
+   ],
+   "bbox_max": [
+    1.45,
+    1.4,
+    2.42
+   ],
+   "height_measured": 2.42,
+   "part_tris": {
+    "slip": 68,
+    "posts": 216,
+    "roof": 8,
+    "boat": 334,
+    "boat_oars": 40
+   }
+  },
+  "cistern": {
+   "tiles": [
+    2,
+    2
+   ],
+   "order": [
+    "legs",
+    "tank",
+    "bands",
+    "lid",
+    "lid_knob"
+   ],
+   "pivots": {
+    "spigot": [
+     0.9,
+     0,
+     1.2
+    ]
+   },
+   "file": "cistern.glb",
+   "tris": 1344,
+   "bbox_min": [
+    -0.97,
+    -0.97,
+    -0.028
+   ],
+   "bbox_max": [
+    0.97,
+    0.97,
+    3.0
+   ],
+   "height_measured": 3.0,
+   "part_tris": {
+    "legs": 208,
+    "tank": 200,
+    "bands": 768,
+    "lid": 120,
+    "lid_knob": 48
+   }
+  },
+  "salt_pan": {
+   "tiles": [
+    3,
+    3
+   ],
+   "order": [
+    "rims",
+    "pans",
+    "heaps",
+    "rake"
+   ],
+   "pivots": {},
+   "file": "salt_pan.glb",
+   "tris": 268,
+   "bbox_min": [
+    -1.4,
+    -1.35,
+    0.0
+   ],
+   "bbox_max": [
+    1.433,
+    1.519,
+    0.6
+   ],
+   "height_measured": 0.6,
+   "part_tris": {
+    "rims": 64,
+    "pans": 24,
+    "heaps": 140,
+    "rake": 40
+   }
+  },
+  "wall_segment": {
+   "tiles": [
+    1,
+    1
+   ],
+   "order": [
+    "stakes",
+    "stakes_b",
+    "rope"
+   ],
+   "pivots": {
+    "end_a": [
+     -0.5,
+     0,
+     0
+    ],
+    "end_b": [
+     0.5,
+     0,
+     0
+    ]
+   },
+   "file": "wall_segment.glb",
+   "tris": 144,
+   "bbox_min": [
+    -0.5,
+    -0.139,
+    -0.005
+   ],
+   "bbox_max": [
+    0.536,
+    0.092,
+    1.438
+   ],
+   "height_measured": 1.438,
+   "part_tris": {
+    "stakes": 72,
+    "stakes_b": 48,
+    "rope": 24
+   }
+  },
+  "wall_post": {
+   "tiles": [
+    1,
+    1
+   ],
+   "order": [
+    "post",
+    "post_rope",
+    "post_cap"
+   ],
+   "pivots": {
+    "base": [
+     0,
+     0,
+     0
+    ]
+   },
+   "file": "wall_post.glb",
+   "tris": 68,
+   "bbox_min": [
+    -0.17,
+    -0.4,
+    0.0
+   ],
+   "bbox_max": [
+    0.17,
+    0.4,
+    1.66
+   ],
+   "height_measured": 1.66,
+   "part_tris": {
+    "post": 32,
+    "post_rope": 24,
+    "post_cap": 12
+   }
+  },
+  "wall_broken": {
+   "tiles": [
+    1,
+    1
+   ],
+   "order": [
+    "stumps",
+    "splinters"
+   ],
+   "pivots": {
+    "end_a": [
+     -0.5,
+     0,
+     0
+    ],
+    "end_b": [
+     0.5,
+     0,
+     0
+    ]
+   },
+   "file": "wall_broken.glb",
+   "tris": 132,
+   "bbox_min": [
+    -0.511,
+    -0.075,
+    0.0
+   ],
+   "bbox_max": [
+    0.375,
+    0.459,
+    0.55
+   ],
+   "height_measured": 0.55,
+   "part_tris": {
+    "stumps": 108,
+    "splinters": 24
+   }
+  },
+  "rubble_2": {
+   "tiles": [
+    2,
+    2
+   ],
+   "order": [
+    "mound",
+    "planks",
+    "stone",
+    "slab"
+   ],
+   "pivots": {},
+   "file": "rubble_2.glb",
+   "tris": 294,
+   "bbox_min": [
+    -0.835,
+    -0.733,
+    0.0
+   ],
+   "bbox_max": [
+    0.799,
+    0.719,
+    0.56
+   ],
+   "height_measured": 0.56,
+   "part_tris": {
+    "mound": 54,
+    "planks": 140,
+    "stone": 88,
+    "slab": 12
+   }
+  },
+  "rubble_3": {
+   "tiles": [
+    3,
+    3
+   ],
+   "order": [
+    "mound",
+    "planks",
+    "stone",
+    "slab"
+   ],
+   "pivots": {},
+   "file": "rubble_3.glb",
+   "tris": 482,
+   "bbox_min": [
+    -1.277,
+    -1.122,
+    -0.037
+   ],
+   "bbox_max": [
+    1.222,
+    1.1,
+    0.664
+   ],
+   "height_measured": 0.664,
+   "part_tris": {
+    "mound": 54,
+    "planks": 224,
+    "stone": 148,
+    "slab": 56
+   }
+  },
+  "rubble_4": {
+   "tiles": [
+    4,
+    4
+   ],
+   "order": [
+    "mound",
+    "planks",
+    "stone",
+    "slab"
+   ],
+   "pivots": {},
+   "file": "rubble_4.glb",
+   "tris": 496,
+   "bbox_min": [
+    -1.756,
+    -1.953,
+    -0.121
+   ],
+   "bbox_max": [
+    1.644,
+    1.48,
+    0.874
+   ],
+   "height_measured": 0.874,
+   "part_tris": {
+    "mound": 54,
+    "planks": 172,
+    "stone": 222,
+    "slab": 48
+   }
+  },
+  "brute": {
+   "kind": "raider",
+   "height": 0.8,
+   "order": [
+    "leg_l",
+    "leg_r",
+    "body",
+    "sash",
+    "sash_tail",
+    "head",
+    "head_eyes",
+    "arm_l",
+    "arm_r",
+    "prop",
+    "prop_band"
+   ],
+   "rigid": {
+    "body": [
+     "body",
+     "sash",
+     "sash_tail"
+    ],
+    "head": [
+     "head",
+     "head_eyes"
+    ],
+    "arm_l": [
+     "arm_l"
+    ],
+    "arm_r": [
+     "arm_r"
+    ],
+    "leg_l": [
+     "leg_l"
+    ],
+    "leg_r": [
+     "leg_r"
+    ],
+    "prop": [
+     "prop",
+     "prop_band"
+    ]
+   },
+   "pivots": {
+    "hip_l": [
+     0,
+     0.1,
+     0.3
+    ],
+    "hip_r": [
+     0,
+     -0.1,
+     0.3
+    ],
+    "shoulder_l": [
+     0,
+     0.23,
+     0.55
+    ],
+    "shoulder_r": [
+     0,
+     -0.23,
+     0.55
+    ],
+    "neck": [
+     0.01,
+     0,
+     0.65
+    ],
+    "prop_grip": [
+     0.2,
+     -0.16,
+     0.5
+    ],
+    "hit_center": [
+     0,
+     0,
+     0.45
+    ]
+   },
+   "file": "brute.glb",
+   "tris": 500,
+   "bbox_min": [
+    -0.17,
+    -0.31,
+    0.012
+   ],
+   "bbox_max": [
+    0.548,
+    0.272,
+    1.278
+   ],
+   "height_measured": 1.278,
+   "part_tris": {
+    "leg_l": 20,
+    "leg_r": 20,
+    "body": 72,
+    "sash": 80,
+    "sash_tail": 12,
+    "head": 72,
+    "head_eyes": 24,
+    "arm_l": 20,
+    "arm_r": 20,
+    "prop": 72,
+    "prop_band": 88
+   }
+  },
+  "slinger": {
+   "kind": "raider",
+   "height": 0.75,
+   "order": [
+    "leg_l",
+    "leg_r",
+    "body",
+    "sash",
+    "sash_tail",
+    "head",
+    "head_eyes",
+    "head_scarf",
+    "arm_l",
+    "arm_r",
+    "prop",
+    "prop_stone"
+   ],
+   "rigid": {
+    "body": [
+     "body",
+     "sash",
+     "sash_tail"
+    ],
+    "head": [
+     "head",
+     "head_eyes",
+     "head_scarf"
+    ],
+    "arm_l": [
+     "arm_l"
+    ],
+    "arm_r": [
+     "arm_r"
+    ],
+    "leg_l": [
+     "leg_l"
+    ],
+    "leg_r": [
+     "leg_r"
+    ],
+    "prop": [
+     "prop",
+     "prop_stone"
+    ]
+   },
+   "pivots": {
+    "hip_l": [
+     0,
+     0.07,
+     0.31
+    ],
+    "hip_r": [
+     0,
+     -0.07,
+     0.31
+    ],
+    "shoulder_l": [
+     0,
+     0.13,
+     0.57
+    ],
+    "shoulder_r": [
+     0,
+     -0.13,
+     0.57
+    ],
+    "neck": [
+     0,
+     0,
+     0.65
+    ],
+    "prop_spin_center": [
+     0,
+     0,
+     0.98
+    ],
+    "prop_spin_axis": "z",
+    "release_point": [
+     0.24,
+     0,
+     0.98
+    ],
+    "hit_center": [
+     0,
+     0,
+     0.42
+    ]
+   },
+   "file": "slinger.glb",
+   "tris": 598,
+   "bbox_min": [
+    -0.26,
+    -0.247,
+    0.016
+   ],
+   "bbox_max": [
+    0.29,
+    0.247,
+    1.025
+   ],
+   "height_measured": 1.025,
+   "part_tris": {
+    "leg_l": 20,
+    "leg_r": 20,
+    "body": 60,
+    "sash": 64,
+    "sash_tail": 12,
+    "head": 72,
+    "head_eyes": 24,
+    "head_scarf": 102,
+    "arm_l": 20,
+    "arm_r": 20,
+    "prop": 136,
+    "prop_stone": 48
+   }
+  },
+  "bulwark": {
+   "kind": "raider",
+   "height": 1.3,
+   "order": [
+    "leg_l",
+    "leg_r",
+    "body",
+    "sash",
+    "sash_tail",
+    "head",
+    "head_glass",
+    "head_rivets",
+    "arm_l",
+    "arm_r",
+    "prop",
+    "shield",
+    "shield_bands",
+    "shield_nails"
+   ],
+   "rigid": {
+    "body": [
+     "body",
+     "sash",
+     "sash_tail"
+    ],
+    "head": [
+     "head",
+     "head_glass",
+     "head_rivets"
+    ],
+    "arm_l": [
+     "arm_l"
+    ],
+    "arm_r": [
+     "arm_r"
+    ],
+    "leg_l": [
+     "leg_l"
+    ],
+    "leg_r": [
+     "leg_r"
+    ],
+    "prop": [
+     "prop"
+    ],
+    "shield": [
+     "shield",
+     "shield_bands",
+     "shield_nails"
+    ]
+   },
+   "pivots": {
+    "hip_l": [
+     0,
+     0.14,
+     0.52
+    ],
+    "hip_r": [
+     0,
+     -0.14,
+     0.52
+    ],
+    "shoulder_l": [
+     0,
+     0.3,
+     0.9
+    ],
+    "shoulder_r": [
+     0,
+     -0.3,
+     0.9
+    ],
+    "neck": [
+     0,
+     0,
+     0.97
+    ],
+    "shield": [
+     0.37,
+     0,
+     0.5
+    ],
+    "hit_center": [
+     0,
+     0,
+     0.7
+    ]
+   },
+   "file": "bulwark.glb",
+   "tris": 600,
+   "bbox_min": [
+    -0.32,
+    -0.414,
+    0.013
+   ],
+   "bbox_max": [
+    0.44,
+    0.414,
+    1.34
+   ],
+   "height_measured": 1.34,
+   "part_tris": {
+    "leg_l": 20,
+    "leg_r": 20,
+    "body": 72,
+    "sash": 64,
+    "sash_tail": 12,
+    "head": 112,
+    "head_glass": 44,
+    "head_rivets": 60,
+    "arm_l": 20,
+    "arm_r": 20,
+    "prop": 52,
+    "shield": 32,
+    "shield_bands": 24,
+    "shield_nails": 48
+   }
+  },
+  "breacher": {
+   "kind": "raider",
+   "height": 0.6,
+   "order": [
+    "leg_l",
+    "leg_r",
+    "body",
+    "sash",
+    "sash_tail",
+    "head",
+    "head_wrap",
+    "arm_l",
+    "arm_r",
+    "prop",
+    "keg",
+    "keg_bands",
+    "keg_fuse",
+    "keg_spark"
+   ],
+   "rigid": {
+    "body": [
+     "body",
+     "sash",
+     "sash_tail"
+    ],
+    "head": [
+     "head",
+     "head_wrap"
+    ],
+    "arm_l": [
+     "arm_l"
+    ],
+    "arm_r": [
+     "arm_r"
+    ],
+    "leg_l": [
+     "leg_l"
+    ],
+    "leg_r": [
+     "leg_r"
+    ],
+    "prop": [
+     "prop"
+    ],
+    "keg": [
+     "keg",
+     "keg_bands",
+     "keg_fuse",
+     "keg_spark"
+    ]
+   },
+   "pivots": {
+    "hip_l": [
+     0,
+     0.06,
+     0.2
+    ],
+    "hip_r": [
+     0,
+     -0.06,
+     0.2
+    ],
+    "shoulder_l": [
+     0,
+     0.12,
+     0.38
+    ],
+    "shoulder_r": [
+     0,
+     -0.12,
+     0.38
+    ],
+    "neck": [
+     0,
+     0,
+     0.44
+    ],
+    "keg_center": [
+     0.4,
+     0,
+     0.25
+    ],
+    "keg_roll_axis": "y",
+    "fuse_tip": [
+     0.35,
+     0,
+     0.63
+    ],
+    "hit_center": [
+     0,
+     0,
+     0.3
+    ]
+   },
+   "file": "breacher.glb",
+   "tris": 586,
+   "bbox_min": [
+    -0.14,
+    -0.15,
+    0.006
+   ],
+   "bbox_max": [
+    0.65,
+    0.201,
+    0.66
+   ],
+   "height_measured": 0.66,
+   "part_tris": {
+    "leg_l": 20,
+    "leg_r": 20,
+    "body": 72,
+    "sash": 64,
+    "sash_tail": 12,
+    "head": 72,
+    "head_wrap": 72,
+    "arm_l": 20,
+    "arm_r": 20,
+    "prop": 12,
+    "keg": 84,
+    "keg_bands": 88,
+    "keg_fuse": 20,
+    "keg_spark": 10
+   }
+  },
+  "harpoon": {
+   "kind": "projectile",
+   "order": [
+    "shaft",
+    "head",
+    "fletch"
+   ],
+   "pivots": {
+    "tip": [
+     0.57,
+     0,
+     0
+    ],
+    "tail": [
+     -0.45,
+     0,
+     0
+    ]
+   },
+   "file": "harpoon.glb",
+   "tris": 118,
+   "bbox_min": [
+    -0.45,
+    -0.1,
+    -0.075
+   ],
+   "bbox_max": [
+    0.57,
+    0.1,
+    0.075
+   ],
+   "height_measured": 0.075,
+   "part_tris": {
+    "shaft": 28,
+    "head": 46,
+    "fletch": 44
+   }
+  },
+  "dart": {
+   "kind": "projectile",
+   "order": [
+    "shaft",
+    "tip",
+    "glow"
+   ],
+   "pivots": {
+    "tip": [
+     0.32,
+     0,
+     0
+    ],
+    "tail": [
+     -0.32,
+     0,
+     0
+    ]
+   },
+   "file": "dart.glb",
+   "tris": 56,
+   "bbox_min": [
+    -0.32,
+    -0.07,
+    -0.07
+   ],
+   "bbox_max": [
+    0.32,
+    0.07,
+    0.07
+   ],
+   "height_measured": 0.07,
+   "part_tris": {
+    "shaft": 28,
+    "tip": 14,
+    "glow": 14
+   }
+  },
+  "stone_pot": {
+   "kind": "projectile",
+   "order": [
+    "pot",
+    "band"
+   ],
+   "pivots": {
+    "center": [
+     0,
+     0,
+     0
+    ]
+   },
+   "file": "stone_pot.glb",
+   "tris": 252,
+   "bbox_min": [
+    -0.19,
+    -0.185,
+    -0.16
+   ],
+   "bbox_max": [
+    0.19,
+    0.185,
+    0.19
+   ],
+   "height_measured": 0.19,
+   "part_tris": {
+    "pot": 168,
+    "band": 84
+   }
+  },
+  "sling_stone": {
+   "kind": "projectile",
+   "order": [
+    "stone"
+   ],
+   "pivots": {
+    "center": [
+     0,
+     0,
+     0
+    ]
+   },
+   "file": "sling_stone.glb",
+   "tris": 60,
+   "bbox_min": [
+    -0.055,
+    -0.052,
+    -0.045
+   ],
+   "bbox_max": [
+    0.055,
+    0.052,
+    0.045
+   ],
+   "height_measured": 0.045,
+   "part_tris": {
+    "stone": 60
+   }
+  },
+  "rowboat": {
+   "kind": "prop",
+   "order": [
+    "hull",
+    "thwarts",
+    "oars"
+   ],
+   "pivots": {
+    "bow": [
+     1.0,
+     0,
+     0.3
+    ]
+   },
+   "file": "rowboat.glb",
+   "tris": 422,
+   "bbox_min": [
+    -1.0,
+    -1.01,
+    -0.0
+   ],
+   "bbox_max": [
+    1.0,
+    1.01,
+    0.6
+   ],
+   "height_measured": 0.6,
+   "part_tris": {
+    "hull": 334,
+    "thwarts": 48,
+    "oars": 40
+   }
+  },
+  "crate": {
+   "kind": "prop",
+   "order": [
+    "crate",
+    "crate_bands"
+   ],
+   "pivots": {},
+   "file": "crate.glb",
+   "tris": 58,
+   "bbox_min": [
+    -0.27,
+    -0.24,
+    -0.01
+   ],
+   "bbox_max": [
+    0.27,
+    0.24,
+    0.41
+   ],
+   "height_measured": 0.41,
+   "part_tris": {
+    "crate": 12,
+    "crate_bands": 46
+   }
+  },
+  "lantern": {
+   "kind": "prop",
+   "order": [
+    "frame",
+    "glass",
+    "cap"
+   ],
+   "pivots": {
+    "light": [
+     0,
+     0,
+     0.2
+    ]
+   },
+   "file": "lantern.glb",
+   "tris": 244,
+   "bbox_min": [
+    -0.15,
+    -0.15,
+    0.0
+   ],
+   "bbox_max": [
+    0.15,
+    0.15,
+    0.46
+   ],
+   "height_measured": 0.46,
+   "part_tris": {
+    "frame": 168,
+    "glass": 48,
+    "cap": 28
+   }
+  }
+ }
+}

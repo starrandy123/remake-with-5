@@ -1,0 +1,302 @@
+{
+ "dist": "game/dist",
+ "when": "2026-12-07T20:20:22.969Z",
+ "verdict": "GREEN",
+ "failed": [],
+ "results": [
+  {
+   "engine": "chromium",
+   "id": "H1_my_harbour_opens",
+   "predicted": "mode 'build', #hud.build, bar shown, razed hidden, sim not ticking",
+   "observed": {
+    "mode": "build",
+    "hudBuild": true,
+    "barShown": true,
+    "razedShown": false,
+    "tick": [
+     0,
+     0
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "id": "H2_hold_lifts_drag_slides_release_drops",
+   "predicted": "lifted > 0.3 while held, salt pan x 30 -> 28, layout moved, spent 0",
+   "observed": {
+    "held": {
+     "drag": true,
+     "lift": 0.7
+    },
+    "saltX": [
+     30,
+     28
+    ],
+    "layoutSalt": 28,
+    "spent": 0
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "id": "H3_refused_drop_springs_back",
+   "predicted": "cottage stays on its own tile (6,12), refusals +1, reason 'overlap'",
+   "observed": {
+    "cottage": [
+     [
+      6,
+      12
+     ],
+     [
+      6,
+      12
+     ]
+    ],
+    "refusals": [
+     0,
+     1
+    ],
+    "reason": "overlap"
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "id": "H5_pinch_zooms",
+   "predicted": "zoom drops >= 0.05, no building moved",
+   "observed": {
+    "zoom": [
+     1,
+     0.4
+    ],
+    "saltX": 28
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "id": "H4_quick_drag_pans",
+   "predicted": "camera moves > 0.3, no lift, nothing moved",
+   "observed": {
+    "moved": 6.265,
+    "drag": false,
+    "saltX": 28
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "id": "H6_save_harbour",
+   "predicted": "the store holds the owner row with the moved salt pan",
+   "observed": {
+    "owner": "local",
+    "hash": "557fec5010e246e8",
+    "n": 16,
+    "salt": 28
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "id": "H7_raid_it_lands_a_squad",
+   "predicted": "mode 'raid', salt pan at x 28 in the raid village, a deploy landed and recorded",
+   "observed": {
+    "mode": "raid",
+    "saltX": 28,
+    "spent": 3,
+    "rec": 1
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "id": "H8_raid_row_written_and_replays_in_node",
+   "predicted": "one raid row; its result hash = the game's; replaying it in Node gives the same hash and stars",
+   "observed": {
+    "rows": 1,
+    "game": {
+     "h": "f316a1100675bafc",
+     "s": 0
+    },
+    "node": {
+     "h": "f316a1100675bafc",
+     "s": 0
+    }
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "id": "H9_watch_replays_the_same_ending",
+   "predicted": "the WATCH runs the stored list on the same layout and ends on the same hash",
+   "observed": {
+    "watch": {
+     "replay": true,
+     "over": true,
+     "hash": "f316a1100675bafc",
+     "mode": "raid",
+     "salt": 28
+    },
+    "expect": "f316a1100675bafc"
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "id": "no_page_errors",
+   "predicted": "0 uncaught",
+   "observed": {
+    "errs": []
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "id": "H1_my_harbour_opens",
+   "predicted": "mode 'build', #hud.build, bar shown, razed hidden, sim not ticking",
+   "observed": {
+    "mode": "build",
+    "hudBuild": true,
+    "barShown": true,
+    "razedShown": false,
+    "tick": [
+     0,
+     0
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "id": "H2_hold_lifts_drag_slides_release_drops",
+   "predicted": "lifted > 0.3 while held, salt pan x 30 -> 28, layout moved, spent 0",
+   "observed": {
+    "held": {
+     "drag": true,
+     "lift": 0.7
+    },
+    "saltX": [
+     30,
+     28
+    ],
+    "layoutSalt": 28,
+    "spent": 0
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "id": "H3_refused_drop_springs_back",
+   "predicted": "cottage stays on its own tile (6,12), refusals +1, reason 'overlap'",
+   "observed": {
+    "cottage": [
+     [
+      6,
+      12
+     ],
+     [
+      6,
+      12
+     ]
+    ],
+    "refusals": [
+     0,
+     1
+    ],
+    "reason": "overlap"
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "id": "H5_pinch_zooms",
+   "predicted": "zoom drops >= 0.05, no building moved",
+   "observed": {
+    "zoom": [
+     1,
+     0.4
+    ],
+    "saltX": 28
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "id": "H4_quick_drag_pans",
+   "predicted": "camera moves > 0.3, no lift, nothing moved",
+   "observed": {
+    "moved": 6.265,
+    "drag": false,
+    "saltX": 28
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "id": "H6_save_harbour",
+   "predicted": "the store holds the owner row with the moved salt pan",
+   "observed": {
+    "owner": "local",
+    "hash": "557fec5010e246e8",
+    "n": 16,
+    "salt": 28
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "id": "H7_raid_it_lands_a_squad",
+   "predicted": "mode 'raid', salt pan at x 28 in the raid village, a deploy landed and recorded",
+   "observed": {
+    "mode": "raid",
+    "saltX": 28,
+    "spent": 3,
+    "rec": 1
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "id": "H8_raid_row_written_and_replays_in_node",
+   "predicted": "one raid row; its result hash = the game's; replaying it in Node gives the same hash and stars",
+   "observed": {
+    "rows": 1,
+    "game": {
+     "h": "128d0bf0114069dc",
+     "s": 0
+    },
+    "node": {
+     "h": "128d0bf0114069dc",
+     "s": 0
+    }
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "id": "H9_watch_replays_the_same_ending",
+   "predicted": "the WATCH runs the stored list on the same layout and ends on the same hash",
+   "observed": {
+    "watch": {
+     "replay": true,
+     "over": true,
+     "hash": "128d0bf0114069dc",
+     "mode": "raid",
+     "salt": 28
+    },
+    "expect": "128d0bf0114069dc"
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "id": "no_page_errors",
+   "predicted": "0 uncaught",
+   "observed": {
+    "errs": []
+   },
+   "pass": true
+  }
+ ]
+}

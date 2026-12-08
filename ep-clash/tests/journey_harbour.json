@@ -1,0 +1,264 @@
+{
+  "name": "ep_clash_harbour",
+  "root": "../game/dist",
+  "entry": "index.html",
+  "ready": {
+    "read": "window.__ready === true"
+  },
+  "settleMs": 1500,
+  "stateRead": "[document.getElementById('hud').className, document.getElementById('results').className, document.getElementById('raidsPanel').className, document.getElementById('hbToast').className, document.getElementById('hbToast').textContent]",
+  "screens": {
+    "opening": {
+      "selector": "#harbourBtn"
+    },
+    "build": {
+      "selector": "#hbBack"
+    },
+    "result": {
+      "selector": "#results",
+      "text": "raid again"
+    },
+    "raiding": {
+      "selector": "#tray .tag",
+      "not": [
+        "result",
+        "build",
+        "watching"
+      ]
+    },
+    "watching": {
+      "selector": "#watchBar .ttl"
+    }
+  },
+  "start": [
+    {
+      "wait": 400
+    }
+  ],
+  "again": {
+    "playing": "opening",
+    "steps": [
+      {
+        "tap": "#hbBack"
+      }
+    ]
+  },
+  "ends": [
+    {
+      "name": "harbour-view",
+      "screen": "build",
+      "reach": [
+        {
+          "tap": "#harbourBtn"
+        },
+        {
+          "until": "build",
+          "timeoutS": 10
+        }
+      ],
+      "again": {
+        "playing": "opening",
+        "steps": [
+          {
+            "tap": "#hbBack"
+          }
+        ]
+      }
+    },
+    {
+      "name": "raid-my-harbour-then-back-to-harbour",
+      "screen": "result",
+      "reach": [
+        {
+          "tap": "#harbourBtn",
+          "optional": true
+        },
+        {
+          "until": "build",
+          "timeoutS": 10
+        },
+        {
+          "tap": "#hbSave"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "tap": "#hbRaid"
+        },
+        {
+          "until": "raiding",
+          "timeoutS": 10
+        },
+        {
+          "wait": 400
+        },
+        {
+          "tapRead": "((q,p)=>({x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight}))(__game.rig.cam, new __game.rig.cam.position.constructor(3.5,0.1,19.5).project(__game.rig.cam))"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "tap": "#retreat"
+        },
+        {
+          "until": "result",
+          "timeoutS": 20
+        }
+      ],
+      "again": {
+        "playing": "build",
+        "steps": [
+          {
+            "wait": 700
+          },
+          {
+            "tap": "#resMine"
+          }
+        ]
+      }
+    },
+    {
+      "name": "raid-my-harbour-then-raid-again",
+      "screen": "result",
+      "reach": [
+        {
+          "tap": "#harbourBtn",
+          "optional": true
+        },
+        {
+          "wait": 500
+        },
+        {
+          "tap": "#hbSave",
+          "optional": true
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "tap": "#hbRaid",
+          "optional": true
+        },
+        {
+          "wait": 800
+        },
+        {
+          "wait": 400
+        },
+        {
+          "tapRead": "((q,p)=>({x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight}))(__game.rig.cam, new __game.rig.cam.position.constructor(3.5,0.1,19.5).project(__game.rig.cam))"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "tap": "#retreat"
+        },
+        {
+          "until": "result",
+          "timeoutS": 20
+        }
+      ],
+      "again": {
+        "playing": "raiding",
+        "steps": [
+          {
+            "wait": 700
+          },
+          {
+            "tap": "#again"
+          }
+        ]
+      }
+    },
+    {
+      "name": "watch-a-raid",
+      "screen": "watching",
+      "reach": [
+        {
+          "tap": "#harbourBtn",
+          "optional": true
+        },
+        {
+          "until": "build",
+          "timeoutS": 10
+        },
+        {
+          "tap": "#hbSave"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "tap": "#hbRaid"
+        },
+        {
+          "until": "raiding",
+          "timeoutS": 10
+        },
+        {
+          "wait": 400
+        },
+        {
+          "tapRead": "((q,p)=>({x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight}))(__game.rig.cam, new __game.rig.cam.position.constructor(3.5,0.1,19.5).project(__game.rig.cam))"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "tap": "#retreat"
+        },
+        {
+          "until": "result",
+          "timeoutS": 20
+        },
+        {
+          "wait": 700
+        },
+        {
+          "tap": "#resMine"
+        },
+        {
+          "until": "build",
+          "timeoutS": 10
+        },
+        {
+          "wait": 800
+        },
+        {
+          "tap": "#raidsPanel .watch"
+        },
+        {
+          "until": "watching",
+          "timeoutS": 10
+        }
+      ],
+      "again": {
+        "playing": "build",
+        "steps": [
+          {
+            "wait": 500
+          },
+          {
+            "tap": "#wbClose"
+          }
+        ]
+      }
+    }
+  ],
+  "buttons": {
+    "spotEnds": [
+      "harbour-view",
+      "raid-my-harbour-then-back-to-harbour",
+      "watch-a-raid"
+    ],
+    "exempt": [
+      {
+        "text": "^x1$",
+        "reason": "x1 is the speed already selected when the list opens (x2 is audited and changes it); a press on the selected speed is a no-op by design"
+      }
+    ]
+  }
+}

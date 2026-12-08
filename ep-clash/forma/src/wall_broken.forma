@@ -1,0 +1,3 @@
+# PALISADE wall_broken: after a keg blast: 3 splintered short stumps and one stake lying down. Parts: stumps, splinters.
+stumps = weathered_wood(revolve([(0,0),(0.075,0),(0.075,0.3),(0.03,0.4),(0,0.34)], segs=6) | move(-0.38,0,0) | add(revolve([(0,0),(0.075,0),(0.075,0.18),(0.02,0.27),(0,0.2)], segs=6) | move(-0.05,0.02,0)) | add(revolve([(0,0),(0.075,0),(0.075,0.45),(0.025,0.55),(0,0.46)], segs=6) | move(0.3,-0.01,0)))
+splinters = driftwood(revolve([(0,0),(0.075,0),(0.075,0.55),(0,0.75)], segs=6) | rot(0,90,10) | move(-0.5,0.3,0.075))

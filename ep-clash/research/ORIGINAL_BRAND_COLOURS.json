@@ -1,0 +1,67 @@
+{
+ "video": "https://www.youtube.com/watch?v=u2y7VRsVi88",
+ "note": "Sampled for the clean-room palette check ONLY (our game must not use these hues for its own art; A1 compares against this list). Compressed 720p footage, so values are approximate (+-8 per channel).",
+ "samples": [
+  {
+   "name": "grass_open",
+   "hex": "#B3A45C",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (300,300) of the 1111x592 element screenshot, 5x5 mean"
+  },
+  {
+   "name": "grass_far",
+   "hex": "#AC9E5B",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (800,120) of the 1111x592 element screenshot, 5x5 mean"
+  },
+  {
+   "name": "wall_gold_yellow",
+   "hex": "#EAC86E",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (428,238) of the 1111x592 element screenshot, 5x5 mean"
+  },
+  {
+   "name": "town_hall_roof",
+   "hex": "#EFAE38",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (545,215) of the 1111x592 element screenshot, 5x5 mean"
+  },
+  {
+   "name": "storage_blue_stone",
+   "hex": "#354451",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (497,285) of the 1111x592 element screenshot, 5x5 mean"
+  },
+  {
+   "name": "hud_gold_coin",
+   "hex": "#F1D747",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (24,90) of the 1111x592 element screenshot, 5x5 mean"
+  },
+  {
+   "name": "hud_purple_resource_coin",
+   "hex": "#E975D9",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (24,122) of the 1111x592 element screenshot, 5x5 mean"
+  },
+  {
+   "name": "troop_purple_archer_hair",
+   "hex": "#EA58C6",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (492,468) of the 1111x592 element screenshot, 5x5 mean"
+  },
+  {
+   "name": "wall_stone_grey",
+   "hex": "#717264",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (574,358) of the 1111x592 element screenshot, 3x3 mean"
+  },
+  {
+   "name": "wall_stone_lit_top",
+   "hex": "#9C9683",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (500,372) of the 1111x592 element screenshot, 3x3 mean"
+  },
+  {
+   "name": "wall_stone_grey_2",
+   "hex": "#79786B",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (455,195) of the 1111x592 element screenshot, 3x3 mean"
+  },
+  {
+   "name": "wall_gold_yellow_lit",
+   "hex": "#DCC279",
+   "source": "yt1 (u2y7VRsVi88) 30.0 s frame, pixel (414,236) of the 1111x592 element screenshot, 3x3 mean"
+  }
+ ],
+ "NOT_SAMPLED": "HUD green button reads as a bright lime gradient (sampled mid-gradient unreliable); roofs other than the Town Hall (orange shingle #EFAE38) not isolated; sample again from yt1 30.0 s if A1 needs them."
+}

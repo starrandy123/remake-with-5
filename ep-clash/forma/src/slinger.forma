@@ -1,0 +1,14 @@
+# SLINGER (raider): 0.75 tile tall, lean, a teal headscarf trailing, a sling cord whirling in a circle over the head, a stone in the pouch. Faces +x, left = +y.
+# Rigid parts: body, head, arm_l, arm_r, leg_l, leg_r, prop (the cord circle; prop_stone = the stone in the pouch). Extras: head_scarf, head_eyes -> head; sash, sash_tail -> body.
+body = driftwood(revolve([(0,0.27),(0.085,0.28),(0.12,0.46),(0.09,0.6),(0,0.63)], segs=10) | scale(0.8,1.15,1))
+sash = ochre(revolve([(0.065,0.31),(0.10,0.31),(0.118,0.38),(0.085,0.38)], segs=8) | scale(0.8,1.15,1))
+sash_tail = rust(bx(-0.13,-0.03,0.07,0.13,0.1,0.18))
+head = dry_sand(revolve([(0,0.63),(0.065,0.645),(0.095,0.71),(0.07,0.78),(0,0.8)], segs=12))
+head_scarf = verdigris(revolve([(0,0.775),(0.078,0.745),(0.1,0.7),(0.103,0.755),(0,0.83)], segs=12) | add(bx(-0.26,-0.06,-0.015,0.015,0.7,0.76)))
+head_eyes = tar(bx(0.09,0.115,0.03,0.055,0.7,0.72) | add(bx(0.09,0.115,-0.055,-0.03,0.7,0.72)))
+arm_r = kelp(limb(0.0,-0.13,0.57,0.02,-0.11,0.86,0.05,0.038))
+arm_l = kelp(limb(0.0,0.13,0.57,-0.12,0.15,0.4,0.05,0.038))
+leg_l = slate(limb(0.0,0.07,0.31,0.02,0.07,0.02,0.05,0.06))
+leg_r = slate(limb(0.0,-0.07,0.31,0.02,-0.07,0.02,0.05,0.06))
+prop = bone(tube([(0.24*cos(i*pi/4.5),0.24*sin(i*pi/4.5),0.98) for i in range(8)], r=0.012, segs=6) | add(tube([(0.02,-0.11,0.86),(0.0,-0.24,0.98)], r=0.012, segs=6)))
+prop_stone = slate(revolve([(0,0.0),(0.045,0.01),(0.05,0.05),(0.03,0.085),(0,0.095)], segs=8) | move(0.24,0,0.93))

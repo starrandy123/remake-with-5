@@ -1,0 +1,10 @@
+<!doctype html><canvas id="c" width="400" height="300"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { InstancedMesh2 } from '@three.ez/instanced-mesh';
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c') }); const s = new THREE.Scene(); const c = new THREE.PerspectiveCamera(40, 4/3, 0.1, 100); c.position.set(0, 6, 10); c.lookAt(0, 0, 0);
+s.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2));
+const m = new InstancedMesh2(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshLambertMaterial({ flatShading: true }), { capacity: 1000 });
+m.addInstances(500, (o, i) => { o.position.set((i % 25) * 0.5 - 6, 0, Math.floor(i / 25) * 0.5 - 4); o.color = new THREE.Color().setHSL(i / 500, 0.6, 0.5); });
+s.add(m); r.render(s, c); window.__spike = { calls: r.info.render.calls, tris: r.info.render.triangles, n: m.instancesCount };
+</script>

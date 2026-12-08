@@ -1,0 +1,61 @@
+{
+ "name": "opening",
+ "note": "The first seconds: three brutes land on the west flats ~1 s in, then a bulwark, then more; the west Bolt Post turns and fires on them.",
+ "seed": 1,
+ "deploys": [
+  {
+   "t": 20,
+   "type": "brute",
+   "x": 3.5,
+   "z": 17.5
+  },
+  {
+   "t": 60,
+   "type": "bulwark",
+   "x": 3.5,
+   "z": 21.5
+  },
+  {
+   "t": 80,
+   "type": "brute",
+   "x": 3.5,
+   "z": 20.0
+  },
+  {
+   "t": 100,
+   "type": "slinger",
+   "x": 3.5,
+   "z": 18.0
+  },
+  {
+   "t": 120,
+   "type": "bulwark",
+   "x": 3.5,
+   "z": 22.0
+  },
+  {
+   "t": 140,
+   "type": "brute",
+   "x": 3.5,
+   "z": 16.5
+  },
+  {
+   "t": 160,
+   "type": "slinger",
+   "x": 3.5,
+   "z": 21.0
+  },
+  {
+   "t": 200,
+   "type": "brute",
+   "x": 3.5,
+   "z": 19.0
+  },
+  {
+   "t": 240,
+   "type": "slinger",
+   "x": 3.5,
+   "z": 17.0
+  }
+ ]
+}

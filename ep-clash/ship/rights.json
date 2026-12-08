@@ -1,0 +1,13 @@
+{
+ "schema": "mosa.rights.v1",
+ "searched": "Searched the files (our own source, CREDITS.md, vendor/*/LICENSE, vendor/fonts/OFL) and the web on 7 Dec 2026 for the title: web searches for \"Stiltwater Raid\" game and \"Stiltwater\" video game trademark found no game, product or trademark of that name (nearest hits were unrelated: Raid! on Steam https://store.steampowered.com/app/1395180/Raid , Raid on itch.io https://cowboydev.itch.io/raid , Base Raid on Steam). A USPTO search by the person is still advised before any public release. STILTWATER RAID is an ORIGINAL work in a clean room: it borrows only the GENRE idea (a base-raid tower-defense mechanic: land a squad on a village, the defences fire, score by percent and stars). It uses no names, characters, art, sounds, UI or code of any existing game; all names, models, palette, sounds and numbers are our own (DESIGN.md).",
+ "mine": "All game code, all rules and balance numbers, the whole raid simulation, the HUD and layout, the sound presets, and every 3D model: each mesh is authored by us as code in the Forma language (28 .forma sources, exported to .glb as geometry only, no textures, no images, no downloaded or AI-generated models; Forma is GPL-3.0-or-later, used only as a build-time tool and none of its code ships).",
+ "others": [
+  { "what": "three.js 0.187.0 (rendering, bundled)", "by": "mrdoob and the three.js authors", "license": "MIT", "from": "https://github.com/mrdoob/three.js" },
+  { "what": "three.quarks 0.18.0 (smoke, dust, sparks, bundled)", "by": "Forrest Sun", "license": "MIT", "from": "https://github.com/Alchemist0823/three.quarks" },
+  { "what": "ZzFX 1.4.0 (sound synthesis; presets are ours)", "by": "Frank Force", "license": "MIT", "from": "https://github.com/KilledByAPixel/ZzFX" },
+  { "what": "EasyStar.js 0.4.4 (pathfinding)", "by": "Bryce Neal", "license": "MIT", "from": "https://github.com/prettymuchbryce/easystarjs" },
+  { "what": "@three.ez/instanced-mesh 0.3.16 (installed and licensed in vendor, not used in the shipped game)", "by": "Andrea Gargaro", "license": "MIT", "from": "https://github.com/three-ez/instanced-mesh" },
+  { "what": "Sofia Sans Extra Condensed (font, latin subset)", "by": "The Sofia Sans Project Authors", "license": "OFL-1.1", "from": "https://github.com/googlefonts/sofia-sans" }
+ ]
+}

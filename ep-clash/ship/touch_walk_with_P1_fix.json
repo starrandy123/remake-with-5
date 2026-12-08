@@ -1,0 +1,472 @@
+{
+ "dist": "snapshot_fixP1",
+ "when": "2026-12-07T19:00:52.005Z",
+ "verdict": "GREEN",
+ "failed": [],
+ "results": [
+  {
+   "engine": "chromium",
+   "orient": "portrait",
+   "id": "P1_tap_to_start",
+   "predicted": "started false->true, #start hidden",
+   "observed": {
+    "before": false,
+    "after": true,
+    "startHidden": true
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "portrait",
+   "id": "P2_tap_lands_squad",
+   "predicted": "armyLeft drops >=1",
+   "observed": {
+    "armyLeft": [
+     52,
+     49
+    ],
+    "spent": [
+     0,
+     3
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "portrait",
+   "id": "P3_hold_drag_lays_line",
+   "predicted": "spent rises >=2",
+   "observed": {
+    "spent": [
+     3,
+     14
+    ],
+    "armyLeft": [
+     49,
+     38
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "portrait",
+   "id": "P5_pinch_zooms",
+   "predicted": "rig.zoom decreases >=0.05",
+   "observed": {
+    "zoom": [
+     1,
+     0.4
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "portrait",
+   "id": "P4_quick_drag_pans",
+   "predicted": "camera moves >0.3, and no squad landed by the drag",
+   "observed": {
+    "cam": [
+     [
+      86.97095733439193,
+      88.27667840110857
+     ],
+     [
+      93.02293119786546,
+      86.56657794036745
+     ]
+    ],
+    "moved": 6.289,
+    "spent": [
+     14,
+     14
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "portrait",
+   "id": "no_page_errors",
+   "predicted": "0 uncaught",
+   "observed": {
+    "errs": []
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "portrait",
+   "id": "surfaces",
+   "observed": {
+    "canvases": [
+     [
+      780,
+      1688
+     ]
+    ],
+    "shadowMap": [
+     1024,
+     1024
+    ],
+    "dpr": 3,
+    "canvasCss": [
+     390,
+     844
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "landscape",
+   "id": "P1_tap_to_start",
+   "predicted": "started false->true, #start hidden",
+   "observed": {
+    "before": false,
+    "after": true,
+    "startHidden": true
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "landscape",
+   "id": "P2_tap_lands_squad",
+   "predicted": "armyLeft drops >=1",
+   "observed": {
+    "armyLeft": [
+     52,
+     49
+    ],
+    "spent": [
+     0,
+     3
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "landscape",
+   "id": "P3_hold_drag_lays_line",
+   "predicted": "spent rises >=2",
+   "observed": {
+    "spent": [
+     3,
+     14
+    ],
+    "armyLeft": [
+     49,
+     38
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "landscape",
+   "id": "P5_pinch_zooms",
+   "predicted": "rig.zoom decreases >=0.05",
+   "observed": {
+    "zoom": [
+     1,
+     0.4
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "landscape",
+   "id": "P4_quick_drag_pans",
+   "predicted": "camera moves >0.3, and no squad landed by the drag",
+   "observed": {
+    "cam": [
+     [
+      42.760344586818135,
+      44.053829993022816
+     ],
+     [
+      47.63488648278811,
+      42.70727531609855
+     ]
+    ],
+    "moved": 5.057,
+    "spent": [
+     14,
+     14
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "landscape",
+   "id": "no_page_errors",
+   "predicted": "0 uncaught",
+   "observed": {
+    "errs": []
+   },
+   "pass": true
+  },
+  {
+   "engine": "chromium",
+   "orient": "landscape",
+   "id": "surfaces",
+   "observed": {
+    "canvases": [
+     [
+      1688,
+      780
+     ]
+    ],
+    "shadowMap": [
+     1024,
+     1024
+    ],
+    "dpr": 3,
+    "canvasCss": [
+     844,
+     390
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "portrait",
+   "id": "P1_tap_to_start",
+   "predicted": "started false->true, #start hidden",
+   "observed": {
+    "before": false,
+    "after": true,
+    "startHidden": true
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "portrait",
+   "id": "P2_tap_lands_squad",
+   "predicted": "armyLeft drops >=1",
+   "observed": {
+    "armyLeft": [
+     52,
+     49
+    ],
+    "spent": [
+     0,
+     3
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "portrait",
+   "id": "P3_hold_drag_lays_line",
+   "predicted": "spent rises >=2",
+   "observed": {
+    "spent": [
+     3,
+     10
+    ],
+    "armyLeft": [
+     49,
+     42
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "portrait",
+   "id": "P5_pinch_zooms",
+   "predicted": "rig.zoom decreases >=0.05",
+   "observed": {
+    "zoom": [
+     1,
+     0.4
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "portrait",
+   "id": "P4_quick_drag_pans",
+   "predicted": "camera moves >0.3, and no squad landed by the drag",
+   "observed": {
+    "cam": [
+     [
+      84.6625297132721,
+      90.5851060222279
+     ],
+     [
+      90.71450357674563,
+      88.8750055614868
+     ]
+    ],
+    "moved": 6.289,
+    "spent": [
+     10,
+     10
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "portrait",
+   "id": "no_page_errors",
+   "predicted": "0 uncaught",
+   "observed": {
+    "errs": []
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "portrait",
+   "id": "surfaces",
+   "observed": {
+    "canvases": [
+     [
+      780,
+      1688
+     ]
+    ],
+    "shadowMap": [
+     1024,
+     1024
+    ],
+    "dpr": 3,
+    "canvasCss": [
+     390,
+     844
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "landscape",
+   "id": "P1_tap_to_start",
+   "predicted": "started false->true, #start hidden",
+   "observed": {
+    "before": false,
+    "after": true,
+    "startHidden": true
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "landscape",
+   "id": "P2_tap_lands_squad",
+   "predicted": "armyLeft drops >=1",
+   "observed": {
+    "armyLeft": [
+     52,
+     49
+    ],
+    "spent": [
+     0,
+     3
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "landscape",
+   "id": "P3_hold_drag_lays_line",
+   "predicted": "spent rises >=2",
+   "observed": {
+    "spent": [
+     3,
+     10
+    ],
+    "armyLeft": [
+     49,
+     42
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "landscape",
+   "id": "P5_pinch_zooms",
+   "predicted": "rig.zoom decreases >=0.05",
+   "observed": {
+    "zoom": [
+     1,
+     0.4
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "landscape",
+   "id": "P4_quick_drag_pans",
+   "predicted": "camera moves >0.3, and no squad landed by the drag",
+   "observed": {
+    "cam": [
+     [
+      41.12326228788541,
+      45.69091229195495
+     ],
+     [
+      45.9978041838554,
+      44.344357615030766
+     ]
+    ],
+    "moved": 5.057,
+    "spent": [
+     10,
+     10
+    ]
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "landscape",
+   "id": "no_page_errors",
+   "predicted": "0 uncaught",
+   "observed": {
+    "errs": []
+   },
+   "pass": true
+  },
+  {
+   "engine": "webkit",
+   "orient": "landscape",
+   "id": "surfaces",
+   "observed": {
+    "canvases": [
+     [
+      1688,
+      780
+     ]
+    ],
+    "shadowMap": [
+     1024,
+     1024
+    ],
+    "dpr": 3,
+    "canvasCss": [
+     844,
+     390
+    ]
+   },
+   "pass": true
+  }
+ ]
+}

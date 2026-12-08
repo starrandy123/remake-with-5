@@ -1,0 +1,39 @@
+{
+ "name": "brute",
+ "ok": true,
+ "parts": 11,
+ "tris": 500,
+ "tris_by_part": {
+  "arm_l": 20,
+  "arm_r": 20,
+  "body": 72,
+  "head": 72,
+  "head_eyes": 24,
+  "leg_l": 20,
+  "leg_r": 20,
+  "prop": 72,
+  "prop_band": 88,
+  "sash": 80,
+  "sash_tail": 12
+ },
+ "watertight": true,
+ "ms": 19.45,
+ "nodes": [
+  "arm_l",
+  "arm_r",
+  "body",
+  "head",
+  "head_eyes",
+  "leg_l",
+  "leg_r",
+  "prop",
+  "prop_band",
+  "sash",
+  "sash_tail"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/brute.glb forma/assets/brute.forma",
+ "forma_output": "OK [19.45ms] parts=11\n- arm_l: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=0.004 bbox=[-0.06,-0.17,0.49]..[0.32,0.27,0.64] size=[0.38,0.44,0.15]\n  tags: cap_end(1) cap_start(1) sweep(6)\n- arm_r: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=0.002 bbox=[-0.02,-0.30,0.48]..[0.21,-0.13,0.61] size=[0.23,0.17,0.13]\n  tags: cap_end(1) cap_start(1) sweep(6)\n- body: V=38 F=48 WT=ok NM=0 B=0 g=0 vol=0.028 bbox=[-0.17,-0.25,0.26]..[0.17,0.25,0.63] size=[0.34,0.50,0.37]\n  tags: cap(24) profile(24)\n- head: V=38 F=48 WT=ok NM=0 B=0 g=0 vol=0.008 bbox=[-0.12,-0.14,0.65]..[0.15,0.14,0.88] size=[0.27,0.27,0.23]\n  tags: cap(24) profile(24)\n- head_eyes: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[0.12,-0.07,0.75]..[0.15,0.07,0.78] size=[0.03,0.15,0.03]\n  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)\n- leg_l: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=0.004 bbox=[-0.06,0.01,0.01]..[0.10,0.18,0.31] size=[0.16,0.17,0.29]\n  tags: cap_end(1) cap_start(1) sweep(6)\n- leg_r: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=0.004 bbox=[-0.06,-0.18,0.01]..[0.10,-0.01,0.31] size=[0.16,0.17,0.29]\n  tags: cap_end(1) cap_start(1) sweep(6)\n- prop: V=38 F=72 WT=ok NM=0 B=0 g=0 vol=0.013 bbox=[0.13,-0.31,0.39]..[0.54,-0.01,1.27] size=[0.41,0.30,0.88]\n  tags: bottom(10) cap_start(4) side(34) sweep(14) top(10)\n- prop_band: V=48 F=28 WT=ok NM=0 B=0 g=0 vol=0.003 bbox=[0.31,-0.26,1.04]..[0.55,-0.06,1.28] size=[0.24,0.21,0.24]\n  tags: bottom(2) side(24) top(2)\n- sash: V=42 F=50 WT=ok NM=0 B=0 g=0 vol=0.006 bbox=[-0.15,-0.21,0.29]..[0.15,0.21,0.37] size=[0.31,0.43,0.08]\n  tags: cap(20) profile(30)\n- sash_tail: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.001 bbox=[-0.03,0.17,0.12]..[0.04,0.23,0.33] size=[0.07,0.06,0.21]\n  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)\ndiff: +arm_l (vol=0.004); +arm_r (vol=0.002); +body (vol=0.028); +head (vol=0.008); +head_eyes (vol=0.000); +leg_l (vol=0.004); +leg_r (vol=0.004); +prop (vol=0.013); +prop_band (vol=0.003); +sash (vol=0.006); +sash_tail (vol=0.001)\n"
+}

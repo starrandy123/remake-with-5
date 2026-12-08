@@ -1,0 +1,21 @@
+{
+ "name": "crate",
+ "ok": true,
+ "parts": 2,
+ "tris": 58,
+ "tris_by_part": {
+  "crate": 12,
+  "crate_bands": 46
+ },
+ "watertight": true,
+ "ms": 13.85,
+ "nodes": [
+  "crate",
+  "crate_bands"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/crate.glb forma/assets/crate.forma",
+ "forma_output": "OK [13.85ms] parts=2\n- crate: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.088 bbox=[-0.25,-0.22,0.00]..[0.25,0.22,0.40] size=[0.50,0.44,0.40]\n  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)\n- crate_bands: V=25 F=46 WT=ok NM=0 B=0 g=0 vol=0.040 bbox=[-0.27,-0.24,-0.01]..[0.27,0.24,0.41] size=[0.54,0.48,0.42]\n  tags: back(10) bottom(6) front(11) left(7) right(6) top(6)\ndiff: +crate (vol=0.088); +crate_bands (vol=0.040)\n"
+}

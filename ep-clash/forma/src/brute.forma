@@ -1,0 +1,13 @@
+# BRUTE (raider): 0.8 tile tall, stocky, wide shoulders, rust oilskin, a big two-handed caulking mallet held high. Faces +x, left = +y.
+# Rigid parts (instance matrices, pivots in pivots.json): body, head, arm_l, arm_r, leg_l, leg_r, prop (+extras that ride a part: head_eyes->head, sash/sash_tail->body, prop_band->prop).
+body = rust(revolve([(0,0.26),(0.12,0.27),(0.18,0.45),(0.2,0.55),(0,0.63)], segs=12) | scale(0.85,1.25,1))
+sash = ochre(revolve([(0.10,0.29),(0.14,0.29),(0.18,0.37),(0.13,0.37)], segs=10) | scale(0.85,1.25,1))
+sash_tail = rust(bx(-0.03,0.04,0.17,0.23,0.12,0.33))
+head = mud(revolve([(0,0.6),(0.09,0.615),(0.135,0.7),(0.1,0.79),(0,0.83)], segs=12) | move(0.01,0,0.05))
+head_eyes = tar(bx(0.125,0.15,0.04,0.075,0.75,0.78) | add(bx(0.125,0.15,-0.075,-0.04,0.75,0.78)))
+arm_l = rust(limb(0.0,0.23,0.55,0.28,-0.14,0.6,0.07,0.05))
+arm_r = rust(limb(0.0,-0.23,0.55,0.2,-0.18,0.52,0.07,0.05))
+leg_l = tar(limb(0.0,0.1,0.3,0.03,0.1,0.02,0.07,0.085))
+leg_r = tar(limb(0.0,-0.1,0.3,0.03,-0.1,0.02,0.07,0.085))
+prop = weathered_wood(limb(0.16,-0.16,0.4,0.42,-0.16,1.12,0.032,0.032) | add(cyl(0.11,0.3,segs=12,axis=y, at=(0.43,-0.16,1.16))))
+prop_band = slate(cyl(0.118,0.035,segs=12,axis=y, at=(0.43,-0.075,1.16)) | add(cyl(0.118,0.035,segs=12,axis=y, at=(0.43,-0.245,1.16))))

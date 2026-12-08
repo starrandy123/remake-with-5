@@ -1,0 +1,4 @@
+# PALISADE wall_post: the joint post, thick and tall (1.6, pointed), a lashed crosspiece. Parts: post, post_rope, post_cap (the crosspiece).
+post = weathered_wood(revolve([(0,0),(0.14,0),(0.14,1.2),(0,1.66)], segs=8))
+post_rope = tar(bx(-0.17,0.17,-0.17,0.17,0.84,0.88) | add(bx(-0.17,0.17,-0.17,0.17,1.04,1.08)))
+post_cap = driftwood(bx(-0.04,0.04,-0.4,0.4,0.9,1.04))

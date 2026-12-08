@@ -1,0 +1,27 @@
+{
+ "name": "boat_shed",
+ "ok": true,
+ "parts": 5,
+ "tris": 666,
+ "tris_by_part": {
+  "boat": 334,
+  "boat_oars": 40,
+  "posts": 216,
+  "roof": 8,
+  "slip": 68
+ },
+ "watertight": true,
+ "ms": 30.75,
+ "nodes": [
+  "boat",
+  "boat_oars",
+  "posts",
+  "roof",
+  "slip"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/boat_shed.glb forma/assets/boat_shed.forma",
+ "forma_output": "OK [30.75ms] parts=5\n- boat: V=169 F=334 WT=ok NM=0 B=0 g=0 vol=0.226 bbox=[-0.70,-0.46,0.30]..[1.30,0.44,0.90] size=[2.00,0.90,0.60]\n  tags: bottom(25) loft(278) top(31)\n- boat_oars: V=24 F=16 WT=ok NM=0 B=0 g=0 vol=0.004 bbox=[0.22,-1.01,0.49]..[0.38,1.01,0.83] size=[0.15,2.02,0.34]\n  tags: cap_end(2) cap_start(2) tube(12)\n- posts: V=112 F=216 WT=ok NM=0 B=0 g=0 vol=0.347 bbox=[-1.40,-1.30,0.00]..[0.70,1.30,1.65] size=[2.10,2.60,1.65]\n  tags: back(10) bottom(84) front(10) left(6) right(6) side(96) top(4)\n- roof: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=2.576 bbox=[-1.50,-1.40,1.62]..[0.80,1.40,2.42] size=[2.30,2.80,0.80]\n  tags: bottom(1) side(3) top(1)\n- slip: V=36 F=68 WT=ok NM=0 B=0 g=0 vol=0.857 bbox=[-1.45,-1.20,0.00]..[1.45,1.20,0.22] size=[2.90,2.40,0.22]\n  tags: back(12) bottom(2) front(12) left(16) right(10) top(16)\ndiff: +boat (vol=0.226); +boat_oars (vol=0.004); +posts (vol=0.347); +roof (vol=2.576); +slip (vol=0.857)\n"
+}

@@ -1,0 +1,23 @@
+{
+ "name": "rowboat",
+ "ok": true,
+ "parts": 3,
+ "tris": 422,
+ "tris_by_part": {
+  "hull": 334,
+  "oars": 40,
+  "thwarts": 48
+ },
+ "watertight": true,
+ "ms": 26.11,
+ "nodes": [
+  "hull",
+  "oars",
+  "thwarts"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/rowboat.glb forma/assets/rowboat.forma",
+ "forma_output": "OK [26.11ms] parts=3\n- hull: V=169 F=334 WT=ok NM=0 B=0 g=0 vol=0.226 bbox=[-1.00,-0.46,-0.00]..[1.00,0.44,0.60] size=[2.00,0.90,0.60]\n  tags: bottom(25) loft(278) top(31)\n- oars: V=24 F=16 WT=ok NM=0 B=0 g=0 vol=0.004 bbox=[-0.08,-1.01,0.19]..[0.08,1.01,0.53] size=[0.15,2.02,0.34]\n  tags: cap_end(2) cap_start(2) tube(12)\n- thwarts: V=32 F=48 WT=ok NM=0 B=0 g=0 vol=0.016 bbox=[-0.42,-0.50,0.20]..[0.20,0.50,0.40] size=[0.62,1.00,0.20]\n  tags: back(8) bottom(8) front(8) left(8) right(8) top(8)\ndiff: +hull (vol=0.226); +oars (vol=0.004); +thwarts (vol=0.016)\n"
+}

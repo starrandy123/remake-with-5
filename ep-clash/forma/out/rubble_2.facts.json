@@ -1,0 +1,25 @@
+{
+ "name": "rubble_2",
+ "ok": true,
+ "parts": 4,
+ "tris": 294,
+ "tris_by_part": {
+  "mound": 54,
+  "planks": 140,
+  "slab": 12,
+  "stone": 88
+ },
+ "watertight": true,
+ "ms": 20.59,
+ "nodes": [
+  "mound",
+  "planks",
+  "slab",
+  "stone"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/rubble_2.glb forma/assets/rubble_2.forma",
+ "forma_output": "OK [20.59ms] parts=4\n- mound: V=29 F=36 WT=ok NM=0 B=0 g=0 vol=0.323 bbox=[-0.84,-0.73,0.00]..[0.80,0.72,0.35] size=[1.63,1.45,0.35]\n  tags: cap(18) profile(18)\n- planks: V=74 F=140 WT=ok NM=0 B=0 g=1 vol=0.040 bbox=[-0.67,-0.13,0.05]..[0.70,0.66,0.56] size=[1.37,0.78,0.51]\n  tags: back(19) bottom(35) front(23) left(12) right(14) top(37)\n- slab: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.031 bbox=[-0.14,-0.41,0.24]..[0.40,0.37,0.52] size=[0.55,0.79,0.29]\n  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)\n- stone: V=48 F=88 WT=ok NM=0 B=0 g=0 vol=0.031 bbox=[-0.59,-0.45,0.10]..[0.44,0.04,0.42] size=[1.03,0.49,0.32]\n  tags: back(12) bottom(15) front(18) left(16) right(9) top(18)\ndiff: +mound (vol=0.323); +planks (vol=0.040); +slab (vol=0.031); +stone (vol=0.031)\n"
+}

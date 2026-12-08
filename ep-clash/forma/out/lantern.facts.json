@@ -1,0 +1,23 @@
+{
+ "name": "lantern",
+ "ok": true,
+ "parts": 3,
+ "tris": 244,
+ "tris_by_part": {
+  "cap": 28,
+  "frame": 168,
+  "glass": 48
+ },
+ "watertight": true,
+ "ms": 26.32,
+ "nodes": [
+  "cap",
+  "frame",
+  "glass"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/lantern.glb forma/assets/lantern.forma",
+ "forma_output": "OK [26.32ms] parts=3\n- cap: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.003 bbox=[-0.15,-0.15,0.34]..[0.15,0.15,0.46] size=[0.30,0.30,0.12]\n  tags: bottom(1) side(8) top(1)\n- frame: V=80 F=168 WT=ok NM=0 B=0 g=3 vol=0.003 bbox=[-0.11,-0.11,0.00]..[0.11,0.11,0.34] size=[0.22,0.22,0.34]\n  tags: cap(88) profile(32) side(48)\n- glass: V=26 F=32 WT=ok NM=0 B=0 g=0 vol=0.007 bbox=[-0.10,-0.10,0.04]..[0.10,0.10,0.31] size=[0.20,0.20,0.27]\n  tags: cap(16) profile(16)\ndiff: +cap (vol=0.003); +frame (vol=0.003); +glass (vol=0.007)\n"
+}

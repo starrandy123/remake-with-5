@@ -1,0 +1,23 @@
+{
+ "name": "wall_post",
+ "ok": true,
+ "parts": 3,
+ "tris": 68,
+ "tris_by_part": {
+  "post": 32,
+  "post_cap": 12,
+  "post_rope": 24
+ },
+ "watertight": true,
+ "ms": 15.41,
+ "nodes": [
+  "post",
+  "post_cap",
+  "post_rope"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/wall_post.glb forma/assets/wall_post.forma",
+ "forma_output": "OK [15.41ms] parts=3\n- post: V=18 F=24 WT=ok NM=0 B=0 g=0 vol=0.075 bbox=[-0.14,-0.14,0.00]..[0.14,0.14,1.66] size=[0.28,0.28,1.66]\n  tags: cap(16) profile(8)\n- post_cap: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.009 bbox=[-0.04,-0.40,0.90]..[0.04,0.40,1.04] size=[0.08,0.80,0.14]\n  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)\n- post_rope: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.009 bbox=[-0.17,-0.17,0.84]..[0.17,0.17,1.08] size=[0.34,0.34,0.24]\n  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)\ndiff: +post (vol=0.075); +post_cap (vol=0.009); +post_rope (vol=0.009)\n"
+}

@@ -1,0 +1,16 @@
+# BREACHER (raider): 0.6 tile tall, small, a bandana, rolling a big ROUND banded black powder keg (16 segments) with a fuse and a spark in front of them. Faces +x, left = +y.
+# Rigid parts: body, head, arm_l, arm_r, leg_l, leg_r, prop (a coil of spare fuse at the belt). The keg is its own rolling body: keg, keg_bands, keg_fuse, keg_spark (centre (0.40,0,0.25), axis y; roll about its centre).
+body = mud(revolve([(0,0.19),(0.1,0.2),(0.135,0.32),(0.1,0.42),(0,0.45)], segs=12) | scale(0.9,1.1,1))
+sash = ochre(revolve([(0.075,0.22),(0.108,0.22),(0.125,0.29),(0.095,0.29)], segs=8) | scale(0.9,1.1,1))
+sash_tail = rust(bx(-0.12,-0.04,0.06,0.12,0.1,0.15))
+head = dry_sand(revolve([(0,0.43),(0.07,0.44),(0.1,0.5),(0.075,0.57),(0,0.6)], segs=12))
+head_wrap = ochre(revolve([(0,0.575),(0.085,0.54),(0.108,0.51),(0.11,0.56),(0,0.62)], segs=12))
+arm_l = mud(limb(0.0,0.12,0.38,0.27,0.17,0.27,0.04,0.032))
+arm_r = mud(limb(0.0,-0.12,0.38,0.27,-0.17,0.27,0.04,0.032))
+leg_l = slate(limb(0.0,0.06,0.2,0.02,0.06,0.015,0.045,0.055))
+leg_r = slate(limb(0.0,-0.06,0.2,0.02,-0.06,0.015,0.045,0.055))
+prop = bone(bx(-0.14,-0.06,0.1,0.17,0.2,0.28))
+keg = tar(revolve([(0,-0.15),(0.2,-0.13),(0.25,0),(0.2,0.13),(0,0.15)], segs=14) | rot(90,0,0) | move(0.4,0.0,0.25))
+keg_bands = rust(cyl(0.236,0.035,segs=12,axis=y, at=(0.4,0.085,0.25)) | add(cyl(0.236,0.035,segs=12,axis=y, at=(0.4,-0.085,0.25))))
+keg_fuse = bone(tube([(0.4,0.0,0.495),(0.36,0.0,0.6)], r=0.016, segs=6))
+keg_spark = ember(cone(0.04,0.0,0.06,segs=6, at=(0.35,0.0,0.63)))

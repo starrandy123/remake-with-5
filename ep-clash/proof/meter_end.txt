@@ -1,0 +1,6 @@
+The end reading, taken once, by the lead, after the last file is written:
+  episode usage: about 2.5% of the weekly limit (this build session 2.06%, band 2.04 to 2.08, from engine/tools/session_usage.py; the scout and feasibility study before it about 0.4)
+  end time:      15:36 EST, 7 Dec 2026
+  (one number; every public file in this pack carries this same one)
+
+The weekly meter (the usage state file seven_day) read 56 % at the end, against 52 % at the start: the rise includes the other Claude sessions that ran today (the monkey episode built at the same time), so the episode's number is the session's own measured share, not the meter's difference.

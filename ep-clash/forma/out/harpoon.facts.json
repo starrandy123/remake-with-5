@@ -1,0 +1,23 @@
+{
+ "name": "harpoon",
+ "ok": true,
+ "parts": 3,
+ "tris": 118,
+ "tris_by_part": {
+  "fletch": 44,
+  "head": 46,
+  "shaft": 28
+ },
+ "watertight": true,
+ "ms": 15.19,
+ "nodes": [
+  "fletch",
+  "head",
+  "shaft"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/harpoon.glb forma/assets/harpoon.forma",
+ "forma_output": "OK [15.19ms] parts=3\n- fletch: V=24 F=44 WT=ok NM=0 B=0 g=0 vol=0.001 bbox=[-0.45,-0.07,-0.07]..[-0.30,0.07,0.07] size=[0.15,0.14,0.14]\n  tags: back(6) bottom(6) front(6) left(10) right(10) top(6)\n- head: V=25 F=46 WT=ok NM=0 B=0 g=0 vol=0.001 bbox=[0.33,-0.10,-0.08]..[0.57,0.10,0.08] size=[0.24,0.20,0.15]\n  tags: back(2) bottom(12) front(2) left(2) right(6) side(16) top(6)\n- shaft: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.002 bbox=[-0.45,-0.03,-0.03]..[0.35,0.03,0.03] size=[0.80,0.06,0.06]\n  tags: bottom(1) side(8) top(1)\ndiff: +fletch (vol=0.001); +head (vol=0.001); +shaft (vol=0.002)\n"
+}

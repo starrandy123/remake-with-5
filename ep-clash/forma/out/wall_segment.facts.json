@@ -1,0 +1,23 @@
+{
+ "name": "wall_segment",
+ "ok": true,
+ "parts": 3,
+ "tris": 144,
+ "tris_by_part": {
+  "rope": 24,
+  "stakes": 72,
+  "stakes_b": 48
+ },
+ "watertight": true,
+ "ms": 14.14,
+ "nodes": [
+  "rope",
+  "stakes",
+  "stakes_b"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/wall_segment.glb forma/assets/wall_segment.forma",
+ "forma_output": "OK [14.14ms] parts=3\n- rope: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.013 bbox=[-0.50,-0.09,0.30]..[0.50,0.09,0.76] size=[1.00,0.18,0.46]\n  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)\n- stakes: V=42 F=54 WT=ok NM=0 B=0 g=0 vol=0.048 bbox=[-0.48,-0.07,-0.00]..[0.32,0.07,1.37] size=[0.79,0.15,1.37]\n  tags: cap(36) profile(18)\n- stakes_b: V=28 F=36 WT=ok NM=0 B=0 g=0 vol=0.033 bbox=[-0.32,-0.14,-0.01]..[0.54,0.06,1.44] size=[0.85,0.20,1.44]\n  tags: cap(24) profile(12)\ndiff: +rope (vol=0.013); +stakes (vol=0.048); +stakes_b (vol=0.033)\n"
+}

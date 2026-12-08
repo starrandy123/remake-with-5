@@ -1,0 +1,31 @@
+{
+ "name": "bolt_post",
+ "ok": true,
+ "parts": 7,
+ "tris": 788,
+ "tris_by_part": {
+  "bow": 146,
+  "bow_string": 32,
+  "deck": 44,
+  "harpoon": 28,
+  "harpoon_head": 14,
+  "stilts": 392,
+  "turntable": 132
+ },
+ "watertight": true,
+ "ms": 39.96,
+ "nodes": [
+  "bow",
+  "bow_string",
+  "deck",
+  "harpoon",
+  "harpoon_head",
+  "stilts",
+  "turntable"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/bolt_post.glb forma/assets/bolt_post.forma",
+ "forma_output": "OK [39.96ms] parts=7\n- bow: V=75 F=146 WT=ok NM=0 B=0 g=0 vol=0.321 bbox=[-1.20,-1.73,2.56]..[1.70,1.73,3.08] size=[2.90,3.46,0.52]\n  tags: back(15) bottom(6) cap_end(6) cap_start(6) front(15) left(8) right(8) top(10)\n- bow_string: V=18 F=14 WT=ok NM=0 B=0 g=0 vol=0.010 bbox=[-0.53,-1.72,2.87]..[0.97,1.72,3.01] size=[1.51,3.43,0.14]\n  tags: cap_end(1) cap_start(1) tube(12)\n- deck: V=24 F=44 WT=ok NM=0 B=0 g=0 vol=2.006 bbox=[-1.45,-1.45,1.90]..[1.45,1.45,2.50] size=[2.90,2.90,0.60]\n  tags: back(6) bottom(2) front(6) left(6) right(8) top(16)\n- harpoon: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.043 bbox=[-0.50,-0.07,2.92]..[2.20,0.07,3.08] size=[2.70,0.15,0.15]\n  tags: cap_end(1) cap_start(1) tube(8)\n- harpoon_head: V=9 F=9 WT=ok NM=0 B=0 g=0 vol=0.015 bbox=[2.20,-0.18,2.82]..[2.70,0.18,3.18] size=[0.50,0.36,0.36]\n  tags: bottom(1) side(8)\n- stilts: V=184 F=392 WT=ok NM=0 B=0 g=7 vol=0.516 bbox=[-1.24,-1.24,0.00]..[1.24,1.24,1.90] size=[2.48,2.48,1.90]\n  tags: bottom(24) side(192) top(24) tube(152)\n- turntable: V=68 F=132 WT=ok NM=0 B=0 g=0 vol=0.398 bbox=[-0.70,-0.70,2.06]..[0.70,0.70,2.66] size=[1.40,1.40,0.60]\n  tags: bottom(18) side(68) top(46)\ndiff: +bow (vol=0.321); +bow_string (vol=0.010); +deck (vol=2.006); +harpoon (vol=0.043); +harpoon_head (vol=0.015); +stilts (vol=0.516); +turntable (vol=0.398)\n"
+}

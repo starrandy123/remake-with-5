@@ -1,0 +1,23 @@
+{
+ "name": "dart",
+ "ok": true,
+ "parts": 3,
+ "tris": 56,
+ "tris_by_part": {
+  "glow": 14,
+  "shaft": 28,
+  "tip": 14
+ },
+ "watertight": true,
+ "ms": 11.11,
+ "nodes": [
+  "glow",
+  "shaft",
+  "tip"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/dart.glb forma/assets/dart.forma",
+ "forma_output": "OK [11.11ms] parts=3\n- glow: V=9 F=9 WT=ok NM=0 B=0 g=0 vol=0.001 bbox=[-0.32,-0.07,-0.07]..[-0.18,0.07,0.07] size=[0.14,0.14,0.14]\n  tags: side(8) top(1)\n- shaft: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[-0.18,-0.02,-0.02]..[0.18,0.02,0.02] size=[0.36,0.04,0.04]\n  tags: bottom(1) side(8) top(1)\n- tip: V=9 F=9 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[0.18,-0.05,-0.05]..[0.32,0.05,0.05] size=[0.14,0.10,0.10]\n  tags: bottom(1) side(8)\ndiff: +glow (vol=0.001); +shaft (vol=0.000); +tip (vol=0.000)\n"
+}

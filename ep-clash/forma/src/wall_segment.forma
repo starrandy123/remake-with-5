@@ -1,0 +1,4 @@
+# PALISADE wall_segment: 1 tile along x (x -0.5..0.5): 5 sharpened driftwood stakes (6-sided, pointed), heights 1.1-1.45, a few leaning, lashed with TWO thin tar rope lines. Parts: stakes, stakes_b, rope.
+stakes = driftwood(stk(-0.4,0,0.92,0.075,6,0,0) | add(stk(-0.08,0.01,1.15,0.075,6,0,-3)) | add(stk(0.24,-0.01,1.0,0.075,6,0,0)))
+stakes_b = weathered_wood(stk(-0.24,-0.01,1.22,0.075,6,3,0) | add(stk(0.4,0.0,0.88,0.075,6,0,4)))
+rope = tar(bx(-0.5,0.5,-0.092,0.092,0.3,0.335) | add(bx(-0.5,0.5,-0.092,0.092,0.72,0.755)))

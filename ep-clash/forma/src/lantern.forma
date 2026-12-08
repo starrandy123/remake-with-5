@@ -1,0 +1,4 @@
+# LANTERN (prop, 0.5 tall): a tar frame, a glowing ember glass, a verdigris cap and a ring. Parts: frame, glass, cap.
+frame = tar(revolve([(0,0),(0.11,0),(0.11,0.04),(0,0.04)], segs=8) | add(revolve([(0,0.31),(0.11,0.31),(0.11,0.34),(0,0.34)], segs=8)) | add(rod(0.09,0,0.03,0.3,0.015,6)) | add(rod(-0.09,0,0.03,0.3,0.015,6)) | add(rod(0,0.09,0.03,0.3,0.015,6)) | add(rod(0,-0.09,0.03,0.3,0.015,6)))
+glass = ember(revolve([(0,0.04),(0.085,0.04),(0.1,0.18),(0.085,0.31),(0,0.31)], segs=8))
+cap = verdigris(cone(0.15,0.03,0.12,segs=8, at=(0,0,0.4)))

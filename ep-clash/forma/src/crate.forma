@@ -1,0 +1,3 @@
+# CRATE (prop, 0.5 cube-ish): slatted wooden box with tar corner bands. Parts: crate, crate_bands.
+crate = weathered_wood(bx(-0.25,0.25,-0.22,0.22,0.0,0.4))
+crate_bands = tar(bx(-0.27,-0.2,-0.24,0.24,-0.01,0.41) | add(bx(0.2,0.27,-0.24,0.24,-0.01,0.41)) | add(bx(-0.27,0.27,-0.24,0.24,0.17,0.23)))

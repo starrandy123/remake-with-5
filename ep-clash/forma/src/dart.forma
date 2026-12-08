@@ -1,0 +1,4 @@
+# DART (flare dart, projectile): short wooden shaft, rust tip, an ember glow at the tail, ~0.45 long, flies along +x. Parts: shaft, tip, glow.
+shaft = weathered_wood(cyl(0.022,0.36,segs=8,axis=x, at=(0,0,0)))
+tip = rust(cone(0.05,0.0,0.14,segs=8, axis=x, at=(0.25,0,0)))
+glow = ember(cone(0.0,0.07,0.14,segs=8, axis=x, at=(-0.25,0,0)))

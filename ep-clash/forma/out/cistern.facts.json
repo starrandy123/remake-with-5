@@ -1,0 +1,27 @@
+{
+ "name": "cistern",
+ "ok": true,
+ "parts": 5,
+ "tris": 1344,
+ "tris_by_part": {
+  "bands": 768,
+  "legs": 208,
+  "lid": 120,
+  "lid_knob": 48,
+  "tank": 200
+ },
+ "watertight": true,
+ "ms": 32.46,
+ "nodes": [
+  "bands",
+  "legs",
+  "lid",
+  "lid_knob",
+  "tank"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/cistern.glb forma/assets/cistern.forma",
+ "forma_output": "OK [32.46ms] parts=5\n- bands: V=384 F=384 WT=ok NM=0 B=0 g=3 vol=0.141 bbox=[-0.97,-0.97,1.07]..[0.97,0.97,2.47] size=[1.94,1.94,1.40]\n  tags: bore(96) bottom(96) side(96) top(96)\n- legs: V=104 F=208 WT=ok NM=0 B=0 g=1 vol=0.142 bbox=[-0.95,-0.93,-0.03]..[0.95,0.93,1.08] size=[1.90,1.87,1.11]\n  tags: cap_end(16) cap_start(16) tube(176)\n- lid: V=62 F=80 WT=ok NM=0 B=0 g=0 vol=0.342 bbox=[-0.76,-0.76,2.56]..[0.76,0.76,2.88] size=[1.52,1.52,0.32]\n  tags: cap(40) profile(40)\n- lid_knob: V=26 F=36 WT=ok NM=0 B=0 g=0 vol=0.003 bbox=[-0.10,-0.10,2.84]..[0.10,0.10,3.00] size=[0.20,0.20,0.16]\n  tags: cap(24) profile(12)\n- tank: V=102 F=120 WT=ok NM=0 B=0 g=0 vol=3.697 bbox=[-0.92,-0.92,0.95]..[0.92,0.92,2.60] size=[1.84,1.84,1.65]\n  tags: cap(40) profile(80)\ndiff: +bands (vol=0.141); +legs (vol=0.142); +lid (vol=0.342); +lid_knob (vol=0.003); +tank (vol=3.697)\n"
+}

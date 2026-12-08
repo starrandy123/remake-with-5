@@ -40,6 +40,7 @@ What counts: the build session and its agents, plus the research, script, chat a
 | 3 | Realistic Ragdoll Traps (Roblox), the trap-machine ragdoll | "DUMMY RUN", a Jolt Physics ragdoll down eleven giant steps. Measured about 1.8% of the weekly meter for the build session | [ep-ragdoll](ep-ragdoll/README.md) |
 | 3 | Brawlhalla, the platform-fighter feel | "Knockoff Isle", fighters Wren and Hob, a fork of the open-source Ultimate Crashout. The whole episode about 4.65%, under 5% | [ep-fighter](ep-fighter/README.md) |
 | 4 | Untitled Monkey Game (Roblox), the arm-only climb and the chase | "HAND OVER FIST", a legless ape on Jolt arm locomotion (a port of GorillaLocomotion) chased by a stone guardian. The whole episode 2.9% of the weekly meter (build 2.61% plus the scout, about 0.3%). The source is in `ep-monkey/game`; it has no agent kit yet | [ep-monkey](ep-monkey/README.md) |
+| 5 | Clash of Clans, the base raid | "STILTWATER RAID", an original three-minute raid on a stilt-house harbour village: four raiders of our own, 27 Forma models, a deterministic sim, 26 walls each shown red then green. The whole episode about 2.5% of the weekly meter. The source is in `ep-clash/game` and `ep-clash/sim`; it is private on NotesMosaic, not published yet | [ep-clash](ep-clash/README.md) |
 
 ## Play
 

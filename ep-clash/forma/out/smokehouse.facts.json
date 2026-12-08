@@ -1,0 +1,31 @@
+{
+ "name": "smokehouse",
+ "ok": true,
+ "parts": 7,
+ "tris": 810,
+ "tris_by_part": {
+  "chimney": 196,
+  "deck": 12,
+  "racks": 134,
+  "racks_fish": 324,
+  "roof": 8,
+  "walls": 60,
+  "walls_trim": 76
+ },
+ "watertight": true,
+ "ms": 30.89,
+ "nodes": [
+  "chimney",
+  "deck",
+  "racks",
+  "racks_fish",
+  "roof",
+  "walls",
+  "walls_trim"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/smokehouse.glb forma/assets/smokehouse.forma",
+ "forma_output": "OK [30.89ms] parts=7\n- chimney: V=100 F=112 WT=ok NM=0 B=0 g=0 vol=1.595 bbox=[0.05,-0.33,1.50]..[1.25,0.83,3.30] size=[1.20,1.17,1.80]\n  tags: cap(28) profile(84)\n- deck: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=2.523 bbox=[-1.45,-1.45,0.00]..[1.45,1.45,0.30] size=[2.90,2.90,0.30]\n  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)\n- racks: V=65 F=134 WT=ok NM=0 B=0 g=2 vol=0.108 bbox=[-1.35,1.20,0.30]..[1.35,1.40,2.00] size=[2.70,0.20,1.70]\n  tags: back(3) bottom(2) front(2) left(2) right(2) side(64) top(35) tube(24)\n- racks_fish: V=180 F=324 WT=ok NM=0 B=0 g=0 vol=0.006 bbox=[-0.96,1.28,0.95]..[0.76,1.32,1.84] size=[1.72,0.04,0.89]\n  tags: cap(108) profile(216)\n- roof: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=2.700 bbox=[-1.50,-1.20,1.70]..[1.50,1.20,2.45] size=[3.00,2.40,0.75]\n  tags: bottom(1) side(3) top(1)\n- walls: V=32 F=60 WT=ok NM=0 B=0 g=0 vol=6.367 bbox=[-1.20,-0.95,0.30]..[1.20,0.95,1.75] size=[2.40,1.90,1.45]\n  tags: back(8) bottom(10) front(18) left(8) right(8) top(8)\n- walls_trim: V=48 F=76 WT=ok NM=0 B=0 g=0 vol=0.216 bbox=[-1.28,-1.03,0.30]..[1.28,1.03,1.85] size=[2.56,2.06,1.55]\n  tags: back(14) bottom(14) front(14) left(12) right(12) top(10)\ndiff: +chimney (vol=1.595); +deck (vol=2.523); +racks (vol=0.108); +racks_fish (vol=0.006); +roof (vol=2.700); +walls (vol=6.367); +walls_trim (vol=0.216)\n"
+}

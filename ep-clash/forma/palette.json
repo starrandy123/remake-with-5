@@ -1,0 +1,21 @@
+{
+ "water_deep": "1F6F73",
+ "water_shallow": "3FA39A",
+ "foam": "E8F1E6",
+ "wet_sand": "B9A27A",
+ "dry_sand": "D2BE94",
+ "mud": "7C6448",
+ "bone": "E6DCC6",
+ "sailcloth": "EFE6D2",
+ "weathered_wood": "8C6B4D",
+ "tar": "3A2A21",
+ "driftwood": "A39A8A",
+ "rust": "B4532A",
+ "ochre": "D9A23E",
+ "verdigris": "5D9C8A",
+ "stone": "8E8A80",
+ "slate": "5C5F66",
+ "kelp": "4F6B3A",
+ "ember": "FF9A3C",
+ "outline": "241913"
+}

@@ -1,0 +1,33 @@
+{
+ "name": "lobber",
+ "ok": true,
+ "parts": 8,
+ "tris": 1474,
+ "tris_by_part": {
+  "arm": 20,
+  "base": 200,
+  "bucket": 130,
+  "bucket_stone": 72,
+  "frame": 356,
+  "turntable": 140,
+  "turntable_bands": 512,
+  "weight": 44
+ },
+ "watertight": true,
+ "ms": 41.87,
+ "nodes": [
+  "arm",
+  "base",
+  "bucket",
+  "bucket_stone",
+  "frame",
+  "turntable",
+  "turntable_bands",
+  "weight"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/lobber.glb forma/assets/lobber.forma",
+ "forma_output": "OK [41.87ms] parts=8\n- arm: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=0.056 bbox=[-0.82,-0.07,1.88]..[1.82,0.07,3.57] size=[2.65,0.15,1.70]\n  tags: cap_end(1) cap_start(1) tube(6)\n- base: V=98 F=200 WT=ok NM=0 B=0 g=2 vol=1.508 bbox=[-1.40,-1.40,0.00]..[1.40,1.40,1.06] size=[2.80,2.80,1.06]\n  tags: back(3) bottom(68) front(2) left(2) right(3) side(96) top(2) tube(24)\n- bucket: V=69 F=130 WT=ok NM=0 B=0 g=0 vol=0.065 bbox=[1.36,-0.41,1.38]..[2.20,0.41,1.95] size=[0.84,0.82,0.57]\n  tags: cap(26) cap_end(4) cap_start(4) profile(84) tube(12)\n- bucket_stone: V=38 F=48 WT=ok NM=0 B=0 g=0 vol=0.027 bbox=[1.54,-0.24,1.50]..[2.02,0.24,1.74] size=[0.48,0.48,0.24]\n  tags: cap(24) profile(24)\n- frame: V=172 F=356 WT=ok NM=0 B=0 g=4 vol=0.285 bbox=[-0.79,-0.75,1.23]..[0.79,0.75,3.43] size=[1.59,1.50,2.20]\n  tags: cap_end(30) cap_start(38) tube(288)\n- turntable: V=72 F=140 WT=ok NM=0 B=0 g=0 vol=0.909 bbox=[-1.15,-1.15,1.06]..[1.15,1.15,1.38] size=[2.30,2.30,0.32]\n  tags: bottom(18) side(72) top(50)\n- turntable_bands: V=256 F=256 WT=ok NM=0 B=0 g=2 vol=0.085 bbox=[-1.20,-1.20,1.08]..[1.20,1.20,1.24] size=[2.40,2.40,0.17]\n  tags: bore(64) bottom(64) side(64) top(64)\n- weight: V=24 F=44 WT=ok NM=0 B=0 g=0 vol=0.195 bbox=[-1.12,-0.31,3.00]..[-0.50,0.31,3.56] size=[0.62,0.62,0.56]\n  tags: back(8) bottom(6) front(8) left(8) right(8) top(6)\ndiff: +arm (vol=0.056); +base (vol=1.508); +bucket (vol=0.065); +bucket_stone (vol=0.027); +frame (vol=0.285); +turntable (vol=0.909); +turntable_bands (vol=0.085); +weight (vol=0.195)\n"
+}

@@ -1,0 +1,157 @@
+{
+ "name": "stretch",
+ "note": "demo_raid's deploys up to tick 660 plus one fresh landing at 14,3.5 (2 Brutes, 2 Breachers, 1 Slinger): the 8 s window 655-815 holds a landing, a defense firing at those raiders, a wall destroyed and a building down inside one 14-tile box.",
+ "seed": 1,
+ "deploys": [
+  {
+   "t": 0,
+   "type": "bulwark",
+   "x": 3.5,
+   "z": 19.5
+  },
+  {
+   "t": 10,
+   "type": "bulwark",
+   "x": 3.5,
+   "z": 19.5
+  },
+  {
+   "t": 20,
+   "type": "bulwark",
+   "x": 3.5,
+   "z": 19.5
+  },
+  {
+   "t": 30,
+   "type": "bulwark",
+   "x": 3.5,
+   "z": 19.5
+  },
+  {
+   "t": 60,
+   "type": "brute",
+   "x": 3.5,
+   "z": 16.5
+  },
+  {
+   "t": 68,
+   "type": "brute",
+   "x": 3.5,
+   "z": 22.5
+  },
+  {
+   "t": 76,
+   "type": "brute",
+   "x": 3.5,
+   "z": 16.5
+  },
+  {
+   "t": 84,
+   "type": "brute",
+   "x": 3.5,
+   "z": 22.5
+  },
+  {
+   "t": 92,
+   "type": "brute",
+   "x": 3.5,
+   "z": 16.5
+  },
+  {
+   "t": 100,
+   "type": "slinger",
+   "x": 3.5,
+   "z": 19.5
+  },
+  {
+   "t": 108,
+   "type": "slinger",
+   "x": 3.5,
+   "z": 19.5
+  },
+  {
+   "t": 116,
+   "type": "slinger",
+   "x": 3.5,
+   "z": 19.5
+  },
+  {
+   "t": 124,
+   "type": "slinger",
+   "x": 3.5,
+   "z": 19.5
+  },
+  {
+   "t": 300,
+   "type": "brute",
+   "x": 3.5,
+   "z": 16.5
+  },
+  {
+   "t": 308,
+   "type": "brute",
+   "x": 3.5,
+   "z": 22.5
+  },
+  {
+   "t": 330,
+   "type": "slinger",
+   "x": 3.5,
+   "z": 17.5
+  },
+  {
+   "t": 338,
+   "type": "slinger",
+   "x": 3.5,
+   "z": 21.5
+  },
+  {
+   "t": 346,
+   "type": "slinger",
+   "x": 3.5,
+   "z": 17.5
+  },
+  {
+   "t": 660,
+   "type": "brute",
+   "x": 14,
+   "z": 3.5
+  },
+  {
+   "t": 663,
+   "type": "brute",
+   "x": 14,
+   "z": 3.5
+  },
+  {
+   "t": 666,
+   "type": "brute",
+   "x": 14,
+   "z": 3.5
+  },
+  {
+   "t": 669,
+   "type": "breacher",
+   "x": 14,
+   "z": 3.5
+  },
+  {
+   "t": 672,
+   "type": "breacher",
+   "x": 14,
+   "z": 3.5
+  },
+  {
+   "t": 675,
+   "type": "slinger",
+   "x": 14,
+   "z": 3.5
+  },
+  {
+   "t": 678,
+   "type": "slinger",
+   "x": 14,
+   "z": 3.5
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "name": "stone_pot",
+ "ok": true,
+ "parts": 2,
+ "tris": 252,
+ "tris_by_part": {
+  "band": 84,
+  "pot": 168
+ },
+ "watertight": true,
+ "ms": 11.76,
+ "nodes": [
+  "band",
+  "pot"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/stone_pot.glb forma/assets/stone_pot.forma",
+ "forma_output": "OK [11.76ms] parts=2\n- band: V=44 F=56 WT=ok NM=0 B=0 g=0 vol=0.004 bbox=[-0.19,-0.19,-0.02]..[0.19,0.19,0.02] size=[0.38,0.37,0.04]\n  tags: cap(28) profile(28)\n- pot: V=86 F=98 WT=ok NM=0 B=0 g=0 vol=0.021 bbox=[-0.17,-0.17,-0.16]..[0.17,0.17,0.19] size=[0.34,0.33,0.35]\n  tags: cap(28) profile(70)\ndiff: +band (vol=0.004); +pot (vol=0.021)\n"
+}

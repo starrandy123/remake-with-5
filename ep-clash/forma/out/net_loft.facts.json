@@ -1,0 +1,25 @@
+{
+ "name": "net_loft",
+ "ok": true,
+ "parts": 4,
+ "tris": 1440,
+ "tris_by_part": {
+  "floats": 300,
+  "nets": 916,
+  "posts": 216,
+  "roof": 8
+ },
+ "watertight": true,
+ "ms": 54.91,
+ "nodes": [
+  "floats",
+  "nets",
+  "posts",
+  "roof"
+ ],
+ "warnings": [],
+ "strict": true,
+ "critique": true,
+ "cmd": "forma eval --strict --critique --scene --out forma/out/net_loft.glb forma/assets/net_loft.forma",
+ "forma_output": "OK [54.91ms] parts=4\n- floats: V=160 F=300 WT=ok NM=0 B=0 g=0 vol=0.040 bbox=[-1.13,-1.12,0.20]..[0.53,1.12,0.75] size=[1.66,2.25,0.55]\n  tags: cap(100) profile(200)\n- nets: V=444 F=916 WT=ok NM=0 B=0 g=9 vol=0.021 bbox=[-1.05,-1.02,0.35]..[0.80,1.02,1.85] size=[1.85,2.03,1.50]\n  tags: cap_end(60) cap_start(60) tube(796)\n- posts: V=112 F=216 WT=ok NM=0 B=0 g=0 vol=0.418 bbox=[-1.30,-1.10,0.00]..[1.30,1.10,1.95] size=[2.60,2.20,1.95]\n  tags: back(10) bottom(84) front(10) left(6) right(6) side(96) top(4)\n- roof: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=3.120 bbox=[-1.50,-1.30,1.95]..[1.50,1.30,2.75] size=[3.00,2.60,0.80]\n  tags: bottom(1) side(3) top(1)\ndiff: +floats (vol=0.040); +nets (vol=0.021); +posts (vol=0.418); +roof (vol=3.120)\n"
+}

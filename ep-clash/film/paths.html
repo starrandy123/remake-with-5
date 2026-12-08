@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><title>Stiltwater: A* paths and targets (C4)</title>
+<script>/* C4: a stored replay with each raider's path and target drawn on the grid; the Bulwark's and one Breacher's highlighted; a wall sealed -> blown. */
+const q = new URLSearchParams(location.search); q.set('manual', '1'); q.set('debug', 'paths'); q.set('hud', q.get('hud') || '0'); if (!q.get('replay')) q.set('replay', 'demo_raid'); location.replace('../game/index.html?' + q.toString());</script>
