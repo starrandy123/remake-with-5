@@ -160,6 +160,7 @@ const CHECKS = {
   codeless_keys: { plant: 'nokeyfallback', fresh: true, async fn(p, plant) {
     const out = { problems: [] };
     const o = await open(plant, { viewport: { width: 390, height: 844 } }), page = o.page;
+    // walk-exception: codeless_keys: Playwright keyboard.press always sets code, so a codeless key can only be dispatched
     const send = (type, key, keyCode) => page.evaluate(([t, k, c]) => dispatchEvent(new KeyboardEvent(t, { key: k, code: '', keyCode: c, bubbles: true })), [type, key, keyCode]);
     await page.evaluate(() => { const g = window.__game; g.reset(1); g.load(null); });
     const P0 = await page.evaluate(() => window.__game.state().body.pos); await send('keydown', 'w', 87); await page.evaluate(() => window.__game.step(60)); await send('keyup', 'w', 87); out.walkedM = r2(await page.evaluate((P0) => { const b = window.__game.state().body.pos; return Math.hypot(b.x - P0.x, b.z - P0.z); }, P0));
@@ -169,6 +170,7 @@ const CHECKS = {
     const m = await page.evaluate(() => { const s = window.__game.state(); return { escapes: s.escapes, mash: s.mash, held: s.held }; }); out.mash = m; if (m.escapes !== 1) out.problems.push('8 code-less Space presses did not tear Mo free ' + JSON.stringify(m)); await o.ctx.close();
     const r = await open(plant, { test: false, viewport: { width: 390, height: 844 } }), rp = r.page, st = () => rp.evaluate(() => { const s = window.__game.state(); return { phase: s.phase, t: +s.t.toFixed(2), result: s.result }; });
     await rp.waitForTimeout(600);
+    // walk-exception: codeless_keys: Playwright keyboard.press always sets code, so a codeless key can only be dispatched
     const sendR = (type, key, keyCode) => rp.evaluate(([t, k, c]) => dispatchEvent(new KeyboardEvent(t, { key: k, code: '', keyCode: c, bubbles: true })), [type, key, keyCode]);
     await sendR('keydown', ' ', 32); await sendR('keyup', ' ', 32); await rp.waitForTimeout(500); let s = await st(), n = 0; if (s.phase !== 'running' && s.phase !== 'result') out.problems.push('a code-less Space did not start the round ' + JSON.stringify(s));
     while (s.phase !== 'result' && n++ < 100) { await rp.waitForTimeout(500); s = await st(); } await rp.waitForTimeout(1300);
