@@ -10,6 +10,8 @@ This repo holds playable, original browser games remade for the series "Can I re
 
 `ep-monkey/game` (HAND OVER FIST, three.js + Jolt + Recast, plain ES modules) is in the repo as source and a record only: it has no AGENTS.md, no MCP configs and no published game id of its own in this table yet, so it is not routed here. Read `ep-monkey/README.md`.
 
+`ep-egg/game` (SUNNY SIDE UP, an egg-throw game, three.js + ZzFX, plain ES modules) is likewise in the repo as source and a record only: not routed, no agent kit, not published on NotesMosaic. Read `ep-egg/README.md`.
+
 Each game folder carries AGENTS.md (the framework), CLAUDE.md (imports it), `.mcp.json` (the NotesMosaic MCP, https://notesmosaic.com/mcp), `.cursor/mcp.json`, `.codex/config.toml`, `.gemini/settings.json` and a Claude Code project skill. Open your agent INSIDE the game folder so those files load.
 
 Two doors, the same in every game: in a chat app (claude.ai, the Claude app) the person says "Clone <GAME> on NotesMosaic and make it mine: <change>. Let me play it here." and you use the NotesMosaic tools remix_game, read_game_files, write_game_files, playtest_game, play_game; in a terminal you edit the folder, run its checks, and publish through the same MCP. The details and the honest limits are in the game's AGENTS.md.

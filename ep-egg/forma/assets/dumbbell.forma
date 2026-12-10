@@ -1,0 +1,6 @@
+# the TRAIN dumbbell, 0.62 m long along x, centred on the grip
+bar = cyl(0.03, 0.34, segs=16, axis=x) | mat("db_steel", color=(0.82,0.84,0.9), metallic=0.3, roughness=0.35)
+plate_l = cyl(0.17, 0.09, segs=24, axis=x, at=(-0.2,0,0)) | bevel(all,0.02) | mat("db_plate", color=(1.0,0.45,0.1), metallic=0, roughness=0.4)
+plate_r = cyl(0.17, 0.09, segs=24, axis=x, at=(0.2,0,0)) | bevel(all,0.02) | mat("db_plate", color=(1.0,0.45,0.1), metallic=0, roughness=0.4)
+cap_l = cyl(0.07, 0.06, segs=16, axis=x, at=(-0.27,0,0)) | mat("db_steel", color=(0.82,0.84,0.9), metallic=0.3, roughness=0.35)
+cap_r = cyl(0.07, 0.06, segs=16, axis=x, at=(0.27,0,0)) | mat("db_steel", color=(0.82,0.84,0.9), metallic=0.3, roughness=0.35)

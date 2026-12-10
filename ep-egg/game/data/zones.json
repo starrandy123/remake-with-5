@@ -1,0 +1,9 @@
+{ "zoneHeightU": 80,
+  "zones": [
+    { "id": "rooftops",   "name": "Rooftops",     "range": "30 m - 1 km",              "startLog10m": 0.0,    "luck": 1.0 },
+    { "id": "cloudshelf", "name": "Cloud Shelf",  "range": "1 - 80 km",                "startLog10m": 3.0,    "luck": 1.6 },
+    { "id": "thinblue",   "name": "The Thin Blue","range": "80 - 400 km",              "startLog10m": 4.903,  "luck": 3 },
+    { "id": "moonside",   "name": "Moonside",     "range": "400,000 km - 0.5 light years","startLog10m": 8.602, "luck": 8 },
+    { "id": "fizz",       "name": "The Fizz",     "range": "0.5 - 900 light years",    "startLog10m": 15.675, "luck": 25 }
+  ],
+  "endLog10m": 21.93, "bannerFromM": 1, "luckEnd": 40 }

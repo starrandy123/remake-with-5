@@ -1,0 +1,11 @@
+# a toy satellite: gold foil box, two blue solar-panel wings (each a grid of cells), a dish and an antenna. ~2 m body.
+body = box(1.2,1.2,1.5, at=(0,0,0)) | bevel(all,0.1) | mat("sat_gold", color=(1.0,0.78,0.25), metallic=0.5, roughness=0.3)
+band = box(1.26,1.26,0.12, at=(0,0,0.4)) | mat("sat_band", color=(0.95,0.95,1.0), metallic=0.2, roughness=0.4)
+arm_l = cyl(0.06,0.6,segs=10,axis=x, at=(-0.9,0,0)) | mat("sat_steel", color=(0.82,0.84,0.9), metallic=0.4, roughness=0.35)
+arm_r = cyl(0.06,0.6,segs=10,axis=x, at=(0.9,0,0)) | mat("sat_steel", color=(0.82,0.84,0.9), metallic=0.4, roughness=0.35)
+panel_l = box(2.6,0.06,1.3, at=(-2.5,0,0)) | mat("sat_panel", color=(0.1,0.25,0.75), metallic=0.3, roughness=0.25)
+panel_r = box(2.6,0.06,1.3, at=(2.5,0,0)) | mat("sat_panel", color=(0.1,0.25,0.75), metallic=0.3, roughness=0.25)
+cells = box(0.04,0.09,1.3, at=(-3.7,0,0)) | array(10,(0.26,0,0)) | add(box(0.04,0.09,1.3, at=(1.3,0,0)) | array(10,(0.26,0,0))) | mat("sat_cell", color=(0.8,0.9,1.0), metallic=0, roughness=0.4)
+dish = sphere(0.45,20) | scale(1,1,0.4) | rot(90,0,0) | move(0,-0.7,0.5) | mat("sat_dish", color=(1,1,1), metallic=0.1, roughness=0.4)
+ant = cyl(0.03,0.9,segs=8, at=(0,0,1.2)) | mat("sat_steel", color=(0.82,0.84,0.9), metallic=0.4, roughness=0.35)
+tip = sphere(0.09,10) | move(0,0,1.7) | mat("sat_tip", color=(1,0.3,0.3), emissive=(1,0.2,0.2), emissive_strength=2, metallic=0, roughness=0.3)

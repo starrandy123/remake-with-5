@@ -1,0 +1,2 @@
+# the Moon: a 10 m sphere with 10 cratered cuts. Lit hard from one side by the scene, no paint.
+moon = sphere(10, 56) | cut(sphere(1.6,24), at=(5.5,-8.0,2.5)) | cut(sphere(2.4,24), at=(-3,-9.2,-2)) | cut(sphere(1.2,20), at=(2,-9.6,5)) | cut(sphere(1.8,20), at=(-6.5,-7.2,4.5)) | cut(sphere(1.0,16), at=(8,-5.5,-3)) | cut(sphere(2.0,20), at=(0,-9.7,-5.5)) | cut(sphere(0.9,16), at=(-8.5,-4,-1)) | cut(sphere(1.4,20), at=(6.2,-7,7)) | cut(sphere(1.1,16), at=(-1,-9.4,7.5)) | cut(sphere(1.5,20), at=(3.5,-9.3,-7)) | mat("moon_grey", color=(0.8,0.79,0.76), metallic=0, roughness=0.9)

@@ -1,0 +1,16 @@
+# a blue glass tower (a toy one): 3 x 3 x 16 m on z=0, white window frames, a roof cap, an antenna with a red lamp. Stepped crown.
+body = box(3,3,16, at=(0,0,8)) | bevel(vertical,0.12) | mat("glass_blue", color=(0.03,0.36,1.0), metallic=0.1, roughness=0.18)
+crown = box(2.2,2.2,1.4, at=(0,0,16.7)) | bevel(all,0.1) | mat("glass_blue_light", color=(0.1,0.55,1.0), metallic=0.1, roughness=0.2)
+cap = box(2.5,2.5,0.25, at=(0,0,16.12)) | mat("frame_white", color=(1,1,1), metallic=0, roughness=0.45)
+roof = box(2.5,2.5,0.25, at=(0,0,17.55)) | mat("frame_white", color=(1,1,1), metallic=0, roughness=0.45)
+fh = box(3.06,3.06,0.06, at=(0,0,1.0)) | array(10,(0,0,1.5)) | mat("frame_white", color=(1,1,1), metallic=0, roughness=0.45)
+fv = box(0.06,3.06,16.0, at=(-1.2,0,8.0)) | array(4,(0.8,0,0)) | add(box(3.06,0.06,16.0, at=(0,-1.2,8.0)) | array(4,(0,0.8,0))) | mat("frame_white", color=(1,1,1), metallic=0, roughness=0.45)
+mast = cyl(0.07, 2.6, segs=8, at=(0,0,18.9)) | mat("mast_grey", color=(0.85,0.88,0.95), metallic=0.2, roughness=0.4)
+lamp = sphere(0.18, 12) | move(0,0,20.3) | mat("lamp_red", color=(1,0.2,0.2), emissive=(1,0.15,0.15), emissive_strength=2.0, metallic=0, roughness=0.3)
+# roof props: a water tank on legs, two AC boxes, a helipad with an H, and yellow window glints (raised little lit panes) on the shaft
+tank = cyl(0.42, 0.7, segs=14, at=(0.65,0.6,18.2)) | mat("tank_brown", color=(0.72,0.42,0.22), metallic=0, roughness=0.7)
+tank_legs = cyl(0.04, 0.5, segs=6, at=(0.4,0.35,17.8)) | add(cyl(0.04,0.5,segs=6, at=(0.9,0.35,17.8))) | add(cyl(0.04,0.5,segs=6, at=(0.4,0.85,17.8))) | add(cyl(0.04,0.5,segs=6, at=(0.9,0.85,17.8))) | mat("tank_leg", color=(0.35,0.35,0.4), metallic=0.2, roughness=0.6)
+acbox = box(0.6,0.5,0.4, at=(-0.7,-0.6,17.8)) | bevel(all,0.05) | add(box(0.5,0.5,0.35, at=(-0.55,0.5,17.75)) | bevel(all,0.05)) | mat("ac_grey", color=(0.85,0.87,0.92), metallic=0.1, roughness=0.5)
+helipad = cyl(0.62, 0.03, segs=24, at=(-0.45,0.05,17.69)) | mat("heli_dark", color=(0.2,0.22,0.3), metallic=0, roughness=0.6)
+hmark = box(0.09,0.5,0.02, at=(-0.62,0.05,17.72)) | add(box(0.09,0.5,0.02, at=(-0.28,0.05,17.72))) | add(box(0.4,0.09,0.02, at=(-0.45,0.05,17.72))) | mat("heli_h", color=(1.0,0.9,0.2), emissive=(1.0,0.85,0.1), emissive_strength=0.8, metallic=0, roughness=0.5)
+glint = box(0.32,0.05,0.4, at=(-1.0,-1.54,2.2)) | add(box(0.32,0.05,0.4, at=(0.6,-1.54,5.0))) | add(box(0.32,0.05,0.4, at=(-0.3,-1.54,8.6))) | add(box(0.32,0.05,0.4, at=(0.9,-1.54,12.1))) | add(box(0.32,0.05,0.4, at=(-0.9,-1.54,14.3))) | add(box(0.05,0.32,0.4, at=(1.54,0.5,3.4))) | add(box(0.05,0.32,0.4, at=(1.54,-0.7,9.8))) | mat("glint_yellow", color=(1.0,0.9,0.3), emissive=(1.0,0.85,0.2), emissive_strength=1.2, metallic=0, roughness=0.3)

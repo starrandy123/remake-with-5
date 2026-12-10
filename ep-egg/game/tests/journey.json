@@ -1,0 +1,124 @@
+{
+ "name": "sunnysideup_phase2",
+ "root": "..",
+ "entry": "index.html",
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "ready": {
+  "read": "window.__ready === true"
+ },
+ "readyTimeoutMs": 90000,
+ "settleMs": 800,
+ "stateRead": "({s: __egg.state, level: __egg.level, cracks: __egg.cracks, throws: __egg.throws, pen: __egg.penCount})",
+ "giveState": "({s: __egg.state, alt: __egg.alt, t: __egg.clock})",
+ "screens": {
+  "ground": {
+   "read": "__egg.state === 'ground'"
+  },
+  "meter": {
+   "read": "__egg.state === 'meter'"
+  },
+  "playing": {
+   "read": "__egg.state === 'meter'"
+  },
+  "climb": {
+   "read": "__egg.state === 'up'"
+  },
+  "crack": {
+   "read": "__egg.crackVisible"
+  },
+  "trained": {
+   "read": "__egg.level >= 1 && __egg.state === 'ground'"
+  },
+  "hatch": {
+   "read": "__egg.state === 'hatch'"
+  },
+  "pen": {
+   "read": "__egg.state === 'ground' && __egg.penCount >= 1"
+  }
+ },
+ "start": [
+  {
+   "tap": "#toss"
+  }
+ ],
+ "ends": [
+  {
+   "name": "hatch",
+   "reach": [
+    {
+     "untilRead": "__egg.marker > 0.5",
+     "timeoutS": 10
+    },
+    {
+     "tap": "#bar"
+    },
+    {
+     "until": "climb",
+     "timeoutS": 10
+    },
+    {
+     "until": "crack",
+     "timeoutS": 20
+    },
+    {
+     "until": "hatch",
+     "timeoutS": 10
+    },
+    {
+     "until": "pen",
+     "timeoutS": 15
+    }
+   ],
+   "screen": "pen",
+   "again": {
+    "steps": [
+     {
+      "until": "ground",
+      "timeoutS": 15
+     },
+     {
+      "tap": "#toss"
+     }
+    ],
+    "playing": "playing"
+   }
+  },
+  {
+   "name": "train",
+   "reach": [
+    {
+     "untilRead": "__egg.marker > 0.5",
+     "timeoutS": 10
+    },
+    {
+     "tap": "#bar"
+    },
+    {
+     "until": "ground",
+     "timeoutS": 30
+    },
+    {
+     "hold": {
+      "at": [
+       0.13,
+       0.65
+      ],
+      "ms": 3600
+     }
+    }
+   ],
+   "screen": "trained",
+   "again": {
+    "steps": [
+     {
+      "tap": "#toss"
+     }
+    ],
+    "playing": "playing"
+   }
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+# the egg: a true egg profile (a lathe), pointy end up, centred on its middle. 0.92 m tall, 0.66 wide. Faces: none (rotationally symmetric). Freckles sit on the shell.
+# profile: r(t) = 0.33 * sin(t) * (1 - 0.18*cos(t)) style skew, z = -0.46*cos(t) with the narrow end at the top
+egg = revolve([(0.0001 + 0.33 * sin(pi*i/24) * (1 + 0.16 * cos(pi*i/24)) , -0.46 * cos(pi*i/24)) for i in range(25)], 40) | smooth(60) | mat("egg_cream", color=(1.0, 0.93, 0.76), metallic=0, roughness=0.45)
+def fk(x,y,z,r) = sphere(r, 10) | scale(1,1,0.55) | move(x,y,z)
+freckles = fk(0.2,-0.22,0.1,0.04) | add(fk(-0.18,-0.25,0.22,0.033)) | add(fk(0.05,-0.3,-0.15,0.045)) | add(fk(-0.26,-0.12,-0.1,0.035)) | add(fk(0.27,-0.05,-0.22,0.03)) | add(fk(0.0,-0.2,0.34,0.03)) | add(fk(-0.1,-0.31,-0.3,0.03)) | add(fk(0.15,0.27,0.0,0.04)) | add(fk(-0.2,0.2,0.18,0.035)) | mat("freckle", color=(0.62,0.38,0.2), metallic=0, roughness=0.6)

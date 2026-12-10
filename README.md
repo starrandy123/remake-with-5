@@ -42,6 +42,10 @@ What counts: the build session and its agents, plus the research, script, chat a
 | 4 | Untitled Monkey Game (Roblox), the arm-only climb and the chase | "HAND OVER FIST", a legless ape on Jolt arm locomotion (a port of GorillaLocomotion) chased by a stone guardian. The whole episode 2.9% of the weekly meter (build 2.61% plus the scout, about 0.3%). The source is in `ep-monkey/game`; it has no agent kit yet | [ep-monkey](ep-monkey/README.md) |
 | 5 | Clash of Clans, the base raid | "STILTWATER RAID", an original three-minute raid on a stilt-house harbour village: four raiders of our own, 27 Forma models, a deterministic sim, 26 walls each shown red then green. The whole episode about 2.5% of the weekly meter. The source is in `ep-clash/game` and `ep-clash/sim`; it is private on NotesMosaic, not published yet | [ep-clash](ep-clash/README.md) |
 
+## SUNNY SIDE UP (episode 6, source and record only)
+
+Remake of Throw An Egg Into Space (Roblox): an original egg-throw game, in `ep-egg/game`. It is not published on NotesMosaic, so there is no chat prompt, only the terminal door: `git clone --depth 1 https://github.com/starrandy123/remake-with-5 && cd remake-with-5/ep-egg/game`. Read [ep-egg/README.md](ep-egg/README.md).
+
 ## Play
 
 Episode 2, Long Shot Ranch: https://notesmosaic.com/sim/E5m_TDmc9oGvvPnW

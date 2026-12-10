@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Sunny Side Up</title>
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="stage"></div>
+<canvas id="fx"></canvas>
+<div id="hud">
+  <div id="flash"></div>
+  <div id="top">
+    <div id="banner"><div id="zname">Rooftops</div><div id="pills"><i class="pill"></i><i class="pill"></i><i class="pill"></i></div></div>
+    <div id="luck"><div class="egg"></div><div class="col"><b id="luckv">1.00X</b><span>LUCK</span></div></div>
+    <div id="strength">STR <b id="strv">5</b></div>
+  </div>
+  <div id="distwrap"><div id="dist">0 m</div><div id="distline"></div></div>
+  <div id="meter"><div id="bar"><div id="cap"></div><div id="marker"></div></div><div id="taplabel">TAP!</div></div>
+  <div id="stars"></div>
+  <div id="callout"></div>
+  <div id="floaters"></div>
+  <div id="train"><div class="t1">TRAIN</div><div class="t2">LV <b id="lvlv">0</b></div><div id="xpbar"><i></i></div></div>
+  <div id="bottom"><button id="toss" type="button">TOSS!</button><button id="auto" type="button">AUTO</button></div>
+  <div id="roll"><div id="lucky"><svg class="clover" viewBox="0 0 40 40"><g fill="#3fdc4a" stroke="#0b4d1a" stroke-width="2.2"><circle cx="14" cy="14" r="8.5"/><circle cx="26" cy="14" r="8.5"/><circle cx="14" cy="25" r="8.5"/><circle cx="26" cy="25" r="8.5"/></g><path d="M22 28 Q26 36 31 38" stroke="#0b4d1a" stroke-width="3" fill="none"/></svg>LUCKY!</div><div id="rword"></div><div id="rodds"></div><div id="pname"><span id="pn"></span><span id="pgold">GOLD!</span></div></div>
+  <div id="cash"><b id="cashv">$0</b><span id="ratev">$0/s</span></div>
+  <div id="toast"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

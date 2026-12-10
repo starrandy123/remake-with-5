@@ -1,0 +1,6 @@
+# the launch pad: a white-ringed round pad, 3.4 m across, 0.08 high, top on z=0.08
+disc = cyl(1.7, 0.08, segs=48, at=(0,0,0.04)) | bevel(top_rim,0.02) | mat("pad_face", color=(0.2,0.5,1.0), metallic=0, roughness=0.55)
+ring = torus(1.45, 0.045, 48) | move(0,0,0.085) | mat("pad_ring", color=(1,1,1), metallic=0, roughness=0.4)
+ring2 = torus(0.7, 0.03, 48) | move(0,0,0.085) | mat("pad_ring", color=(1,1,1), metallic=0, roughness=0.4)
+star = cyl(0.3, 0.012, segs=5, at=(0,0,0.088)) | mat("pad_ring", color=(1.0,0.78,0.2), metallic=0, roughness=0.4)
+lamps = sphere(0.07, 10) | move(1.58,0,0.1) | radial(8, axis=z) | mat("pad_lamp", color=(1.0,0.9,0.4), emissive=(1.0,0.8,0.2), emissive_strength=1.5, metallic=0, roughness=0.4)

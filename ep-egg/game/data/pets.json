@@ -1,0 +1,124 @@
+{
+ "note": "DESIGNED (DESIGN.md section 6). w = the base weight, 1 / (the design's 'base odds' N); a pet's chance is its weight times luck^luckExp[rarity], over the sum, so the shown '1 in N' is always the real odds at that luck. earn = $/s. size = height against the other pets (Comet 2.5 = HUGE). dispScale = how big it stands in the pen. luckCap: the luck that counts stops at 40 (a full climb with every gift box is about 290), so mythic stays rare at the top.",
+ "luckExp": {
+  "common": 0,
+  "uncommon": 0.15,
+  "rare": 0.65,
+  "epic": 0.8,
+  "legendary": 0.9,
+  "mythic": 1.0
+ },
+ "rarities": {
+  "common": {
+   "word": "COMMON",
+   "color": "#ffffff",
+   "band": 0
+  },
+  "uncommon": {
+   "word": "UNCOMMON",
+   "color": "#4cff5a",
+   "band": 5
+  },
+  "rare": {
+   "word": "RARE",
+   "color": "#4aa8ff",
+   "band": 20
+  },
+  "epic": {
+   "word": "EPIC",
+   "color": "#b866ff",
+   "band": 100
+  },
+  "legendary": {
+   "word": "LEGENDARY",
+   "color": "#ff9a1f",
+   "band": 400
+  },
+  "mythic": {
+   "word": "MYTHIC",
+   "color": "rainbow",
+   "band": 1500
+  }
+ },
+ "pets": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "rarity": "common",
+   "baseN": 2,
+   "earn": 1,
+   "size": 1.0,
+   "dispScale": 1.3
+  },
+  {
+   "id": "ribbit",
+   "name": "Ribbit",
+   "rarity": "common",
+   "baseN": 3,
+   "earn": 2,
+   "size": 1.0,
+   "dispScale": 1.3
+  },
+  {
+   "id": "dash",
+   "name": "Dash",
+   "rarity": "uncommon",
+   "baseN": 8,
+   "earn": 5,
+   "size": 1.0,
+   "dispScale": 1.3
+  },
+  {
+   "id": "wad",
+   "name": "Wad",
+   "rarity": "uncommon",
+   "baseN": 12,
+   "earn": 7,
+   "size": 1.0,
+   "dispScale": 1.3
+  },
+  {
+   "id": "lune",
+   "name": "Lune",
+   "rarity": "rare",
+   "baseN": 40,
+   "earn": 25,
+   "size": 1.0,
+   "dispScale": 1.3
+  },
+  {
+   "id": "orbit",
+   "name": "Orbit",
+   "rarity": "epic",
+   "baseN": 150,
+   "earn": 90,
+   "size": 1.0,
+   "dispScale": 1.3
+  },
+  {
+   "id": "comet",
+   "name": "Comet",
+   "rarity": "legendary",
+   "baseN": 600,
+   "earn": 400,
+   "size": 2.5,
+   "dispScale": 0.7
+  },
+  {
+   "id": "fizzle",
+   "name": "Fizzle",
+   "rarity": "mythic",
+   "baseN": 2500,
+   "earn": 2500,
+   "size": 1.0,
+   "dispScale": 1.3,
+   "minAlt": 4
+  }
+ ],
+ "gold": {
+  "p": 0.05,
+  "mult": 2
+ },
+ "penCap": 7,
+ "luckCap": 40
+}

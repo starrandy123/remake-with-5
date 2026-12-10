@@ -42,7 +42,7 @@ ALLOW_HOSTS = {
 # A whole shipped game (ep-fighter/game) is third-party-heavy: lock-file integrity strings, asset hashes, upstream
 # docs and CI links, and binary art/wasm. For files under these prefixes ONLY these hit kinds are waived, and every
 # waiver is counted and printed. Paths, emails, names, IPs, UUIDs, tokens and service/deploy words are never waived.
-GAME_PREFIXES = ("ep-fighter/game/", "ep2-snipe/game/", "ep-monkey/game/", "ep-clash/")
+GAME_PREFIXES = ("ep-fighter/game/", "ep2-snipe/game/", "ep-monkey/game/", "ep-clash/", "ep-egg/")
 GAME_WAIVED_KINDS = {"hex id (8+ chars, letters and digits)", "long base64/secret-looking string",
                      "hostname not on the allowlist", "binary or non-UTF-8 file in the repo",
                      "remote-access / deploy detail", "service identifier", "IPv4 address"}
