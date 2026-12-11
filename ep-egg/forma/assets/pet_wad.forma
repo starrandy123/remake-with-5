@@ -14,4 +14,4 @@ flipper_r = sphere(0.09,12) | scale(0.4,0.9,1.5) | move(-0.27,0.0,0.3) | mat("wa
 feet = box(0.12,0.17,0.04) | bevel(all,0.014) | move(0.1,-0.08,0.02) | add(box(0.12,0.17,0.04) | bevel(all,0.014) | move(-0.1,-0.08,0.02)) | mat("wad_beak", color=(1.0,0.6,0.1), metallic=0, roughness=0.45)
 scarf = torus(0.19,0.05,28) | scale(1.0,0.95,0.8) | move(0,-0.005,0.335) | mat("wad_scarf", color=(0.95,0.2,0.25), metallic=0, roughness=0.5)
 scarftail = box(0.075,0.04,0.2) | bevel(all,0.012) | move(0.1,-0.2,0.24) | mat("wad_scarf", color=(0.95,0.2,0.25), metallic=0, roughness=0.5)
-scarfstripe = box(0.077,0.042,0.035) | move(0.1,-0.2,0.2) | add(box(0.077,0.042,0.035) | move(0.1,-0.2,0.14)) | mat("wad_scarf2", color=(1.0,0.95,0.9), metallic=0, roughness=0.5)
+scarfband = box(0.077,0.042,0.035) | move(0.1,-0.2,0.2) | add(box(0.077,0.042,0.035) | move(0.1,-0.2,0.14)) | mat("wad_scarf2", color=(1.0,0.95,0.9), metallic=0, roughness=0.5)

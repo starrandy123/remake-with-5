@@ -2,7 +2,7 @@
 pole = cyl(0.04,2.6,segs=8, at=(0,0,1.3)) | mat("flag_pole", color=(0.9,0.9,0.95), metallic=0.3, roughness=0.4)
 knob = sphere(0.07,10) | move(0,0,2.62) | mat("flag_pole", color=(0.9,0.9,0.95), metallic=0.3, roughness=0.4)
 cloth = box(1.3,0.03,0.85, at=(0.68,0,2.1)) | mat("flag_cloth", color=(1.0,0.35,0.25), metallic=0, roughness=0.6)
-stripe = box(1.3,0.035,0.28, at=(0.68,0,2.1)) | mat("flag_stripe", color=(1.0,0.95,0.9), metallic=0, roughness=0.6)
+band = box(1.3,0.035,0.28, at=(0.68,0,2.1)) | mat("flag_band", color=(1.0,0.95,0.9), metallic=0, roughness=0.6)
 def rb(sx,sy,sz,x,y,z,w) = box(sx,sy,sz, at=(x,y,z)) | bevel(all,w)
 a_body = rb(0.5,0.34,0.55, 2.2,0,0.7,0.1) | mat("suit_white", color=(0.97,0.97,1.0), metallic=0, roughness=0.5)
 a_legs = rb(0.44,0.3,0.4, 2.2,0,0.2,0.08) | mat("suit_white", color=(0.97,0.97,1.0), metallic=0, roughness=0.5)

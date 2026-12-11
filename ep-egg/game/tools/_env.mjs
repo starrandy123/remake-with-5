@@ -1,6 +1,5 @@
-// Shared by the film and check tools: playwright (and sharp) come from the folder in PROVEN_STACK, any folder where `npm i playwright sharp` was run (the game folder carries no node_modules); the static server is the local _serve.mjs.
-import os from 'node:os';
+// Shared by Builder B's tools: playwright and the static server come from <proven-stack> (the game folder carries no node_modules).
 import { createRequire } from 'node:module';
-const PS = process.env.PROVEN_STACK || (os.homedir() + '/Documents/proven-stack');
+const PS = process.env.PROVEN_STACK || process.cwd();
 export const pw = createRequire(PS + '/package.json')('playwright');
-export const { serve } = await import('./_serve.mjs');
+export const { serve } = await import(PS + '/tools/serve.mjs');

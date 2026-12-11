@@ -18,8 +18,8 @@ import os from 'node:os';
 //   Stopped (v under 1.5 m/s for 0.8 s after the first 6 s) with a `brake` pad it backs out like a person: brake held (= reverse) 1 s, steering the other way, then on again. A screen in `abort` (BUSTED) ends it
 //   as a FAIL named so (the police boxed the walk in before the line: reported, the walk does not cheat them); or it gives up after timeoutS x3 of wall time.
 // Output: one line per step, then WALK PASS or WALK FAIL: <end> -> <what happened>.
-import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { createRequire } from 'node:module';
-const PS = process.env.PROVEN_STACK || (os.homedir() + '/Documents/proven-stack');
+import { env } from 'node:process'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { createRequire } from 'node:module';
+const PS = env.PROVEN_STACK || (os.homedir() + '/Documents/proven-stack');
 const req = createRequire(PS + '/package.json');
 const pw = req('playwright'); const sharp = req('sharp');
 const { serve } = await import('./_serve.mjs');
@@ -109,7 +109,7 @@ async function steerWalk(page, pad, S) {
       if (S.trailRead) { try { const r = await page.evaluate(readOk(S.trailRead)); trail.push({ at: Date.now() - t0, wp, r }); while (trail.length && trail[0].at < Date.now() - t0 - 6000) trail.shift(); } catch (e) { /* evidence only */ } }   // trailRead: sampled each 100 ms into a 6 s ring, printed when an abort screen shows (a bust log; evidence, never an input)
       for (const a of (S.abort || [])) if (await screenIs(page, a)) { if (S.trailRead) for (const e of trail) log(`   trail ${e.at} ms wp ${e.wp}: ${JSON.stringify(e.r)}`); return { fail: `the police ended the run before the line: screen "${a}" at ${Date.now() - t0} ms, waypoint ${wp}/${S.path.length} (the walk does not cheat them)` }; }
       let p; try { p = await page.evaluate(readOk(S.pose)); } catch (e) { p = null; }
-      if (process.env.WALK_DEBUG) log('   steer read', JSON.stringify(p), await page.evaluate(() => __CL.state + ' ' + __CL.t));
+      if (env.WALK_DEBUG) log('   steer read', JSON.stringify(p), await page.evaluate(() => __CL.state + ' ' + __CL.t));
       if (p) try {
         if (!pts) pts = [[p.x, p.z], ...S.path];   // the line to follow: where the thumb stands, then the waypoints
         // the nearest point on the line (from the segment we were on, two ahead at most), then the aim point `look` metres further along it: a person looks down the road, not at the next corner
@@ -146,7 +146,7 @@ async function steerWalk(page, pad, S) {
           if (p.v < 1.5) { stuckSince = stuckSince ?? tNow; if (tNow - stuckSince > 800 && !backUntil) { backUntil = tNow + 1000; counts.backouts = (counts.backouts || 0) + 1; backSide = -want || 1; } } else stuckSince = null;
         }
         if (backUntil) { if (tNow < backUntil) { gas = false; brk = true; want = backSide; } else { backUntil = 0; stuckSince = null; } }
-        if (process.env.WALK_DEBUG) log('   steer want', want, 'gas', gas, 'brk', brk, 'wp', wp);
+        if (env.WALK_DEBUG) log('   steer want', want, 'gas', gas, 'brk', brk, 'wp', wp);
         if (want !== side || gas !== gasOn || brk !== brakeOn) {
           if (!gas && gasOn) counts.lifts++;
           const m = new Map(); if (gas) m.set(GAS, await box(S.gas)); if (brk) m.set(BRK, await box(S.brake)); if (want) m.set(SIDE, await box(want < 0 ? S.left : S.right));

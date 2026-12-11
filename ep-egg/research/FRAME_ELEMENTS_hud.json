@@ -1,0 +1,312 @@
+{
+ "measured_at": "2026-12-10",
+ "source": "reel/source_original/yt1_351-366.mp4 (4K 60 fps, release at 1.5667 s), the frames of research/frame_inventory_original_A.jpg and _B.jpg read at full size (each sheet tile = a 1280x720 reading of one 16:9 video frame). See WHOLE_FRAME_HUD_SOURCES.md for how.",
+ "frame": "Every box is [x, y, w, h] as a FRACTION OF THE WHOLE 16:9 FRAME (x, w of the width; y, h of the height). At 0.6 s and 1.62 s their 3D picture is letterboxed (black bars at y 0-0.111 and 0.889-1) and the TRIPLE TOSS bar lives in the lower bar, so the whole frame is the one frame both games share: ours is 1920x1080 full-bleed. A box is read to about +-0.008.",
+ "tolerance": "ours is within 25% of theirs: width and height each within 25% of theirs, the centre within 25% of their width (x) and of their height (y) of their centre. An element carries 'check' to say which of x, y, w, h are compared (a position that depends on the game's own state, like the pickup's, is not).",
+ "moments": {
+  "meter": {
+   "theirs_s": 0.6,
+   "after_release_s": -0.97,
+   "what": "ground, the meter running (state meter), marker near the top"
+  },
+  "climb": {
+   "theirs_s": 1.9,
+   "after_release_s": 0.33,
+   "what": "the first flight frame after the cut"
+  },
+  "peak": {
+   "theirs_s": 10.0,
+   "after_release_s": 8.43,
+   "what": "late in the flight, 26B ly"
+  },
+  "fall": {
+   "theirs_s": 13.0,
+   "after_release_s": 11.43,
+   "what": "after the peak"
+  },
+  "x2": {
+   "theirs_s": 6.57,
+   "after_release_s": 5.0,
+   "what": "an x2 luck is active"
+  }
+ },
+ "elements": {
+  "meter_bar": {
+   "moment": "meter",
+   "ours": "#bar",
+   "box": [
+    0.609,
+    0.264,
+    0.06,
+    0.49
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h"
+   ],
+   "note": "rounded bar, green-yellow-red, diagonal stripes, rainbow cap; their marker is wider than the bar (x 0.602-0.678)"
+  },
+  "tap_label": {
+   "moment": "meter",
+   "ours": "#taplabel",
+   "box": [
+    0.602,
+    0.782,
+    0.077,
+    0.051
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h"
+   ],
+   "note": "TAP! white, thick black outline, under the bar"
+  },
+  "strength_badge": {
+   "moment": "meter",
+   "ours": "#strength",
+   "box": [
+    0.017,
+    0.806,
+    0.156,
+    0.058
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h"
+   ],
+   "note": "flexed arm + number + gear + (xN), bottom left"
+  },
+  "triple_bar": {
+   "moment": "meter",
+   "ours": "#trow",
+   "box": [
+    0.315,
+    0.917,
+    0.369,
+    0.056
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h"
+   ],
+   "note": "TRIPLE TOSS, the OFF toggle, DETAILS"
+  },
+  "cancel": {
+   "moment": "meter",
+   "ours": "#cancel",
+   "box": [
+    0.022,
+    0.931,
+    0.07,
+    0.031
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h"
+   ],
+   "note": "grey CANCEL at the left of the bar, only while the meter runs"
+  },
+  "booster_card": {
+   "moment": "meter",
+   "ours": "#boost",
+   "box": [
+    0.754,
+    0.031,
+    0.222,
+    0.24
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h"
+   ],
+   "note": "clover + 100x LUCK / TAP TO USE 1, the N LEFT pill, DETAILS, top right; gone once the egg is released"
+  },
+  "counter_text": {
+   "moment": "climb",
+   "ours": "#dist",
+   "text": true,
+   "box": [
+    0.455,
+    0.271,
+    0.09,
+    0.042
+   ],
+   "check": [
+    "y",
+    "h"
+   ],
+   "note": "2.23 km, small white text just over the line (the text's width depends on the number, so only y and h are compared here; the peak moment compares the width)"
+  },
+  "counter_line": {
+   "moment": "climb",
+   "ours": "#distline",
+   "box": [
+    0.03,
+    0.329,
+    0.94,
+    0.004
+   ],
+   "check": [
+    "x",
+    "y",
+    "w"
+   ],
+   "note": "full-width white line with tick ends"
+  },
+  "pills": {
+   "moment": "peak",
+   "ours": "#pills",
+   "box": [
+    0.353,
+    0.088,
+    0.294,
+    0.044
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h"
+   ],
+   "note": "three pills I II III, settled (read at 10 s and 13 s; at 1.9 s they are the same box)"
+  },
+  "egg_card": {
+   "moment": "peak",
+   "ours": "#luck",
+   "box": [
+    0.748,
+    0.081,
+    0.243,
+    0.197
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h"
+   ],
+   "note": "egg icon, egg name, zone chip, rainbow gem + 180X LUCK (100x)"
+  },
+  "zone_title": {
+   "moment": "peak",
+   "ours": "#zrow",
+   "box": [
+    0.387,
+    0.025,
+    0.227,
+    0.051
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h"
+   ],
+   "note": "The Glitch + its icon, settled (The Universe in the 13 s frame is [0.363, 0.028, 0.281, 0.063]: a longer name, the same font)"
+  },
+  "zone_title_text_peak": {
+   "moment": "peak",
+   "ours": "#zname",
+   "box": [
+    0.387,
+    0.025,
+    0.16,
+    0.051
+   ],
+   "check": [
+    "y",
+    "h"
+   ],
+   "note": "the name alone, settled: 0.16 of the width for The Glitch, 0.207 for The Universe"
+  },
+  "counter_text_peak": {
+   "moment": "peak",
+   "ours": "#dist",
+   "text": true,
+   "box": [
+    0.416,
+    0.264,
+    0.169,
+    0.042
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h"
+   ],
+   "note": "26B LIGHT YRS"
+  },
+  "pickup_badge": {
+   "moment": "x2",
+   "ours": ".pb",
+   "box": [
+    0.047,
+    0.53,
+    0.125,
+    0.22
+   ],
+   "check": [
+    "w",
+    "h",
+    "y"
+   ],
+   "note": "round badge (gift + clover + tap hand, x2 LUCK pill, white rays) stands left of centre the whole time an x2 is active: read at 6.57 s (+5.0 s after release: x .047-.172, y .53-.75) and 8.57 s (x .25-.375, y .555-.78); the centre drifts across .08-.34, so x is a range",
+   "xrange": [
+    0.08,
+    0.34
+   ]
+  },
+  "best_tile": {
+   "moment": "climb",
+   "ours": "#besttile",
+   "box": [
+    0.01,
+    0.247,
+    0.229,
+    0.128
+   ],
+   "check": [
+    "x",
+    "w",
+    "h"
+   ],
+   "note": "icon + name + number tile at the left, read at 6 s ('Into the Void 21.5M LIGHT YRS'); ours says Your best + the number. y follows the red line, so it is not compared"
+  },
+  "best_line": {
+   "moment": "climb",
+   "ours": "#bestline",
+   "box": [
+    0.088,
+    0.344,
+    0.877,
+    0.004
+   ],
+   "check": [
+    "x_span_ok"
+   ],
+   "note": "RED line across the frame above the white counter line (0.132 of the height above it at 10 s)"
+  }
+ },
+ "zone_title_punch": {
+  "entry_text_fraction_of_width": 0.44,
+  "source_frame": "3.5 s: The Universe text [0.207, 0.021, 0.438, 0.09] with its pills [0.617 wide]",
+  "settled_text_fraction_of_width": [
+   0.16,
+   0.207
+  ],
+  "settles_within_s": "about 0.6 (the editor zooms in on the entry, so the exact curve is read as 'big then small within a second')"
+ }
+}

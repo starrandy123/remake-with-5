@@ -1,7 +1,7 @@
 // look/hatch.mp4: from the crack through the roll, the reveal and the hop to the pen, frame-stepped at 30 fps on the held clock, 1170x2532, encoded with ffmpeg.
 // ?save=late&seed=4255 : the pure roll gives a GOLD Fizzle at 1 in 104 (MYTHIC, LUCKY!, GOLD!). The throw itself is real taps and is not filmed. node game/tools/film_hatch.mjs <out.mp4> [frames dir]
 import { pw, serve } from './_env.mjs'; import fs from 'node:fs'; import path from 'node:path'; import { execSync } from 'node:child_process';
-const outMp4 = path.resolve(process.argv[2] || '../reel/capture/look/hatch.mp4'); const dir = path.resolve(process.argv[3] || '/tmp/ep-egg-scratch/hatch_frames'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+const outMp4 = path.resolve(process.argv[2] || '../reel/capture/look/hatch.mp4'); const dir = path.resolve(process.argv[3] || (process.env.TMPDIR || ".") + "/hatch_frames"); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
 const { server, url } = await serve(new URL('..', import.meta.url).pathname);
 const b = await pw.chromium.launch({ args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true }); const p = await ctx.newPage(); p.on('pageerror', (e) => console.log('PAGEERR', e.message));

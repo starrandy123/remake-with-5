@@ -1,7 +1,7 @@
 // look/pen_moving.mp4: the full pen (7 pets) on the ground view, filmed moving, frame-stepped at 30 fps on the held clock, 1170x2532, ffmpeg.
 // AUTO plays unfilmed until seven stand (?save=late&seed=22, the seed look/14 used), then 3.5 s are filmed. node game/tools/film_pen.mjs <out.mp4> [frames dir]
 import { pw, serve } from './_env.mjs'; import fs from 'node:fs'; import path from 'node:path'; import { execSync } from 'node:child_process';
-const outMp4 = path.resolve(process.argv[2] || '../reel/capture/look/pen_moving.mp4'); const dir = path.resolve(process.argv[3] || '/tmp/ep-egg-scratch/pen_frames'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+const outMp4 = path.resolve(process.argv[2] || '../reel/capture/look/pen_moving.mp4'); const dir = path.resolve(process.argv[3] || (process.env.TMPDIR || ".") + "/pen_frames"); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
 const { server, url } = await serve(new URL('..', import.meta.url).pathname);
 const b = await pw.chromium.launch({ args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true }); const p = await ctx.newPage(); p.on('pageerror', (e) => console.log('PAGEERR', e.message));

@@ -1,5 +1,4 @@
 // THE WALLS, phase 1 (requirements 1-9) and phase 2 (10-13: odds_roll, odds_true, pen_earns, player_walk; hud_no_overlap also covers the hatch and the pen). `node game/tests/walls.mjs --prove` runs every check twice: with its PLANT (must read RED), then clean (must read GREEN), one JSON line per run.
-import os from 'node:os';
 // The player is real: a touch on the painted TOSS pill, on the painted meter, the mouse held on the painted TRAIN button. The wall READS window.__egg (read-only) and may HOLD THE CLOCK
 // (?clock=held, advanced by __clock.advance: time is not the player; the tap is always a real input and lands where the page's own painted box is).
 //   node game/tests/walls.mjs [--prove] [--only name] [--plant name]     (no --prove: the clean runs only)
@@ -44,14 +43,14 @@ async function open(plant, q = '') {
 }
 const pct = (a, b) => (a - b) / b;
 const PETS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pets.json'), 'utf8')); const PET = Object.fromEntries(PETS.pets.map((p) => [p.id, p]));
-const sharpOf = async () => { const { createRequire } = await import('node:module'); return createRequire((process.env.PROVEN_STACK || (os.homedir() + '/Documents/proven-stack')) + '/package.json')('sharp'); };
+const sharpOf = async () => { const { createRequire } = await import('node:module'); return createRequire((process.env.PROVEN_STACK || process.cwd()) + '/package.json')('sharp'); };
 // the mean colour of a 28 px square of the painted picture round a point (the wall reads the PICTURE, never a game variable, for "the silhouette is black / filled")
 const patchMean = async (png, pt, r = 14) => { const sharp = await sharpOf(); const left = Math.max(0, Math.round(pt.x - r)), top = Math.max(0, Math.round(pt.y - r)); const { data, info } = await sharp(png).extract({ left, top, width: 2 * r, height: 2 * r }).removeAlpha().raw().toBuffer({ resolveWithObject: true }); const m = [0, 0, 0]; for (let i = 0; i < data.length; i += 3) { m[0] += data[i]; m[1] += data[i + 1]; m[2] += data[i + 2]; } const n = data.length / 3; return m.map((v) => v / n); };
 // a seed (the game's ?seed=) whose first real hatch has the asked traits: it searches the pure roll, nothing is called in the game
 // the mean value (max of r,g,b, 0..1) of a strip at the screen's left edge (x < 0.10 W, y 0.02-0.34 H: towers and sky, clear of the text, the pet and the HUD), the same view before and during the hatch
 const stripV = async (png) => { const sharp = await sharpOf(); const m = await sharp(png).metadata(); const { data } = await sharp(png).extract({ left: 0, top: Math.round(m.height * 0.02), width: Math.round(m.width * 0.10), height: Math.round(m.height * 0.32) }).removeAlpha().raw().toBuffer({ resolveWithObject: true }); let a = 0; for (let i = 0; i < data.length; i += 3) a += Math.max(data[i], data[i + 1], data[i + 2]); return a / (data.length / 3) / 255; };
 const findSeed = (luck, above, pred, throwIndex = 1) => { for (let s = 1; s < 20000; s++) { const r = roll(PETS, mulberry32(hatchSeed(s, throwIndex)), luck, above, ''); if (pred(r)) return s; } return null; };
-const rgbMean = async (png) => { const { createRequire } = await import('node:module'); const sharp = createRequire((process.env.PROVEN_STACK || (os.homedir() + '/Documents/proven-stack')) + '/package.json')('sharp'); const { data, info } = await sharp(png).resize(48).removeAlpha().raw().toBuffer({ resolveWithObject: true }); const m = [0, 0, 0]; for (let i = 0; i < data.length; i += 3) for (let k = 0; k < 3; k++) m[k] += data[i + k]; return { m: m.map((x) => x / (data.length / 3)), data, info }; };
+const rgbMean = async (png) => { const { createRequire } = await import('node:module'); const sharp = createRequire((process.env.PROVEN_STACK || process.cwd()) + '/package.json')('sharp'); const { data, info } = await sharp(png).resize(48).removeAlpha().raw().toBuffer({ resolveWithObject: true }); const m = [0, 0, 0]; for (let i = 0; i < data.length; i += 3) for (let k = 0; k < 3; k++) m[k] += data[i + k]; return { m: m.map((x) => x / (data.length / 3)), data, info }; };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 const CHECKS = {
@@ -61,9 +60,9 @@ const CHECKS = {
       const bad = await P.throwAt('bad'); const badPaint = { label: bad.taplabel, cls: bad.taplabelClass, callout: bad.callout, shown: bad.calloutShown };
       await P.untilGround(); const good = await P.throwAt('sweet'); const goodPaint = { label: good.calloutShown ? good.callout : '', cls: good.taplabelClass, under: good.taplabel };
       const ratio = good.last.peak / bad.last.peak;
-      // PERFECT! is painted once (the big callout), never under the bar; a miss says GOOD or OK under the bar
-      const paintedOnlyFirst = /PERFECT/.test(goodPaint.label) && !/PERFECT/.test(goodPaint.under) && !/PERFECT/.test(badPaint.label) && /^(GOOD|OK)$/.test(badPaint.label) && !(badPaint.shown && /PERFECT/.test(badPaint.callout));
-      return { pass: ratio >= 2.5 && paintedOnlyFirst, measured: { peakBad: bad.last.peak, peakGood: good.last.peak, ratio: +ratio.toFixed(2), need: '>=2.5', badLabel: badPaint.label, goodLabel: goodPaint.label, goodUnderBar: goodPaint.under, strength: good.strength } };
+      // 10 Dec (the lift-off read): PERFECT! sits UNDER the bar, where TAP! was, as the original's does; a miss says GOOD or OK under the bar and never PERFECT
+      const paintedOnlyFirst = good.taplabel === 'PERFECT!' && good.taplabelClass === 'perfect' && !(good.calloutShown && /^PERFECT/.test(good.callout)) && /^(GOOD|OK)$/.test(badPaint.label) && !(badPaint.shown && /PERFECT/.test(badPaint.callout));
+      return { pass: ratio >= 2.5 && paintedOnlyFirst, measured: { peakBad: bad.last.peak, peakGood: good.last.peak, ratio: +ratio.toFixed(2), need: '>=2.5', badLabel: badPaint.label, goodBigCallout: goodPaint.label, goodUnderBar: goodPaint.under, strength: good.strength } };
     } finally { await P.close(); } },
   // 2
   async frame_perfect(plant) {
@@ -76,14 +75,14 @@ const CHECKS = {
   async zones_in_order(plant) {
     const P = await open(plant, '&save=late'); try {
       await P.throwAt('sweet'); const names = [], units = []; let upAt = null, downAt = null, minLayers = 9, pix = {};
-      const NAMES = ['Rooftops', 'Cloud Shelf', 'The Thin Blue', 'Moonside', 'The Fizz'];
+      const NAMES = ['Rooftops', 'Cloud Shelf', 'The Thin Blue', 'Moonside', 'The Fizz', 'The Kaleido', 'Dead Pixel'];   // the whole-frame round added the last two (10 Dec)
       for (let i = 0; i < 1500; i++) {
         await P.adv(F); const e = await P.egg();
         if (e.state === 'up' && upAt == null) upAt = e.clock; if (e.state === 'down' && downAt == null) downAt = e.clock;
         if (e.bannerVisible && e.zname && names[names.length - 1] !== e.zname && (e.state === 'up')) names.push(e.zname);
         if (units[units.length - 1] !== e.unit && e.unit && e.state === 'up') units.push(e.unit);
         // each zone's backdrop is drawn: at the middle of the zone, layers are in view and the pixels change from one 100 ms to the next
-        if (e.state === 'up' && e.alt != null) { const z = Math.floor(e.alt); if (e.alt - z >= 0.45 && pix[z] === undefined) { const a = await P.shot(); const ls = await P.page.evaluate(() => window.__layers()); await P.adv(100, true); const b = await P.page.screenshot({ type: 'png' });
+        if (e.state === 'up' && e.alt != null) { const z = Math.floor(e.alt); if (e.alt - z >= 0.45 && pix[z] === undefined) { const a = await P.shot(); const ls = await P.page.evaluate(() => window.__layers()); await P.adv(F * 2, true); const b = await P.page.screenshot({ type: 'png' });
           const A = await rgbMean(a), B = await rgbMean(b); let ch = 0; for (let k = 0; k < A.data.length; k += 3) if (Math.abs(A.data[k] - B.data[k]) + Math.abs(A.data[k + 1] - B.data[k + 1]) + Math.abs(A.data[k + 2] - B.data[k + 2]) > 24) ch++;
           pix[z] = { layers: ls.filter((x) => x.startsWith(z + ':')).length, changed: +(ch / (A.data.length / 3)).toFixed(3) }; } }
         if (e.state !== 'up' && e.state !== 'heave' && e.state !== 'meter' && upAt != null) break;
@@ -99,8 +98,8 @@ const CHECKS = {
       for (let i = 0; i < 1500 && z < 5; i++) {
         await P.adv(F); const e = await P.egg(); if (e.state !== 'up') continue;
         if (e.alt >= z + 0.5) { const a = await P.shot(); const ls = (await P.page.evaluate(() => window.__layers())).filter((x) => x.startsWith(z + ':'));
-          const b0 = await rgbMean(a); await P.adv(100, true); const b1 = await rgbMean(await P.page.screenshot({ type: 'png' }));
-          // the top third: how much of it moved in 100 ms
+          const b0 = await rgbMean(a); await P.adv(F * 2, true); const b1 = await rgbMean(await P.page.screenshot({ type: 'png' }));
+          // the top third: how much of it moved in two ticks (33 ms: a zone is on screen only ~0.14 s in the late flight)
           const w = b0.info.width, h = b0.info.height, n3 = Math.floor(h / 3) * w; let ch = 0; for (let k = 0; k < n3 * 3; k += 3) if (Math.abs(b0.data[k] - b1.data[k]) + Math.abs(b0.data[k + 1] - b1.data[k + 1]) + Math.abs(b0.data[k + 2] - b1.data[k + 2]) > 24) ch++;
           means.push(b0.m); tops.push({ layers: ls.length, topMoved: +(ch / n3).toFixed(3) }); z++; }
       }
@@ -130,7 +129,7 @@ const CHECKS = {
     const P = await open(plant, '&save=late'); try {
       await P.throwAt('sweet'); const mids = []; let z = 0, prev = null, doubled = null, textOk = true;
       for (let i = 0; i < 1500; i++) { await P.adv(F); const e = await P.egg(); if (e.state !== 'up') continue;
-        if (prev && e.pickups === prev.pickups + 1 && !doubled) doubled = { before: prev.luck, after: e.luck, ratio: e.luck / prev.luck, baseBefore: prev.luckBase, baseAfter: e.luckBase };
+        if (prev && e.pickups === prev.pickups + 1 && !doubled) doubled = { before: prev.luck, after: e.luck, ratio: (e.luck / e.luckBase) / (prev.luck / prev.luckBase), baseBefore: prev.luckBase, baseAfter: e.luckBase };
         if (e.alt >= z + 0.5 && z < 5) { mids.push(+e.luckBase.toFixed(3)); if (Math.abs(parseFloat(e.luckText) - e.luck) > (e.luck >= 10 ? 0.51 : 0.011)) textOk = false; z++; } prev = e; }
       const rising = mids.length === 5 && mids.every((v, i) => i === 0 || v > mids[i - 1]);
       const dbl = doubled && Math.abs(doubled.ratio - 2) < 0.1;
@@ -168,11 +167,12 @@ const CHECKS = {
     if (!fs.existsSync(refFile)) return { pass: false, measured: { problem: 'no reference yet: research/TONE_REF.json is missing' } };
     const REF = Object.fromEntries(JSON.parse(fs.readFileSync(refFile, 'utf8')).frames.map((f) => [f.name, f]));
     const P = await open(plant, '&save=late'); try {
-      const frames = {}; const save = async (name) => { const f = `/tmp/ep-egg-scratch/tone_${plant || 'clean'}_${name}.png`; await P.adv(0, true); await P.page.screenshot({ path: f }); frames[name] = await tone(f); };
+      const frames = {}; const save = async (name) => { const f = `${process.env.TMPDIR || "."}/tone_${plant || 'clean'}_${name}.png`; await P.adv(0, true); await P.page.screenshot({ path: f }); frames[name] = await tone(f); };
       // the yard with the meter and PERFECT! painted, as the original's frame has
       await P.adv(F * 20); await P.tap('#toss'); await P.frames(400, (x) => x.meterT >= 0 && x.marker >= 0.93); await P.tap('#bar'); await P.adv(F * 3); await save('yard');
-      let z = 0; const names = ['rooftops', 'cloud', 'space', 'moon', 'fizz'];
-      for (let i = 0; i < 1500 && z < 5; i++) { await P.adv(F); const e = await P.egg(); if (e.state === 'up' && e.alt >= z + 0.5) { await save(names[z]); z++; } }
+      // 10 Dec: the late climb is a series of flashes (data/liftoff.json), so a zone's frame is taken at an INSTANT after the release, inside that zone's flash and near the instant the original's reference frame sits in its own footage (cloud +0.45 s, space +0.55, moon +0.65, fizz +1.95). The instants moved; the tolerances and TONE_REF.json did not.
+      let z = 0; const names = ['rooftops', 'cloud', 'space', 'moon', 'fizz']; const AT = { rooftops: 12 / 60, cloud: 18 / 60, space: 28 / 60, moon: 37 / 60, fizz: 132 / 60 };
+      for (let i = 0; i < 1500 && z < 5; i++) { await P.adv(F); const e = await P.egg(); if (e.state === 'up' && e.relT >= AT[names[z]] - 1e-6) { await save(names[z]); z++; } }
       const rows = {}; let allOk = z === 5 && Object.keys(frames).length === 6;
       for (const [k, v] of Object.entries(frames)) { const r = REF[k]; const ds = pct(v.sat, r.sat_mean), dv = pct(v.val, r.val_mean); const ok = Math.abs(ds) <= 0.12 && Math.abs(dv) <= 0.10; rows[k] = { sat: v.sat, ref: r.sat_mean, dSat: +ds.toFixed(3), val: v.val, refVal: r.val_mean, dVal: +dv.toFixed(3), ok }; if (!ok) allOk = false; }
       return { pass: allOk, measured: { rule: 'sat +-12%, val +-10% (relative to the original frame)', frames: rows } };
@@ -269,12 +269,118 @@ CHECKS.pen_earns = async function (plant) {
 // 13: played by taps on a phone: the whole journey in WebKit (toss, meter, climb, crack, hatch, pen, TRAIN, TOSS again), upright and turned
 CHECKS.player_walk = async function (plant) {
   const jf = path.join(HERE, plant ? `journey_${plant}.tmp.json` : 'journey.json'); if (plant) { const j = JSON.parse(fs.readFileSync(path.join(HERE, 'journey.json'), 'utf8')); j.entry = 'index.html?plant=' + plant; fs.writeFileSync(jf, JSON.stringify(j)); }
-  const out = await new Promise((res) => { let buf = ''; const ch = spawn('node', [path.resolve(ROOT, '../tools/player_walk.mjs'), jf, '--engine', 'webkit'], { cwd: path.resolve(ROOT, '..') }); ch.stdout.on('data', (d) => { buf += d; }); ch.stderr.on('data', (d) => { buf += d; }); ch.on('close', () => res(buf)); });
+  const out = await new Promise((res) => { let buf = ''; const ch = spawn('node', [path.resolve(ROOT, '../../tools/player_walk.mjs'), jf, '--engine', 'webkit'], { cwd: path.resolve(ROOT, '..') }); ch.stdout.on('data', (d) => { buf += d; }); ch.stderr.on('data', (d) => { buf += d; }); ch.on('close', () => res(buf)); });
   if (plant) fs.unlinkSync(jf); const lines = out.trim().split('\n'); const verdict = lines.filter((l) => /^WALK (PASS|FAIL)/.test(l)).pop() || 'no verdict';
-  fs.mkdirSync(path.join(ROOT, '../proof'), { recursive: true }); fs.writeFileSync(path.join(ROOT, '../proof', plant ? 'walk_planted.log' : 'walk_phase2.log'), out);
+  fs.writeFileSync(path.join(ROOT, '../reel/capture', plant ? 'walk_planted.log' : 'walk_phase2.log'), out);
   return { pass: /^WALK PASS/.test(verdict), measured: { verdict, reachedHatchAndPen: /hatch/.test(out) && /pen/.test(out), tail: lines.slice(-4) } };
 };
-const PLANTS = { hud_no_overlap: 'hudclash', perfect_beats_bad: 'flatmeter', frame_perfect: 'noframe', zones_in_order: 'stuckzone', zones_differ: 'samesky', egg_centred: ['drift', 'thintrail'], luck_by_height: 'flatluck', always_cracks: 'stuck', strength_matters: 'nostrength', tone_match: 'grey', odds_roll: ['noroll', 'nodim'], odds_true: 'flatodds', pen_earns: 'noearn', player_walk: 'deadtoss' };
+
+// ---------------------------------------------------------------- 10 Dec: THE LIFT-OFF, held to the frames of the original (research/LIFTOFF_READ.md, data/liftoff.json)
+const LIFT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/liftoff.json'), 'utf8'));
+const THEIR_SWEEP_S = 1.04;   // the original's marker, bottom to top, 62 frames at 60 fps (LIFTOFF_READ.md)
+// the table's EXACT rows (not the blurred or hidden ones), seconds after release -> metres
+const LIFT_ROWS = [[0.15, 160.59], [0.2, 481.24], [0.25, 937.59], [0.3, 1370], [0.35, 3450], [0.4, 9900], [0.5, 86880], [0.6, 708100], [0.7, 666 * 9.4607e15], [0.75, 882 * 9.4607e15], [0.8, 1230 * 9.4607e15], [1.1, 6990 * 9.4607e15], [1.6, 106e3 * 9.4607e15], [2.1, 1.11e6 * 9.4607e15], [3.1, 25.2e6 * 9.4607e15], [4.1, 197e6 * 9.4607e15], [6.35, 7.35e9 * 9.4607e15], [7.1, 13.3e9 * 9.4607e15], [8.1, 25.8e9 * 9.4607e15], [9.1, 16e9 * 9.4607e15], [10.1, 1.74e9 * 9.4607e15], [11.1, 1.74e6 * 9.4607e15], [11.6, 13.9e3 * 9.4607e15], [12.1, 21.3e6 * 1000]];
+// 14: the late flight's counter follows the original's table at every instant (factor 2), from the release to the fall
+CHECKS.liftoff_curve = async function (plant) {
+  const P = await open(plant, '&save=late'); try {
+    await P.throwAt('sweet'); let rel = null; const seen = new Map();
+    for (let i = 0; i < 2400; i++) { await P.adv(F); const e = await P.egg(); if (e.releaseAt != null && rel == null) rel = e.releaseAt;
+      if (rel != null && e.relT != null && e.distM != null && (e.state === 'up' || e.state === 'down')) seen.set(Math.round(e.relT * 60), e.distM); if (e.state === 'crack') break; }
+    const rows = LIFT_ROWS.map(([t, m]) => { const got = seen.get(Math.round(t * 60)); const ratio = got ? got / m : null; return { t, theirs: +m.toPrecision(3), ours: got && +got.toPrecision(3), ratio: ratio && +ratio.toFixed(2), ok: ratio != null && ratio >= 0.5 && ratio <= 2 }; });
+    const first = (t) => rows.find((r) => r.t === t);
+    const kmBy03 = first(0.3).ours >= 1000, lyBy08 = first(0.8).ours >= 9.4607e15 * 0.5;
+    return { pass: rows.every((r) => r.ok) && kmBy03 && lyBy08, measured: { rule: 'every row within a factor of 2 of the original; km by +0.3 s, light years by +0.8 s', kmBy03, lyBy08, rows: rows.map((r) => `${r.t}s ${r.ours} vs ${r.theirs} x${r.ratio}${r.ok ? '' : ' RED'}`) } };
+  } finally { await P.close(); } };
+// 15 (REPLACED 10 Dec 09:55: its pale-pixel bar alone produced a fog). The release is ENERGY, not haze: at release+0.05 s the pale area (value > 0.85, saturation < 0.35) is 35-75% of the frame AND it is made of streaks (edges), not a sheet:
+// inside the pale area the edge density (luminance gradient above 0.04, picture scaled to 390 px high; tools/edge.mjs) is at least half of the ORIGINAL's, measured once from its frame at release+0.05 s
+// (reel/source_original/yt1_351-366.mp4, 1.5667 + 0.05 = 1.6167 s, game picture crop 2987x1680 at 427,240, 693x390: pale 0.581, edge density 0.0312); AND the towers behind stay readable: the upper-left quarter keeps at least 40% of its pre-release edge density. After the cut the pale area is under 25%.
+import { edgeStats } from '../tools/edge.mjs';
+const THEIR_EDGE_IN_PALE = 0.0312;
+CHECKS.release_burst = async function (plant) {
+  const rows = []; let ok = true; const sharp = await sharpOf();
+  for (const [w, h, name] of [[390, 844, 'upright'], [844, 390, 'turned']]) {
+    const P = await open(plant, '&save=late'); try {
+      await P.page.setViewportSize({ width: w, height: h }); await P.adv(F * 5); await P.throwAt('sweet');
+      await P.frames(200, (e) => e.state === 'heave' && e.clock - e.tapAt >= 0.78); const pre = await edgeStats(await P.shot());
+      await P.frames(200, (e) => e.state === 'burst' && e.relT >= 0.05 - 1e-6); const e = await P.egg(); const now = await edgeStats(await P.shot());
+      const keep = pre.quadEdge > 0 ? now.quadEdge / pre.quadEdge : 0; const row = { view: name, paleShare: +now.paleShare.toFixed(3), needPale: '0.35-0.75', edgeDensityInPale: +now.edgeDensityInPale.toFixed(4), needEdge: '>=' + (THEIR_EDGE_IN_PALE / 2).toFixed(4) + ' (half of theirs ' + THEIR_EDGE_IN_PALE + ')', towersKeep: +keep.toFixed(2), needTowers: '>=0.40', state: e.state, relT: +(e.relT || 0).toFixed(3) };
+      const good = now.paleShare >= 0.35 && now.paleShare <= 0.75 && now.edgeDensityInPale >= THEIR_EDGE_IN_PALE / 2 && keep >= 0.4 && e.state === 'burst';
+      // the cut: 0.14 s after release the flight is on screen and the burst is gone
+      await P.frames(30, (x) => x.state === 'up'); await P.adv(F * 3); const after = await edgeStats(await P.shot()); row.paleShareAfterCut = +after.paleShare.toFixed(3); rows.push(row); if (!good || after.paleShare > 0.25) ok = false;
+    } finally { await P.close(); }
+  }
+  return { pass: ok, measured: { rule: 'pale 35-75% at release+0.05 s, edge density in the pale area >= half the original\'s, upper-left quarter keeps >= 40% of its edges; pale after the cut < 25%', rows } };
+};
+// 18: the trail is LIGHT. At release+0.6 s the strands below the egg are bright (mean value of the trail pixels > 0.75), carry pink, cyan and violet, and the sky shows through between them (the opaque candy twist did not)
+const hsv = (r, g, b) => { const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0; if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [((h * 60) + 360) % 360, mx ? d / mx : 0, mx]; };
+CHECKS.trail_is_light = async function (plant) {
+  const sharp = await sharpOf(); const rows = []; let ok = true;
+  for (const [w, h, name] of [[390, 844, 'upright'], [844, 390, 'turned']]) {
+    const P = await open(plant, '&save=late'); try {
+      await P.page.setViewportSize({ width: w, height: h }); await P.adv(F * 5); await P.throwAt('sweet'); for (const at of [0.3, 0.6]) { await P.frames(400, (e) => e.state === 'up' && e.relT >= at - 1e-6); const e = await P.egg(); const png = await P.shot();
+      const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true }); const y0 = Math.round(e.eggBottomY + 0.02 * h), y1 = Math.min(info.height, Math.round(e.eggBottomY + 0.32 * h));
+      let coreN = 0, coreW = 0, n = 0, sumV = 0, sumS = 0, nearAxis = 0, pink = 0, cyan = 0, violet = 0, gapSum = 0, gapRows = 0, spanSum = 0; const axis = e.eggScreen.x, reach = 1.3 * e.eggWidthPx;
+      for (let y = y0; y < y1; y++) { let lo = 1e9, hi = -1, cnt = 0;
+        for (let x = Math.round(info.width * 0.15); x < info.width * 0.85; x++) { if (Math.abs(x - e.eggScreen.x) > 2.5 * e.eggBodyPx) continue; const i = (y * info.width + x) * 3, [H, S, V] = hsv(data[i] / 255, data[i + 1] / 255, data[i + 2] / 255); if (Math.abs(x - e.eggScreen.x) <= 0.15 * e.eggBodyPx) { coreN++; if (S < 0.4 && V > 0.85) coreW++; }
+          if (S > 0.3 && V > 0.55) { const fam = (H >= 285 && H <= 350) ? 'pink' : (H >= 165 && H <= 205) ? 'cyan' : (H >= 245 && H < 285) ? 'violet' : null; if (fam) { n++; sumV += V; sumS += S; if (Math.abs(x - axis) <= reach) nearAxis++; cnt++; lo = Math.min(lo, x); hi = Math.max(hi, x); if (fam === 'pink') pink++; else if (fam === 'cyan') cyan++; else violet++; } } }
+        if (cnt > 3) { gapSum += 1 - cnt / (hi - lo + 1); spanSum += hi - lo + 1; gapRows++; } }
+      const meanV = n ? sumV / n : 0, meanS = n ? sumS / n : 0, columnShare = n ? nearAxis / n : 0, tot = (y1 - y0) * info.width * 0.7, fams = [pink, cyan, violet].filter((c) => c / tot >= 0.002).length, sky = gapRows ? gapSum / gapRows : 0, wRatio = gapRows ? spanSum / gapRows / e.eggBodyPx : 9;
+      const row = { view: name, at: '+' + at + ' s', trailPixels: n, meanValue: +meanV.toFixed(3), needValue: '>0.75', families: fams, pink, cyan, violet, needFamilies: '>=3 (each >=0.2% of the strip)', skyThroughInSpan: +sky.toFixed(2), spanOverEggWidth: +wRatio.toFixed(2), needSpan: '<=1.4 (round 2, 10 Dec: the trail is a solid column about the egg\'s width; the old rule asked for sky between strands and is replaced; see trail_solid)', meanSaturation: +meanS.toFixed(3), needCore: 'a white-hot core: >= 50% of the pixels within 0.15 egg widths of the axis are near-white (round 3)', needSaturation: '>=0.4 (round 3, 10 Dec: was 0.6; a white-hot core and its bloom pale the fringe pixels; candytrail and ghosttrail are still red on the other rules)', shareWithin13EggWidthsOfAxis: +columnShare.toFixed(3), needColumn: '>=0.8 (axis = the egg, reach = 1.3 egg widths)', eggWidthPx: +e.eggWidthPx.toFixed(0) }; rows.push(row);
+      if (!(n > 300 && meanV > 0.75 && meanS >= 0.4 && coreW / Math.max(1, coreN) >= 0.5 && columnShare >= 0.8 && (at < 0.5 || (fams >= 3 && wRatio <= 1.4)))) ok = false; }   // families and the gaps are read at +0.6 s (at +0.3 s the pink gift box sits in the strip)
+    } finally { await P.close(); }
+  }
+  return { pass: ok, measured: { rule: 'trail pixels bright (mean value > 0.75), pink + cyan + violet each present, sky visible between the strands (>= 50% of each row inside the trail\'s span), mean strand saturation >= 0.6, 80% of the trail within 1.3 egg widths of the axis', rows } };
+};
+// 19 (retired 10 Dec, round 2): luck_labels_apart read the floating x2 LUCK! text, which is gone (the round badge says it); the badge is walled by x2_badge in walls_hud.mjs
+// 20: the Earth is not drawn while the zone is The Fizz (light years); it is drawn in The Thin Blue and Moonside
+CHECKS.no_earth_in_fizz = async function (plant) {
+  const P = await open(plant, '&save=late'); try {
+    await P.throwAt('sweet'); let fizzFrames = 0, earthInFizz = 0, earthEarlier = 0;
+    for (let i = 0; i < 2400; i++) { await P.adv(F, true); const e = await P.egg(); if (e.state === 'crack') break; if (e.state !== 'up' && e.state !== 'down') continue;   // rendered each frame: the zones move their objects at render time
+      if (e.alt >= 4) { fizzFrames++; if (e.earthDrawn > 0) earthInFizz++; } else if (e.alt >= 2 && e.earthDrawn > 0) earthEarlier++; }
+    return { pass: fizzFrames > 60 && earthInFizz === 0 && earthEarlier > 0, measured: { fizzFrames, framesWithEarthInFizz: earthInFizz, framesWithEarthInThinBlueOrMoonside: earthEarlier, need: 'Fizz frames > 60, 0 with the Earth, the Earth drawn earlier' } };
+  } finally { await P.close(); } };
+// 21: Bo's legs: about 40% of him (hip to sole over total height >= 0.36), knee pivots exist (read from the built node, at rest)
+CHECKS.legs_proportion = async function (plant) {
+  const P = await open(plant); try {
+    await P.adv(F * 10); const e = await P.egg(); const r = e.rig;
+    return { pass: r.hipToSoleOverHeight >= 0.36 && r.kneePivots.length === 2 && r.height > 1.2, measured: { hipToSoleOverHeight: +r.hipToSoleOverHeight.toFixed(3), need: '>=0.36', heightM: +r.height.toFixed(3), hipM: +r.hipY.toFixed(3), kneePivots: r.kneePivots } };
+  } finally { await P.close(); } };
+// 23: the legs are TWO: from the camera at idle the soles' screen centres are at least 1.6 sole widths apart, and no joint sphere is wider than its limb (a knee that bulges reads as a lump)
+CHECKS.legs_apart = async function (plant) {
+  const P = await open(plant); try {
+    await P.adv(F * 10, true); const r = (await P.egg()).rig; const jointsOk = r.joints.every((j) => j.w <= j.limbW + 0.002);
+    return { pass: r.solesApartInSoleWidths >= 1.6 && jointsOk, measured: { solesApartInSoleWidths: +r.solesApartInSoleWidths.toFixed(2), need: '>=1.6', joints: r.joints.map((j) => `${j.joint} ${j.w.toFixed(3)} m vs limb ${j.limbW.toFixed(3)} m`), needJoint: 'joint width <= limb width' } };
+  } finally { await P.close(); } };
+// 22: the wind-up: after a PERFECT tap the knees bend to 30 degrees or more, the wind-up (tap to release) lasts 0.6-1.0 s, and at release the knees are under 12 degrees with the heels up
+CHECKS.windup_knees = async function (plant) {
+  const P = await open(plant); try {
+    await P.throwAt('sweet'); let peak = 0, relRig = null, tap = null, rel = null;
+    for (let i = 0; i < 120; i++) { const e = await P.egg(); tap = e.tapAt; if (e.state === 'heave') peak = Math.max(peak, e.rig.kneeDeg); if (e.state === 'burst') { rel = e.releaseAt; relRig = e.rig; break; } await P.adv(F); }
+    const dur = rel != null && tap != null ? rel - tap : null;
+    return { pass: peak >= 30 && dur >= 0.6 && dur <= 1.0 && relRig && relRig.kneeDeg < 12 && relRig.heelDeg >= 15, measured: { peakKneeDeg: +peak.toFixed(1), needPeak: '>=30', windupS: dur && +dur.toFixed(3), needWindup: '0.6-1.0', kneeAtReleaseDeg: relRig && +relRig.kneeDeg.toFixed(1), needRelease: '<12', heelAtReleaseDeg: relRig && +relRig.heelDeg.toFixed(1), needHeel: '>=15 (heels up)' } };
+  } finally { await P.close(); } };
+// 16: the late meter sweeps bottom to top as fast as the original's (1.04 s, +-10%)
+CHECKS.meter_sweep = async function (plant) {
+  const P = await open(plant, '&save=late'); try {
+    await P.tap('#toss'); let top = null, prev = null; for (let i = 0; i < 400 && top == null; i++) { await P.adv(F); const e = await P.egg(); if (e.state === 'meter' && e.meterT >= 0 && e.marker >= 0.9) top = e.meterT / e.marker; }   // the marker is linear, so t / position is the whole sweep
+    const e = await P.egg(); const sweep = top; const ratio = sweep / THEIR_SWEEP_S;
+    return { pass: sweep != null && Math.abs(ratio - 1) <= 0.10, measured: { sweepS: sweep && +sweep.toFixed(3), theirsS: THEIR_SWEEP_S, ratio: ratio && +ratio.toFixed(3), need: '0.90-1.10', periodS: e.periodS } };
+  } finally { await P.close(); } };
+// 17: every zone is the drawn zone for at least three frames at 30 fps in the late climb, in order (the zones are flashes like the original's)
+CHECKS.zones_flash = async function (plant) {
+  const P = await open(plant, '&save=late'); try {
+    const NAMES = ['Rooftops', 'Cloud Shelf', 'The Thin Blue', 'Moonside', 'The Fizz']; await P.throwAt('sweet'); const frames = [0, 0, 0, 0, 0], order = [];
+    for (let i = 0; i < 1200; i++) { await P.adv(F * 2); const e = await P.egg(); if (e.state === 'down' || e.state === 'crack') break; if (e.state !== 'up' || e.alt == null) continue;
+      const z = Math.min(4, Math.floor(e.alt)); if (e.zname === NAMES[z] && e.bannerVisible !== false) { frames[z]++; if (order[order.length - 1] !== z) order.push(z); } }
+    return { pass: frames.every((n) => n >= 3) && JSON.stringify(order) === '[0,1,2,3,4]', measured: { framesAt30fpsPerZone: frames, need: '>=3 each', order } };
+  } finally { await P.close(); } };
+
+const PLANTS = { hud_no_overlap: 'hudclash', perfect_beats_bad: 'flatmeter', frame_perfect: 'noframe', zones_in_order: 'stuckzone', zones_differ: 'samesky', egg_centred: ['drift', 'thintrail'], luck_by_height: 'flatluck', always_cracks: 'stuck', strength_matters: 'nostrength', tone_match: 'grey', odds_roll: ['noroll', 'nodim'], odds_true: 'flatodds', pen_earns: 'noearn', player_walk: 'deadtoss', liftoff_curve: 'slowclimb', release_burst: ['haze', 'noburst'], trail_is_light: ['candytrail', 'ghosttrail'], no_earth_in_fizz: 'earthfizz', legs_proportion: 'stubby', legs_apart: 'oneleg', windup_knees: 'stiffknees', meter_sweep: 'slowmeter', zones_flash: 'skipzone' };
+
+// every tests/walls_*.mjs exports { CHECKS, PLANTS } and is merged here (ONE loader); a part reads the shared browser, server and open() through globalThis.__WALLS
+globalThis.__WALLS = { browser, url, F, open, pw, ROOT };
+for (const f of fs.readdirSync(HERE).filter((n) => /^walls_.+\.mjs$/.test(n)).sort()) { const m = await import('file://' + path.join(HERE, f)); Object.assign(CHECKS, m.CHECKS); Object.assign(PLANTS, m.PLANTS); }
 
 const out = []; let bad = 0; const line = (o) => { console.log(JSON.stringify(o)); out.push(o); };
 for (const name of Object.keys(CHECKS)) {

@@ -12,9 +12,9 @@ Confidence tags: [S] seen in a frame, [G] guide text, [R] my reading.
 | yt1 | https://www.youtube.com/watch?v=0NglfUfkJ7Q "ROBLOX THROW AN EGG INTO SPACE!" (More Techy, 375K views; late-game account, Level 300, Glitch/Crimson) |
 | yt2 | https://www.youtube.com/watch?v=GOI3Sd_ejFY (FoltynPlays, 749K; a fresh account: the early game) |
 | rw | https://rowatcher.com/games/10775691788/throw-an-egg-into-space (Port Studioz, Simulation, released Nov 2026; 75K online, peak 207K Dec, 36.1M visits, 1.1M favourites, 25K likes, 94.8%) |
-| g1 | https://allthings.how/throw-an-egg-into-space-starter-guide-roblox/ (controls, pen, bars, trails) |
-| g2 | https://allthings.how/throw-an-egg-into-space-zones-and-luck-multipliers-through-the-crimson-verse/ (nine zones) |
-| g3 | https://www.rosenberryrooms.com/?p=380619 (mutations; a content-farm page that contradicts itself, use its tables only as soft) |
+| g1 | allthings.how/throw-an-egg-into-space-starter-guide-roblox/ (controls, pen, bars, trails) |
+| g2 | allthings.how/throw-an-egg-into-space-zones-and-luck-multipliers-through-the-crimson-verse/ (nine zones) |
+| g3 | www.rosenberryrooms.com/?p=380619 (mutations; a content-farm page that contradicts itself, use its tables only as soft) |
 
 ## The loop in one line
 Stand on the launch pad, press TOSS (E / on-screen button), tap a moving meter, the egg rockets up through zones while a distance counter and a luck multiplier climb, it falls back and cracks open into a pet whose rarity is rolled on screen, carry the pet to your pen for cash per second, spend cash on curl bars (lift weights = XP = Strength) that make the next throw higher. [rw, g1, S]

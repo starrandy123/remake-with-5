@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { A, whole } from './assets.js';
 import { mulberry32, clamp, lerp, smooth } from './util.js';
+import { blockCloud, makeAirliner, makeSaucer, makePlanetFloor, makePlasma, makeKaleido, makeDeadPixel } from './zones_world.js';
+import { makeSetpieces, discCover } from './setpieces.js';
 
 const Q_HIDE = new URLSearchParams(location.search).get('hide'); export const CAM_Z = 12, FOV = 45, TAN = Math.tan(FOV * Math.PI / 360);
 export const halfH = (z) => (CAM_Z - z) * TAN;
@@ -28,6 +30,7 @@ function cloudGeo(r, seed, big = 1) {
   const m = mergeGeometries(geos); return m;
 }
 const cloudMat = new THREE.MeshBasicMaterial({ vertexColors: true });
+const blockMat = new THREE.MeshBasicMaterial({ vertexColors: true });   // the sky's clouds are BLOCK clouds (stacked cubes), the original's kind
 
 // a bird: body + two wing triangles, flapped by update()
 // a gull: round white body and head, a small orange beak, two grey wings that flap (about 0.04 H long at the flock's depth)
@@ -45,7 +48,7 @@ function makeBird(col) {
 const bubbleMat = (col, inst = true) => new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(col) } },
   vertexShader: inst ? 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*instanceMatrix*vec4(position,1.); vN = normalize(normalMatrix*mat3(instanceMatrix)*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }' : 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
-  fragmentShader: 'uniform vec3 c; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.-abs(dot(normalize(vN),normalize(vV))),2.2); gl_FragColor = vec4(c*(0.04+0.55*f)+vec3(0.9)*pow(f,6.)*0.05, 0.08+0.4*f); }',
+  fragmentShader: 'uniform vec3 c; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.-abs(dot(normalize(vN),normalize(vV))),2.2); gl_FragColor = vec4(c*(0.04+0.55*f)+vec3(0.9)*pow(f,6.)*0.05, 0.06+0.34*f); }',
 });
 
 function earthTexture() {
@@ -125,15 +128,17 @@ function rooftops(i, ZH, plant) {
 
 function cloudShelf(i, ZH) {
   const group = new THREE.Group(), items = [], y0 = i * ZH, r = rnd(200 + i); const layers = [];
-  const add = (layer, nx, y, z, big, spin = 0) => { const m = new THREE.Mesh(cloudGeo(r, 0, big), cloudMat); m.userData.layer = layer; group.add(m); items.push({ obj: m, z, nx, y, layer }); return m; };
+  const add = (layer, nx, y, z, big, spin = 0) => { const m = new THREE.Mesh(blockCloud(r, big * 1.05), blockMat); m.userData.layer = layer; group.add(m); items.push({ obj: m, z, nx, y, layer }); return m; };
   // two thick shelves the egg punches through (clouds both sides and in front of the egg plane), at alt 1.3 and 1.75
   for (const [ly, ycen] of [['shelfA', y0 + ZH * 0.30], ['shelfB', y0 + ZH * 0.72]]) { layers.push(ycen);
     for (let k = 0; k < 7; k++) add(ly, lerp(-1.1, 1.1, k / 6) + (r() - 0.5) * 0.1, ycen + (r() - 0.5) * 2.5, -4 + r() * 4.6, 0.9 + r() * 0.5); }
-  for (let k = 0; k < 4; k++) add('mid', lerp(-1.2, 1.2, (k + r()) / 4), y0 + r() * ZH, -14 - r() * 10, 0.7 + r() * 0.4);
+  for (let k = 0; k < 8; k++) add('mid', lerp(-1.2, 1.2, (k + r()) / 8), y0 + r() * ZH, -14 - r() * 10, 0.7 + r() * 0.4);
   for (let k = 0; k < 3; k++) add('far', lerp(-1.3, 1.3, (k + r()) / 3), y0 + r() * ZH, -40 - r() * 30, 1.2 + r() * 0.8);
   const bal = whole('balloon'); bal.scale.setScalar(1.1); group.add(bal); items.push({ obj: bal, z: -9, nx: 0.55, y: y0 + ZH * 0.5, layer: 'balloon' }); bal.userData.layer = 'balloon';
   const bl = whole('blimp'); bl.scale.setScalar(1.4); group.add(bl); items.push({ obj: bl, z: -17, nx: -0.55, y: y0 + ZH * 0.86, layer: 'blimp' }); bl.userData.layer = 'blimp';
-  return { group, items, shelves: layers, update(c) { bal.rotation.y = c.t * 0.4; bal.position.y = y0 + ZH * 0.5 + Math.sin(c.t * 0.9) * 0.4; bl.rotation.y = Math.sin(c.t * 0.5) * 0.15 + 0.3; bl.position.y = y0 + ZH * 0.86 + Math.sin(c.t * 0.7) * 0.3; } };
+  const jet = makeAirliner(); jet.scale.setScalar(1.35); jet.userData.layer = 'airliner'; group.add(jet); items.push({ obj: jet, z: -11, nx: -0.55, y: y0 + ZH * 0.62, layer: 'airliner' });
+  const sau1 = makeSaucer(0xb06bff), sau2 = makeSaucer(0xff6ad8); sau2.scale.setScalar(0.7); for (const [o, k, z, nx, fy] of [[sau1, 'saucer1', -13, 0.5, 0.4], [sau2, 'saucer2', -20, -0.35, 0.9]]) { o.userData.layer = k; group.add(o); items.push({ obj: o, z, nx, y: y0 + ZH * fy, layer: k }); }
+  return { group, items, shelves: layers, update(c) { jet.rotation.set(0.05, Math.sin(c.t * 0.4) * 0.12 + 0.15, Math.sin(c.t * 0.9) * 0.03); jet.position.x = -halfW(-11, c.aspect) * 0.55 + Math.sin(c.t * 0.5) * 0.8; sau1.rotation.set(0.15, c.t * 1.3, Math.sin(c.t * 2) * 0.12); sau2.rotation.set(-0.1, -c.t * 1.8, Math.sin(c.t * 2.6) * 0.15); sau1.position.y = y0 + ZH * 0.4 + Math.sin(c.t * 1.7) * 0.3; bal.rotation.y = c.t * 0.4; bal.position.y = y0 + ZH * 0.5 + Math.sin(c.t * 0.9) * 0.4; bl.rotation.y = Math.sin(c.t * 0.5) * 0.15 + 0.3; bl.position.y = y0 + ZH * 0.86 + Math.sin(c.t * 0.7) * 0.3; } };
 }
 
 function thinBlue(i, ZH, ctx) {
@@ -157,7 +162,7 @@ function thinBlue(i, ZH, ctx) {
   } };
 }
 
-function moonside(i, ZH) {
+function moonside(i, ZH, plant) {
   const group = new THREE.Group(), items = [], y0 = i * ZH;
   const moon = whole('moon'); moon.scale.setScalar(0.65); moon.userData.layer = 'moon'; group.add(moon); items.push({ obj: moon, z: -26, nx: 0.38, y: y0 + ZH * 0.58, layer: 'moon' });
   moon.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.emissive.set(0, 0, 0); o.material.fog = false; o.material.color.set(0.76, 0.7, 0.68); o.userData.skip = 1; } });
@@ -165,17 +170,17 @@ function moonside(i, ZH) {
   const n = new THREE.Vector3(-0.25, 0.62, 0.74).normalize(); astro.position.copy(n).multiplyScalar(10 * 0.99);
   astro.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n); // forma +z (up) -> the surface normal; the model's up in glb is +y, so rebuild below
   astro.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
-  const eg = makeEarth(11); eg.userData.layer = 'earthfar'; group.add(eg); items.push({ obj: eg, z: -150, nx: -0.55, y: y0 + ZH * 0.62, layer: 'earthfar' });
+  const eg = makeEarth(11); eg.userData.layer = 'earthfar'; eg.userData.earth = 1; group.add(eg); items.push({ obj: eg, z: -150, nx: -0.55, y: y0 + ZH * 0.62, layer: 'earthfar' });
   const ufoCol = new THREE.MeshStandardMaterial({ color: 0xbbaaff, emissive: 0x6655ff, emissiveIntensity: 0.6 });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.18, 10, 32), ufoCol); ring.userData.layer = 'ring'; group.add(ring); items.push({ obj: ring, z: -9, nx: -0.6, y: y0 + ZH * 0.3, layer: 'ring' });
   const sat = whole('satellite'); sat.scale.setScalar(0.55); sat.userData.layer = 'sat3'; group.add(sat); items.push({ obj: sat, z: -12, nx: 0.7, y: y0 + ZH * 0.86, layer: 'sat3' });
-  return { group, items, update(c) { moon.rotation.y = 0.35; ring.rotation.set(1.1, c.t * 0.6, 0); sat.rotation.set(0.2, c.t * 0.3, 0.3); } };
+  return { group, items, update(c) { eg.visible = plant === 'earthfizz' || c.alt < 4; moon.rotation.y = 0.35; ring.rotation.set(1.1, c.t * 0.6, 0); sat.rotation.set(0.2, c.t * 0.3, 0.3); } };
 }
 
 function fizz(i, ZH) {
   const group = new THREE.Group(), items = [], y0 = i * ZH, r = rnd(500);
   const N = 140; const geo = new THREE.SphereGeometry(1, 20, 14);
-  const cols = [0x6fe9ff, 0xff7fe0, 0xb59bff, 0xffffff]; const bubs = [];
+  const cols = [0x2fb8ff, 0xff4fd8, 0x8a6bff, 0x4a7bff]; const bubs = [];
   cols.forEach((col, ci) => { const im = new THREE.InstancedMesh(geo, bubbleMat(col), N / 4); im.frustumCulled = false; group.add(im); bubs.push(im); items.push({ obj: im, z: 0, nx: 0, y: 0, layer: 'bubbles_' + ci, fixed: true }); });
   const data = []; for (let k = 0; k < N; k++) { const z = lerp(-70, 4, r() * r()); data.push({ ci: k % 4, idx: Math.floor(k / 4), nx: r() * 2 - 1, y: y0 + r() * ZH, z, s: lerp(0.25, 1.6, Math.pow(r(), 2.2)) * (1 + (-z) * 0.03), rise: 0.8 + r() * 1.6, ph: r() * 6.28 }); }
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), sc = new THREE.Vector3();
@@ -190,24 +195,54 @@ function fizz(i, ZH) {
   }
   // big far glow-planets for depth
   const planets = []; [[-0.7, 0.3, -80, 9, 0xff5fd2], [0.8, 0.75, -110, 14, 0x6a2bd9]].forEach(([nx, fy, z, R, col], k) => { const m = new THREE.Mesh(new THREE.SphereGeometry(R, 32, 24), bubbleMat(col, false)); m.userData.layer = 'planet'; group.add(m); items.push({ obj: m, z, nx, y: y0 + ZH * fy, layer: 'planet_' + k }); });
+  const web = makePlasma(); group.add(web); items.push({ obj: web, z: -50, nx: 0, y: 0, layer: 'plasma', fixed: true });
+  const planetF = makePlanetFloor(); group.add(planetF); items.push({ obj: planetF, z: -150, nx: 0, y: 0, layer: 'planetfloor', fixed: true });
   return { group, items, update(c) {
+    // the plasma web fades in over the early deep-space stretch of the zone (the planet horizon below sinks away as it comes)
+    { const k = smooth(4.2, 4.55, c.alt); web.visible = k > 0.01; web.material.uniforms.k.value = k * (1 - 0.85 * (c.spSoft || 0)); web.material.uniforms.t.value = c.t; web.material.uniforms.y.value = c.camY; web.position.set(0, c.camY - 0.4, -50); web.scale.set(60, 60, 1);
+      planetF.visible = c.alt < 4.7; planetF.scale.setScalar(120); planetF.position.set(0, c.camY - 173.6 - Math.max(0, c.alt - 4.0) * 260, -150); planetF.rotation.y = c.t * 0.05; }
     data.forEach((d) => { const hw = halfW(d.z, c.aspect); const yy = d.y + ((c.t * d.rise) % ZH); const yw = y0 + ((yy - y0) % ZH + ZH) % ZH; p.set(d.nx * hw * 1.1 + Math.sin(c.t * 0.8 + d.ph) * 0.3, yw, d.z); sc.setScalar(d.s); m4.compose(p, q, sc); bubs[d.ci].setMatrixAt(d.idx, m4); });
-    bubs.forEach((b) => (b.instanceMatrix.needsUpdate = true));
+    bubs.forEach((b, ci) => { b.instanceMatrix.needsUpdate = true; b.material.uniforms.c.value.set(cols[ci]).multiplyScalar(1 - (c.spSoft || 0)); b.visible = (c.spDim || 0) < 0.98; });   // the set pieces own the picture while on
     bolts.forEach((b, k) => { b.next -= c.dt; b.life -= c.dt;
       if (b.next <= 0) { const z = -10 - ((k * 7) % 25); const hw = halfW(z, c.aspect); b.m.position.set((c.rand() * 2 - 1) * hw * 0.85, c.camY + halfH(z) * 1.0, z); bolt(b.m, c.rand, 0, 0, halfH(z) * 2.1, 0.09 * (1 + (-z) * 0.05)); b.life = 0.18 + c.rand() * 0.15; b.next = 0.5 + c.rand() * 1.2; }
-      b.m.material.opacity = b.life > 0 ? clamp(b.life * 8) * (0.65 + 0.35 * Math.sin(c.t * 70)) : 0; b.m.visible = b.life > 0; });
+      b.m.material.opacity = b.life > 0 ? clamp(b.life * 8) * (0.65 + 0.35 * Math.sin(c.t * 70)) * 0.6 : 0; b.m.visible = b.life > 0 && (c.spDim || 0) < 0.3; });
   } };
 }
-export const BUILDERS = [rooftops, cloudShelf, thinBlue, moonside, fizz];
+
+// THE KALEIDO (zone 5): the giant rainbow cell sphere. It sits far behind the egg at the frame's centre; at the zone's start it is larger than the frame (the cells fill the picture, their 144M ly frame), and as the egg climbs it recedes to a ball of about half the frame's height (their 920M ly frame).
+// the sphere's radius by altitude, keyed to their frames (research/FRAME_ELEMENTS_world.json: 144M ly fills the frame, 358M a disc taller than the frame, 591M about 0.8 H, 920M about 0.6 H); our altitude 5.27 = 358M ly, 5.39 = 591M, 5.48 = 920M
+const SPH = [[5.0, 60], [5.15, 52], [5.27, 39], [5.39, 29], [5.48, 21], [5.7, 15], [5.9, 9.5], [6.0, 7]]; const sphereR = (a) => { if (a <= SPH[0][0]) return SPH[0][1]; for (let k = 1; k < SPH.length; k++) if (a <= SPH[k][0]) return lerp(SPH[k - 1][1], SPH[k][1], (a - SPH[k - 1][0]) / (SPH[k][0] - SPH[k - 1][0])); return SPH[SPH.length - 1][1]; };
+// B9 THE FLY-THROUGH (10 Dec, round 4): the sphere comes from far away (alt 4.88, a small ball behind the multiverse's orbs) toward the camera, fills the frame, the egg flies THROUGH it (alt 5.03-5.12: the camera is inside the shell, the cells all round) and it recedes in front again (their frames: 85M and 222M ly the cells fill the picture, 530M a ball of 0.9 H).
+// plant `kaleidobehind` is the old one: it sits at z -70 from alt 4.98 and only shrinks.
+const K_FAR = 4.88, K_NEAR = 4.99, K_IN0 = 5.0, K_IN1 = 5.14;
+const kaleidoPlace = (a, behind) => { const R = sphereR(a); if (behind) return { R, z: -70 };
+  if (a < K_NEAR) { const t = smooth(K_FAR, K_NEAR, a); return { R: 60, z: -70 - 480 * Math.pow(1 - t, 2) }; }
+  if (a >= K_IN0 && a < K_IN1) { const t = (a - K_IN0) / (K_IN1 - K_IN0); return { R, z: -70 + 76 * Math.sin(Math.PI * t) }; }
+  return { R, z: -70 }; };
+function kaleido(i, ZH, plant) {
+  const behind = plant === 'kaleidobehind';
+  const group = new THREE.Group(), items = [], K = makeKaleido(); group.add(K); const sph = K.userData.sph, rays = K.userData.rays; sph.material.side = THREE.DoubleSide;
+  items.push({ obj: sph, z: -70, nx: 0, y: 0, layer: 'sphere', fixed: true }); items.push({ obj: rays, z: -50, nx: 0, y: 0, layer: 'rays', fixed: true });
+  const info = { visible: false, cover: 0, diam: 0, inside: false, R: 0, z: 0 };
+  return { group, items, kal: info, update(c) { group.visible = behind ? (c.alt >= 4.98 && c.alt < 6.05) : (c.alt >= K_FAR && c.alt < 6.05); const { R, z } = kaleidoPlace(c.alt, behind); sph.scale.setScalar(R); sph.position.set(0, c.camY - 0.4, z); sph.rotation.set(0.2, c.t * 0.12, 0.1); sph.material.uniforms.t.value = c.t;
+    rays.visible = c.alt >= 4.985; rays.position.set(0, c.camY - 0.4, -50); rays.scale.set(60, 60, 1); rays.material.uniforms.t.value = c.t; rays.material.uniforms.asp.value = c.aspect;
+    // what the frame holds of it (read-only: the wall's scene-graph reading): the disc's radius in frame heights and the share of the frame it covers; inside the shell the frame is all cells
+    const d = CAM_Z - z; info.visible = group.visible; info.R = R; info.z = z; info.inside = d < R; const rn = info.inside ? 9 : Math.tan(Math.asin(R / d)) / TAN;   // rn: the disc's radius in half-frame-heights
+    info.diam = group.visible ? Math.min(9, rn) : 0; info.cover = !group.visible ? 0 : info.inside ? 1 : discCover(0, 0, rn / 2, c.aspect); } };
+}
+// DEAD PIXEL (zone 6): the glitch world (zones_world.js)
+function deadpixel(i, ZH) { return makeDeadPixel(ZH, i, rnd(700 + i)); }
+export const BUILDERS = [rooftops, cloudShelf, thinBlue, moonside, fizz, kaleido, deadpixel];
 
 // ====================================================================== the whole stack
 export function makeZones(ZH, plant) {
   const root = new THREE.Group(); root.name = 'zones'; const zs = [];
-  for (let i = 0; i < 5; i++) {
-    const b = (plant === 'samesky' ? BUILDERS[0] : BUILDERS[i])(i, ZH, plant);
+  for (let i = 0; i < BUILDERS.length; i++) {
+    const b = (plant === 'samesky' ? BUILDERS[0] : BUILDERS[i])(i, ZH, plant);   // plants `nokaleido` / `noglitch` switch a new world off (see update)
     root.add(b.group); b.i = i; b.items.forEach((it) => { it.obj.userData.layer = it.layer; }); zs.push(b);
   }
   zs.forEach((z) => z.group.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } }));
+  const SP = makeSetpieces(plant); root.add(SP.group);   // round 4: the set pieces (black hole, plasma sphere, orb field, checker sphere, block sun), keyed to the counter
   let aspect = 0.46;
   const place = () => { for (const z of zs) { for (const it of z.items) { if (it.fixed) { it.obj.position.z = it.z; continue; } it.obj.position.set(it.nx * halfW(it.z, aspect) * 1.05, it.y, it.z); } if (z.layout) z.layout(aspect); } };
   // the star field (zones 3-5): instanced quads that follow the camera at a tiny parallax; stretch into streaks in The Fizz
@@ -217,16 +252,20 @@ export function makeZones(ZH, plant) {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), sc = new THREE.Vector3();
   const api = {
     root, zs, place, setAspect(a) { aspect = a; place(); },
+    earthDrawn(cam) { // read-only: is any Earth (the Thin Blue's curve, Moonside's far Earth) drawn in the frame right now (visible all the way up, inside the frustum)
+      const f = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); let n = 0;
+      for (const z of zs) { z.group.traverse((o) => { if (o.userData && (o.userData.layer === 'earth' || o.userData.layer === 'earthfar')) { let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) vis = false; if (vis && f.intersectsBox(new THREE.Box3().setFromObject(o))) n++; } }); } return n; },
     visibleLayers(cam, aspect) { // read-only: which depth layers have an item inside the frustum right now
       const f = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const out = {};
       for (const z of zs) { if (!z.group.visible) continue; for (const it of z.items) { const b = new THREE.Box3().setFromObject(it.obj); if (f.intersectsBox(b)) out[z.i + ':' + it.layer] = 1; }
         if (z.towerLayers) for (const s of z.towerLayers) { const hw = halfW(s.z, aspect), x = s.nxAbs !== undefined ? s.nxAbs : s.nx * hw; const hh = halfH(s.z); const yy0 = z.i * ZH, top = yy0 + (s.n + 1) * 16 * s.s + 21 * s.s; if (Math.abs(x) < hw * 1.2 && top > cam.position.y - hh) out[z.i + ':tower_' + s.layer] = 1; } }
       return Object.keys(out); },
     update(c) {
-      c.aspect = aspect; const alt = c.alt, cy = c.camY;
-      zs.forEach((z, i) => { z.group.visible = plant === 'samesky' ? (i === 0 || (alt > i - 0.3 && alt < i + 1.2)) : (alt > i - 0.3 && alt < i + 1.25); if (Q_HIDE === String(i)) z.group.visible = false; if (z.group.visible) z.update(c); });
+      c.aspect = aspect; const alt = c.alt, cy = c.camY; SP.update(c);
+      zs.forEach((z, i) => { z.group.visible = plant === 'samesky' ? (i === 0 || (alt > i - 0.3 && alt < i + 1.2)) : (alt > i - 0.3 && alt < i + 1.25); if (i === 0 && c.ground) z.group.visible = false; if ((plant === 'nokaleido' && i === 5) || (plant === 'noglitch' && i === 6)) z.group.visible = false; /* on the ground the yard's own city is the backdrop */ if (Q_HIDE === String(i)) z.group.visible = false; if (z.group.visible) z.update(c); });
+      if (typeof window !== 'undefined') window.__setpieces = () => ({ ...SP.metrics(), kaleido: zs[5].kal });
       // stars
-      const vis = plant === 'samesky' ? 0 : smooth(2.15, 2.9, alt) * (alt > 4.6 ? 1 : 1); stars.visible = vis > 0.01; sm.opacity = vis * (alt > 4 ? 0.45 : 1);
+      const vis = plant === 'samesky' ? 0 : smooth(2.15, 2.9, alt) * (alt > 4.6 ? 1 : 1); stars.visible = vis > 0.01; sm.opacity = vis * (alt > 4 ? 0.22 : 1);
       if (stars.visible) { const streak = smooth(3.9, 4.3, alt) * (0.4 + Math.min(1.5, c.speedU / 25));
         sd.forEach((d, k) => { const z = d.z, hh = halfH(z), hw = halfW(z, aspect); const span = hh * 2.4; const yy = ((d.f * span - cy * d.par * (1 + streak * 6)) % span + span) % span - span / 2;
           p.set(d.nx * hw * 1.05, cy + yy, z); const w = d.s * (1 + (-z) * 0.01); sc.set(w * (streak > 0.1 ? 0.28 : 1), w + streak * hh * (0.05 + 0.2 * d.f), 1); m4.compose(p, q, sc); stars.setMatrixAt(k, m4); });

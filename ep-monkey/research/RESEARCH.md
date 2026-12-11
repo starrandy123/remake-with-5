@@ -137,7 +137,7 @@ Use `mUserData` as an index into our own table `SURFACE[id] = {slip, name}` (the
 
 ## 3. Recast & Detour as the proven-stack vendors it (recast-navigation-js 0.44.0)
 
-Files (read only): `~/Documents/proven-stack/examples/painted-ronin/src/navigation.js` (bake: `createNavigation`, L10-L26), `src/enemies.js` (crowd: `addAgent` L34, `crowd.update` L135, `requestMoveTarget` L161/L171, `findClosestPoint` L33, `teleport` L149), vendored libs in `vendor/recast/{core,generators,three,wasm}`. The recipe is ported from recast-navigation-js's own `example-crowd-fixed-stepping-with-interpolation.ts` (header of navigation.js).
+Files (read only): `<proven-stack>/examples/painted-ronin/src/navigation.js` (bake: `createNavigation`, L10-L26), `src/enemies.js` (crowd: `addAgent` L34, `crowd.update` L135, `requestMoveTarget` L161/L171, `findClosestPoint` L33, `teleport` L149), vendored libs in `vendor/recast/{core,generators,three,wasm}`. The recipe is ported from recast-navigation-js's own `example-crowd-fixed-stepping-with-interpolation.ts` (header of navigation.js).
 
 Units: in the generator config `cs` and `ch` are metres per voxel, but `walkableHeight`, `walkableClimb`, `walkableRadius` are in VOXELS (painted-ronin divides: `walkableHeight: ceil(1.8/0.2)`, `walkableClimb: ceil(0.5/0.2)`, `walkableRadius: ceil(0.4/0.4)`). Defaults: `cs 0.2, ch 0.2, walkableSlopeAngle 60, walkableHeight 2, walkableClimb 2, walkableRadius 0.5, maxEdgeLen 12, maxSimplificationError 1.3, minRegionArea 8, mergeRegionArea 20, maxVertsPerPoly 6, detailSampleDist 6, detailSampleMaxError 1` (`vendor/recast/core/index.mjs` L2444-L2460).
 
@@ -181,7 +181,7 @@ line.geometry.setFromPoints(pts.map(q => new THREE.Vector3(q.x, q.y + 0.1, q.z))
 Read from `ep2_snipe/forma/FORMA_NOTES.md` (read only; tested 5 Dec 2026). Package `forma-3d@0.4.5`, no install hooks (`npm view forma-3d@0.4.5 scripts` = only `test` and `build:wasm`; `dependencies = {}`), installed with `--ignore-scripts`; its `package.json` pins `"forma-3d": "0.4.5"` and runs as WASM on Node 18+.
 Our copy:
 ```bash
-mkdir -p ~/Documents/Marketing/ContentFunnel/remake5/ep_monkey/forma/{assets,out} && cd ~/Documents/Marketing/ContentFunnel/remake5/ep_monkey/forma
+mkdir -p <repo-root>/ep_monkey/forma/{assets,out} && cd <repo-root>/ep_monkey/forma
 npm init -y >/dev/null && npm install forma-3d@0.4.5 --save-exact --ignore-scripts
 printf '#!/bin/zsh\nexec node "$(dirname $0)/node_modules/forma-3d/bin/forma.mjs" "$@"\n' > forma.sh && chmod +x forma.sh   # same wrapper as ep2_snipe/forma/forma.sh
 ./forma.sh spec                                   # the language, ~485 tokens; topics: --topic deform|curves|uv|remesh|scene, --gbnf

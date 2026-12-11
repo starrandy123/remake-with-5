@@ -10,7 +10,7 @@ An original browser game that plays like the Roblox game "Throw An Egg Into Spac
 ## Run it
 ```
 git clone --depth 1 https://github.com/starrandy123/remake-with-5 && cd remake-with-5/ep-egg/game
-python3 -m http.server 8080      # any static server on game/, then open http://localhost:8080/
+python3 -m http.server 8080      # any static server on game/, then open port 8080 of this machine
 ```
 Add `?save=late` to start on a late-game save (high Strength), `?seed=N` for a fixed roll.
 

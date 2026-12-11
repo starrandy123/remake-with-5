@@ -1,0 +1,10 @@
+{
+  "source": "reel/source_original/yt2_11-20.mp4 (2560x1440), frames at 4 fps from 2 s, read by the orchestrator's eye and then by pixel (round 5, 10 Dec). Every number is a fraction of the GAME PICTURE'S HEIGHT (the picture is 2560x~1065, an ultra-wide window: y 150..1215 of the video), x is a fraction of its width.",
+  "picture": { "yTopPx": 150, "yBottomPx": 1215, "note": "the original's window is 2.4:1; ours is turned 16:9, so sizes are in picture heights and x in picture widths" },
+  "elements": {
+    "silhouette": { "cx": 0.5, "top": 0.34, "bottom": 0.91, "h": 0.57, "note": "frame y2_17 (top 0.36 bottom 0.89, h 0.54) and y2_26 (top 0.32 bottom 0.93, h 0.60), the black pet standing on the green turf where the egg was; the thrower stands to its right" },
+    "word_rolling": { "cy": 0.114, "h": 0.062, "cx": 0.5, "note": "COMMON / UNCOMMON, glyph height of the white fill, y2_17" },
+    "odds_rolling": { "cy": 0.21, "h": 0.059, "cx": 0.5, "note": "1 in 42, y2_17" },
+    "odds_big": { "cy": 0.18, "h": 0.11, "cx": 0.5, "note": "the last values and the landing: 1 in 289 / 15 / 198 / 418 alone, big, y2_26 and the sheet's last row; LUCKY! (green, clover) under it at about 0.32, green rays behind the pet" }
+  }
+}

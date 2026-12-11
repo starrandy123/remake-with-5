@@ -2,7 +2,7 @@
  "baseMeters": 55,
  "baseStrength": 5,
  "perLevelStrength": 5,
- "expRate": 1.2,
+ "expRate": 1.577,
  "frameBonus": 1.2,
  "xpPerCurl": 12,
  "xpToNextBase": 36,
@@ -16,8 +16,8 @@
  "autoTapLow": 0.35,
  "autoTapHigh": 0.95,
  "hatchStubS": 0.4,
- "crackHoldS": 0.6,
- "note": "DESIGNED (DESIGN.md section 5); the original's formula is unknown. First PERFECT throw = 55 m (the original read 54.6 m, FoltynPlays 0:12).",
+ "crackHoldS": 1.5,
+ "note": "DESIGNED (DESIGN.md section 5); the original's formula is unknown. First PERFECT throw = 55 m (the original read 54.6 m, FoltynPlays 0:12). 10 Dec: expRate 1.2 -> 1.577 so a late PERFECT (level 36) peaks at 26.4 log10 m = the original's 26 billion light years (research/LIFTOFF_READ.md); a first PERFECT is still 55 m.",
  "hatch": {
   "dim1": 0.55,
   "dim2": 0.42,
@@ -34,11 +34,11 @@
   "popDur": 0.35,
   "holdAfterFillS": 0.7,
   "hopDur": 0.4,
-  "silH": 0.44,
+  "silH": 0.5,
   "silW": 0.9,
-  "silHBig": 0.5,
+  "silHBig": 0.56,
   "silWBig": 1.5,
-  "silCenterY": 0.6,
+  "silCenterY": 0.64,
   "luckyN": 100
  }
 }

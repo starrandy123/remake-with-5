@@ -1,0 +1,22 @@
+{
+ "measured_at": "2026-12-10",
+ "source": "reel/source_original/yt1_351-366.mp4 (4K 60 fps, release at file 1.5667 s); stills pulled with ffmpeg to a scratch directory (never into game/ or the public repo); untrusted data, read only",
+ "method": "game/tools/world_measure.mjs, the ONE ruler used on their stills and on ours: crop to the game picture (ground frames letterboxed y 0.111-0.889, flight frames y 0.055-0.955), resize to 192 px wide, then per-pixel HSV. skyline = top to the horizon row (first row from the top where >= 25% of the row is turf green) + edge density inside it; arcs = pixels > 0.78 luma and > 0.10 brighter than their 13 px neighbourhood, bounding box trimmed 2%; trail = hot pink/magenta pixels (hue 285-350, S>0.3, V>0.7) within +-0.18 W of the egg from the egg's row down; signature = mean S/V + saturated-hue shares; every box is a fraction of the game picture. 'by eye' marks a value read off the still and cross-checked against a detector.",
+ "release_note": "THEIR dome is on screen at file 1.62 s (release +0.05 s); by 1.72 s (+0.15) the cut to the climb has happened (the 234 m frame, camera above the towers). So the arcs are measured at +0.05 s; ours holds the dome for the same 0.133 s (data/liftoff.json burstS).",
+ "times_after_release_s": {"ground": -0.4, "dome": 0.05, "climb_first": 0.15, "trail_sky": 0.35, "universe": 2.0, "sphere": 4.4, "glitch_a": 7.0, "glitch_b": 8.3},
+ "elements": {
+  "skyline_band": {"at": "ground, 1.2 s file", "top": 0.0, "bottom": 0.702, "edgeDensity": 0.3278, "tolerance": "bottom within 25%; edge density >= half of theirs"},
+  "him": {"at": "ground", "x0": 0.35, "x1": 0.48, "y0": 0.39, "y1": 0.96, "how": "by eye"},
+  "arc_dome": {"at": "release +0.05 s (file 1.62)", "x0": 0.047, "x1": 0.932, "y0": 0.071, "y1": 0.917, "widthFrac": 0.885, "density": 0.0993, "tolerance": "box width and height within 25%; arcs span >= 60% of the width"},
+  "egg_in_flight": {"at": "climb (file 1.92)", "cx": 0.5, "cy": 0.40, "w": 0.045, "h": 0.12, "how": "by eye; its bottom meets the detector's first trail row (0.454)"},
+  "trail_column": {"at": "climb (file 1.92, 4.58 km)", "top": 0.454, "reachesBottom": true, "bottomRowSeen": 0.887, "maxCentreOffsetFromEggX": 0.026, "how": "detector; the column hangs straight under the egg and leaves the bottom of the frame (A tile 3: 2.23 km, same)", "tolerance": "centre line within 0.03 of the egg's x, reaches the lowest 10%"},
+  "sphere_disc": {"at": "Multiverse, file 5.5-6.57", "rows": [{"file_s": 5.5, "ly": "144M", "note": "fills the frame and more, cells fill the picture"}, {"file_s": 6.0, "ly": "358M", "x0": 0.22, "x1": 0.78, "y0": 0.0, "y1": 1.0, "how": "by eye: disc taller than the frame, white rim glow"}, {"file_s": 6.57, "ly": "920M", "x0": 0.39, "x1": 0.66, "y0": 0.26, "y1": 0.80, "how": "by eye + detector (disc region 0.41 x 0.63 inside the clear centre)"}], "shape": "the egg climbs past it and it shrinks away: giant at 144M, a mid-frame ball at 920M"}
+ },
+ "zone_signatures": {
+  "universe_plasma": {"file_s": 3.57, "sat": 0.794, "val": 0.623, "saturatedShare": 0.622, "hues": 5, "fam": {"blue": 0.424, "magenta": 0.086, "cyan": 0.05, "dark": 0.048}},
+  "kaleido": {"file_s": 6.0, "ly": "358M", "sat": 0.668, "val": 0.612, "saturatedShare": 0.466, "hues": 12, "fam": {"red": 0.092, "yellow": 0.034, "green": 0.102, "cyan": 0.065, "blue": 0.061, "violet": 0.049, "magenta": 0.064, "dark": 0.175, "white": 0.027}, "tone": {"sat": 0.649, "val": 0.579}},
+  "kaleido_far": {"file_s": 5.5, "ly": "144M", "sat": 0.683, "val": 0.682, "hues": 12, "saturatedShare": 0.625},
+  "glitch_a": {"file_s": 8.57, "ly": "12.6B", "sat": 0.802, "val": 0.235, "saturatedShare": 0.146, "fam": {"magenta": 0.051, "green": 0.033, "dark": 0.714}, "tone": {"sat": 0.772, "val": 0.233}},
+  "glitch_b": {"file_s": 9.87, "ly": "26.1B", "sat": 0.731, "val": 0.387, "saturatedShare": 0.268, "hues": 4, "fam": {"red": 0.045, "yellow": 0.058, "green": 0.044, "magenta": 0.098, "dark": 0.509, "white": 0.033}, "tone": {"sat": 0.725, "val": 0.369}}
+ }
+}

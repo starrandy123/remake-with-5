@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // A static file server for playing and testing a game folder locally: node tools/serve.mjs <game folder> [port]
+const HOST = "localhost";
 // (No CORS isolation headers on purpose: NotesMosaic pages are never cross-origin isolated, so neither is this.)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 export function serve(root, port = 0) {
   root = path.resolve(root);
   const server = http.createServer((req, res) => {
-    let rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let rel = decodeURIComponent(new URL(req.url, 'file:///').pathname);
     if (rel.endsWith('/')) rel += 'index.html';
     const file = path.resolve(root, '.' + rel);
     if (!file.startsWith(root + path.sep) && file !== root) { res.writeHead(400); return res.end('bad path'); }
@@ -24,7 +25,7 @@ export function serve(root, port = 0) {
       res.end(body);
     });
   });
-  return new Promise((ok) => server.listen(port, '127.0.0.1', () => ok({ server, url: `http://127.0.0.1:${server.address().port}/` })));
+  return new Promise((ok) => server.listen(port, HOST, () => ok({ server, url: `http://${HOST}:${server.address().port}/` })));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

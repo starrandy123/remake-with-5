@@ -1,6 +1,6 @@
-# a toy blimp: 6 m long along x, an egg-shaped envelope with a stripe, tail fins and a gondola. Origin at the middle.
+# a toy blimp: 6 m long along x, an egg-shaped envelope with a band, tail fins and a gondola. Origin at the middle.
 env = sphere(1.0, 32) | scale(3.0,1.05,1.05) | mat("blimp_white", color=(0.97,0.97,1.0), metallic=0, roughness=0.45)
-stripe = torus(1.0, 0.1, 32) | rot(0,90,0) | scale(1,1,1) | move(0.9,0,0) | mat("blimp_red", color=(1.0,0.28,0.28), metallic=0, roughness=0.45)
+band = torus(1.0, 0.1, 32) | rot(0,90,0) | scale(1,1,1) | move(0.9,0,0) | mat("blimp_red", color=(1.0,0.28,0.28), metallic=0, roughness=0.45)
 stripe2 = torus(0.92, 0.1, 32) | rot(0,90,0) | move(-0.6,0,0) | mat("blimp_red", color=(1.0,0.28,0.28), metallic=0, roughness=0.45)
 fin_t = box(0.9,0.06,0.9, at=(-2.7,0,0.8)) | bevel(all,0.02) | mat("blimp_blue", color=(0.2,0.55,1.0), metallic=0, roughness=0.45)
 fin_b = box(0.9,0.06,0.9, at=(-2.7,0,-0.8)) | bevel(all,0.02) | mat("blimp_blue", color=(0.2,0.55,1.0), metallic=0, roughness=0.45)

@@ -5,19 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Sunny Side Up</title>
 <link rel="stylesheet" href="src/style.css">
-<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/", "three.quarks": "./vendor/quarks/three.quarks.esm.js", "quarks.core": "./vendor/quarks/quarks.core.esm.js" } }</script>
 </head>
 <body>
 <div id="stage"></div>
 <canvas id="fx"></canvas>
 <div id="hud">
   <div id="flash"></div>
+  <div id="burst"></div>
   <div id="top">
-    <div id="banner"><div id="zname">Rooftops</div><div id="pills"><i class="pill"></i><i class="pill"></i><i class="pill"></i></div></div>
-    <div id="luck"><div class="egg"></div><div class="col"><b id="luckv">1.00X</b><span>LUCK</span></div></div>
-    <div id="strength">STR <b id="strv">5</b></div>
+    <div id="banner"><div id="zrow"><span id="zname">Rooftops</span><span id="zicon"></span></div><div id="pills"><i class="pill"><u></u><b>I</b></i><i class="pill"><u></u><b>II</b></i><i class="pill"><u></u><b>III</b></i></div></div>
+    <div id="luck"><div id="eicon"></div><div class="col"><div id="ename">Egg</div><div id="echip">Zone</div></div><div id="lrow"><i class="gem"></i><b id="luckv">1.00X</b><span id="lword">LUCK</span><span id="l100">(100x)</span></div></div>
+    <div id="boost" class="hc"><div id="bcard"><span id="bclover"></span><div class="bt"><b>100x LUCK</b><span>TAP TO USE 1</span></div></div><div id="bleft"><span id="bclover2"></span><b id="bleftn">3 LEFT</b></div><button id="bdetails" class="hc btn blue" type="button">DETAILS</button></div>
   </div>
-  <div id="distwrap"><div id="dist">0 m</div><div id="distline"></div></div>
+  <div id="lowleft"><div id="strength" class="hc"><span id="armicon"></span><b id="strv">5</b><span id="gearicon"></span><span id="gearx">(x1)</span></div>  <div id="cash"><b id="cashv">$0</b><span id="ratev">$0/s</span></div></div>
+  <div id="distwrap"><div id="bestwrap"><div id="bestline"></div><div id="bestnum">0 m</div></div><div id="dist">0 m</div><div id="distline"><i></i><i></i></div></div>
+  <div id="besttile"><span id="besticon"></span><div class="bt"><span>Your best</span><b id="bestv">0 m</b></div></div>
+  <div id="pbadges"></div>
   <div id="meter"><div id="bar"><div id="cap"></div><div id="marker"></div></div><div id="taplabel">TAP!</div></div>
   <div id="stars"></div>
   <div id="callout"></div>
@@ -25,7 +29,8 @@
   <div id="train"><div class="t1">TRAIN</div><div class="t2">LV <b id="lvlv">0</b></div><div id="xpbar"><i></i></div></div>
   <div id="bottom"><button id="toss" type="button">TOSS!</button><button id="auto" type="button">AUTO</button></div>
   <div id="roll"><div id="lucky"><svg class="clover" viewBox="0 0 40 40"><g fill="#3fdc4a" stroke="#0b4d1a" stroke-width="2.2"><circle cx="14" cy="14" r="8.5"/><circle cx="26" cy="14" r="8.5"/><circle cx="14" cy="25" r="8.5"/><circle cx="26" cy="25" r="8.5"/></g><path d="M22 28 Q26 36 31 38" stroke="#0b4d1a" stroke-width="3" fill="none"/></svg>LUCKY!</div><div id="rword"></div><div id="rodds"></div><div id="pname"><span id="pn"></span><span id="pgold">GOLD!</span></div></div>
-  <div id="cash"><b id="cashv">$0</b><span id="ratev">$0/s</span></div>
+  <div id="tbar"><button id="cancel" class="hc" type="button">CANCEL</button><div id="trow"><span id="tlabel">TRIPLE TOSS</span><button id="triple" class="hc" type="button" aria-pressed="false"><i class="sq">OFF</i><i class="trk"></i></button><button id="tdetails" class="hc btn blue" type="button">DETAILS</button></div></div>
+  <div id="details" class="hc"><div id="dcard"><b id="dtitle">DETAILS</b><p id="dtext"></p><button id="dclose" class="hc btn blue" type="button">CLOSE</button></div></div>
   <div id="toast"></div>
 </div>
 <script type="module" src="src/main.js"></script>

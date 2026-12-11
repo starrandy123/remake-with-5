@@ -1,7 +1,6 @@
 // measure the trail's width in a PNG: columns of trail-coloured pixels (hue magenta/violet 255-345 or cyan 165-195, sat>0.4, val>0.35) on the row `dy` H below the egg's bottom
-import os from 'node:os';
 import { pw, serve } from './_env.mjs'; import { createRequire } from 'node:module';
-const sharp = createRequire((process.env.PROVEN_STACK || (os.homedir() + '/Documents/proven-stack')) + '/package.json')('sharp');
+const sharp = createRequire((process.env.PROVEN_STACK || process.cwd()) + '/package.json')('sharp');
 export async function trailWidth(png, eggBottomY, W, H, dys = [0.05, 0.35]) {
   const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true }); const out = {};
   for (const dy of dys) { const y = Math.round(eggBottomY + dy * H); if (y < 0 || y >= info.height) { out[dy] = 0; continue; } let n = 0;

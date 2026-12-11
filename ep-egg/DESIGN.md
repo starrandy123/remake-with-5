@@ -163,4 +163,96 @@ In the reel, our first frame is the meter (LIMITS.md: open on the meter, end on 
 - **Green checks are the floor, never the verdict.** The orchestrator judges the moving result at full size against the footage.
 
 ## Amendments
-- 10 Dec 06:35 (orchestrator, from research/TONE_REF.json): the original's Moon zone measures DARK (sat 0.335, val 0.407: a big pixel Earth over a near-black field). Moonside is held to that frame with the same tolerances, so ours is a mostly black field with the Moon lit hard from one side, never a bright grey wash. The other five frames sit at sat 0.71-0.85, val 0.56-0.86: ours must be that hot. The original passes a late zone in about 0.1 s; ours holds each zone about 2 s so a viewer reads it (our choice, said so).
+- 10 Dec 06:35 (from research/TONE_REF.json): the original's Moon zone measures DARK (sat 0.335, val 0.407: a big pixel Earth over a near-black field). Moonside is held to that frame with the same tolerances, so ours is a mostly black field with the Moon lit hard from one side, never a bright grey wash. The other five frames sit at sat 0.71-0.85, val 0.56-0.86: ours must be that hot. The original passes a late zone in about 0.1 s; ours holds each zone about 2 s so a viewer reads it (our choice, said so).
+- 10 Dec 08:55 (on his word: "We need the lift off to be better and actually comparable with the frames of what is happening in the original!"). THE LIFT-OFF, read frame by frame from yt1 351.0-355.0 s (reel/source_original/yt1_351-366.mp4, 4K 60 fps; strips research/liftoff_original_10fps.png and _4fps.png; ours before: research/liftoff_ours_before_4fps.png). This REVERSES the 06:35 line "ours holds each zone about 2 s" for the late (PERFECT, high-strength) flight; the first throw at level 0 keeps its slower curve.
+  The original, beat by beat (t = seconds into the file; release = 1.55):
+  · 0.0-1.5 WIDE 16:9 SHOT: the thrower full body, centre-left, holding a big egg over his torso; the fat rainbow bar right of him, as tall as he is plus half, its top near the top fifth; a white marker bar sweeps the bar bottom to top in about 0.75 s; "TAP!" then "PERFECT!" UNDER the bar; a gold star bursts at the bar's top on PERFECT.
+  · 1.6 THE BURST: a cyan-white shockwave dome erupts from the thrower and fills about 70% of the frame for about 0.1-0.15 s; the bar is still in view.
+  · 1.7 already above the city, 234 m: the camera is high, the towers are BELOW, the egg is small in the upper middle with a FAT BRAIDED RAINBOW TRAIL (pink, cyan, purple strands, sparkling, wider than the egg) hanging below it; the bar still on the right for a beat.
+  · 1.8 1.07 km (blimp, mushroom cloud) · 1.9 4.58 km (planes) · 2.0 41 km "Edge of Space" (satellites, UFOs, a cluster of rainbow gift boxes = luck) · 2.1 355 km (Earth top left) · 2.2 539 LIGHT YRS (purple, streaks, motion blur) · 2.3 1K · 2.4 1.79K · 2.75 5.37K · 3.0 21.2K · 3.25 82K · 3.5 286K · 3.75 956K ly, and on into the millions and billions by the clip's end.
+  · Throughout the flight: the counter is ONE thin white line across the whole frame at about the top third, the number big just above it at the egg; the zone name big at top left with its icon and three stage pills (I II III) under it; the luck badge top right.
+  So: the number reaches km within 0.3 s of release and light years within 0.7 s; each early zone is on screen about 0.1 s; the light-year climb is about x4 every 0.25 s. Ours (before): 1.19 m at release+0.2, 3.26 km at release+2.4, a thin pink beam, no burst, a close portrait framing.
+  THE BAR, said so: ours reaches km by release+0.3 s and light years by release+0.8 s, then about x4 per 0.25 s (the read table is the target within a factor of 2 at each instant); the burst; the fat braided rainbow trail; the wide 16:9 framing for the comparison (filmed turned, the game's real landscape layout); the counter line and zone title as above. Our zones still each show (H2: the zones prove the number), as flashes like theirs.
+- 10 Dec 10:25 (builder, the lift-off round, built to the 08:55 amendment): DONE as specced, with these numbers: the late climb follows game/data/liftoff.json (the table in research/LIFTOFF_READ.md), 8.35 s up to 26.1B light years and 4.5 s down; economy expRate 1.2 -> 1.577 so a level-36 PERFECT peaks there (a first PERFECT is still 55 m, and any throw below Moonside keeps the old slow curve); the zone knots moved to the footage's flashes (Rooftops, Cloud Shelf from 1 km, The Thin Blue from 10 km, Moonside from 150 km, The Fizz from 100 light years); from level 10 the meter sweeps bottom to top in 1.04 s (the original's, 62 frames at 60 fps); PERFECT! sits under the bar; the burst is a 0.133 s cyan-white dome (82% of the frame pale at +0.05 s); the flight HUD is the thin line at 35% of the height with the number above it, the egg at 46% (so egg_centred holds), the zone name top left with I II III pills, the luck badge top right; turned, the camera closes on the thrower for the throw (meter, heave, burst) and keeps the wide view for the yard and the pen. Walls changed with it: perfect_beats_bad (PERFECT! under the bar), the zone walls' second look at 33 ms not 100 ms, luck_by_height (the pickup ratio is read on the multiplier, the base moves between two frames), tone_match (INSTANTS moved to inside each zone's flash; tolerances and TONE_REF.json untouched). Added: liftoff_curve, release_burst, meter_sweep, zones_flash.
+- 10 Dec 09:55 (orchestrator, on his word: "The vfx is terrible on our end and the character legs need better work"). Stills side by side: research/vfx_original_char_burst_trail.png (yt1 file 1.00 s, 1.62 s, 1.85 s) and research/vfx_ours_before_char_burst_trail.png (pair1 at the same offsets); Bo: research/bo_legs_before.png.
+  WHAT IS WRONG, read off the frames:
+  · THE BURST. Theirs is ENERGY: dozens of curved cyan-white light streaks fountaining up and out from the thrower like a dome of arcs, a glow at the core, turf cubes and dirt chunks blown up off the ground, sparkle specks, and the scene still readable through it. Ours is a flat white haze that fogs the frame. (My 08:55 line "fills 60-80% of the frame" and its wall asked for pale pixels and got fog: that bar is replaced below.)
+  · THE TRAIL. Theirs is LIGHT: several thin glowing strands (magenta, pink, cyan, a white core) weaving loosely below the egg, long, fading down its length, additive over the sky, the egg itself glowing. Ours is an opaque pastel candy twist, a solid plastic corkscrew.
+  · THE LEGS. Bo's legs are 0.28 m stubs (a quarter of his 1.15 m) in box shorts with flat red box shoes; behind the egg he reads as legless. The original's thrower stands on legs about 45% of his height, feet apart, in sneakers with white soles. And theirs winds up for about 0.8 s after the tap; ours throws in 0.3 s with no legs in the throw.
+  THE BAR:
+  · Burst = additive stretched light streaks + ground ring + turf/dirt debris + sparkles + a core glow, built on three.quarks 0.17.1 (MIT, proven-stack's vendored copy) with the game's bloom; the scene behind stays readable.
+  · Trail = 4-6 thin additive ribbons + a white core + shed sparkles, loose weave, long, fading in width and alpha; the egg glows in flight. Never opaque.
+  · Bo keeps his own toy look (our character, never theirs) with real legs: thigh, knee, shin, sneaker; legs about 40% of his height; a stance; a wind-up of about 0.8 s with the knees bending and the hips dropping, then the legs driving him up onto his toes at release.
+- 10 Dec 12:40 (builder, the vfx and legs round, built to the 09:55 amendment): DONE. Burst = three.quarks 0.17.1 (about 120 stretched additive streaks, a core glow, a ground ring, 48 specks; debris.js turf and dirt cubes), the old haze dome removed (plant `haze`). Trail = five thin additive ribbons plus a white core in our own shader (not quarks' Trail mode, said why in CREDITS), quarks sparkles shed along it. Bo's legs are 0.553 m of 1.42 m (hip to sole 0.39, was 0.28), knee and ankle pivots, a 0.8 s wind-up (knees to 42 degrees, then the drive, heels up, a hop). The wind-up moved the release 0.5 s later in every throw (tap to release 0.3 -> 0.8 s, as the original's). Walls: release_burst replaced, trail_is_light, luck_labels_apart, no_earth_in_fizz, legs_proportion, windup_knees. To hold tone_match the trail's gain is eased to 0.62 in the two daylight zones and the flight bloom strength lowered (0.55/0.35 -> 0.40/0.25); no tolerance or reference moved.
+
+### 14:07 THE WHOLE FRAME (his word: "Literally you must reproduce all we see in the video frame at high quality!")
+
+Read at full size from yt1 351-366 s (research/frame_inventory_original_A.jpg = 0.6 / 1.62 / 1.9 / 2.4 s; _B.jpg = 3.5 / 6 / 10 / 13 s).
+NOT the game and NOT reproduced: the YouTuber's edit, which is the "POV: Techy" caption, the cartoon reaction faces, the cat meme, the
+zoom punches, and the Roblox system icons top-left. EVERYTHING ELSE in the frame is reproduced: same kind of element, same place, same
+size (within 25% of its box as a fraction of the frame), same moment, as bright and as clean. Our names, our art, our characters (clean
+room: kinds, placement, timing, never their names or pictures).
+
+THE GROUND (0 - 1.55 s)
+- G1 City behind: tall glass towers with window GRIDS (framed panes, lit ones warm) and WHITE STEEL TRUSS lattices (X-braced towers),
+  a striped awning stall, a wooden pen fence left; dense, filling the upper 60% of the frame. Ours today: plain blue slabs.
+- G2 Ground: bright green checker turf to the horizon. No round launch pad under him (theirs has none): the pad goes.
+- G3 Him: centre-left, egg held at chest in both hands, a small pet floating at his shoulder, a sparkle fountain to the right.
+- G4 Meter: right of centre, tall (about 55% of the game height), rounded, green-yellow-red gradient with DIAGONAL STRIPES, a rainbow
+  cap, a fat white marker; "TAP!" below in big white with a black outline. On release the bar becomes full rainbow vertical stripes and
+  the label "PERFECT!" in rainbow-gradient letters.
+- G5 HUD: bottom-left the strength badge (flexed-arm icon, number) and the rebirth gear (xN); a bottom bar "TRIPLE TOSS [toggle]
+  DETAILS" with "CANCEL" at the left while the meter runs; top-right a booster card (clover icon, "100x LUCK / TAP TO USE 1", "N LEFT",
+  DETAILS). EVERY ONE WORKS by a tap: the booster gives the next throw x100 luck and counts down; TRIPLE TOSS rolls three hatches; CANCEL
+  stops the meter; DETAILS opens a short panel. A control on screen that does nothing is a defect.
+
+THE RELEASE (1.55 - 1.9 s)
+- R1 A DOME OF LIGHT ARCS: cyan-white ribbons arching up and over him from the ground, filling the frame, a white bloom at the core.
+- R2 Turf cubes (green blocks) and brown dirt chunks thrown out low; a white puff at his feet.
+
+THE FLIGHT (1.9 s on)
+- F1 Top centre: zone TITLE with its icon, huge on entry (about 45% of the frame wide), settling smaller; under it three pills I II III
+  that fill as the zone passes, coloured per zone.
+- F2 Top right: the egg card (egg icon, egg name, zone chip, rainbow gem + "1.17X LUCK (100x)").
+- F3 The counter ("2.23 km", "1.36K LIGHT YRS") sitting on a full-width white line with tick ends; a RED best line with its tile
+  (icon, "your best", the number) when a best exists; the counter text turns red-orange as it nears the best.
+- F4 The x2 luck pickup is a round badge (gift + clover + tap hand, "x2 LUCK" pill) with white radial rays, left of centre.
+- F5 The egg rises at centre, camera above it; its trail is a STRAIGHT, LONG column straight down to the bottom edge, cyan / magenta /
+  blue, flickering blocky segments, a glowing ring at the egg. 4-6 long white speed streaks, nearly vertical, in parallax.
+- F6 Zones, each a whole world, not a tint: sky (blue, block clouds, a block airliner, saucers) -> deep space (purple starfield, an
+  orange-red planet horizon below) -> a VIOLET PLASMA WEB filling the frame (our Fizz) -> a GIANT RAINBOW CELL SPHERE with white radial
+  rays (new, ours: "The Kaleido") -> a GLITCH world (magenta-black checker slabs, colour bars, green equaliser bars, pixel squares, dark
+  green) (new, ours: "Dead Pixel"). Heights follow their clip: the sphere about 100M - 10B ly, the glitch from about 10B ly.
+- F7 The egg changes into the zone's egg as it climbs (the card's icon and the egg in flight).
+
+THE BAR: research/FRAME_ELEMENTS.json holds each element's box in their frame at its moment; ours, filmed at the same moment after the
+release frame, is within 25% on every box, and the pairs are re-cut. A screenshot by eye is not the test; the walls read the boxes, the
+controls by taps, and the new zones' colours.
+
+### 15:40 THE WAY DOWN (his word: "Look at the frames of the original, analyze them and turn these into requirements. You see how the egg goes back down to earth and the effects follow it. It look like the effects have a straight line on the egg. Not good")
+
+Read from their frames at release +7.5 to +12.85 s beside ours (research/descent_theirs_vs_ours_A.png / _B.png, left theirs, right ours).
+My 14:07 line "a STRAIGHT, LONG column straight down" was WRONG and made it: ours is a rigid stick glued under the egg, the same going up
+and coming down. Theirs is the egg's PATH:
+- D1 THE TRAIL IS WHERE THE EGG HAS BEEN. It is emitted in world space from the egg's past positions, so it lags and bends with the egg.
+  Going up it streams below the egg; after the peak (+8.35 s) the egg turns and falls, and within ~0.3 s the trail is ABOVE the egg,
+  running from the egg up to the top edge, for the whole way down.
+- D2 THE EGG SWAYS, THE TRAIL BENDS. Their egg drifts left and right of centre (about +-3-6% of the frame width, a slow 1-2 s
+  wobble); the trail follows in soft S-curves, never a ruler line. Width about the egg's at the egg.
+- D3 IT IS GLITCHY LIGHT, NOT A TUBE. Bands of magenta, cyan, green and white, with blocky rectangular fragments (ring pieces) shed
+  around the egg that drift off and fade; the bands shift along the length.
+- D4 ON THE WAY DOWN the egg sits at about 45-60% of the frame height with the trail above it; the zones pass in reverse, each title
+  punching in again, the counter falling.
+- D5 THE LANDING: at the crack (+12.85 s) the egg hits the ground in a white-cyan impact flash filling the frame, green turf and blocks
+  thrown up, the ground zone's title in. Ours today is a pale yellow wash: wrong.
+THE BAR: walls read the trail against the egg's own recorded path (bend follows the sway), the flip after the peak (trail above the egg
+on the descent), and the landing frame's colour (white-cyan core, not yellow). trail_straight is retired: its rule was mine and wrong.
+
+### 15:55 THE EGG NEVER PASSES THROUGH HIM (his word: "Also the egg is passing through the guys's body! Not good")
+
+Read at release -0.3 / -0.15 / 0 / +0.05 / +0.12 s (research/throw_clip_theirs_vs_ours.png, theirs top). Theirs: the egg is held in
+both hands IN FRONT of his chest, between him and the camera, through the whole wind-up; at release it rises in front of him and he
+stays whole behind it. Ours: at -0.3 s the egg is hidden, at -0.15 s it covers his face, at 0 / +0.05 s it is inside his body.
+- E1 THE HOLD: the egg in both hands in front of the chest through the wind-up and the squat, never hidden behind or inside him.
+- E2 THE LAUNCH: it leaves from his hands and rises in front of his body; its volume never intersects his body or head at any frame.
+- E3 THE FRAMING: theirs shows him about a third of the game height at -0.3 s with the city around; ours is closer: match it.

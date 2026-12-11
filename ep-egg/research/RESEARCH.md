@@ -9,7 +9,7 @@ What the original does (REFERENCE_READ 5-7): the flight is a number line. The eg
 - No "launch for height" physics base needed beyond that.
 
 ## 2. Faking huge altitude (sources)
-- **Floating origin** (https://en.wikipedia.org/wiki/Floating_origin ; https://discourse.threejs.org/t/camera-and-floating-point-origin/51486): needed only when real coordinates grow large. We do not need it: the camera and egg stay at the origin and the world (layers) moves, which is the same trick the original uses (R).
+- **Floating origin** (en.wikipedia.org/wiki/Floating_origin ; discourse.threejs.org/t/camera-and-floating-point-origin/51486): needed only when real coordinates grow large. We do not need it: the camera and egg stay at the origin and the world (layers) moves, which is the same trick the original uses (R).
 - **Layered, height-keyed backdrops**: a sky dome whose colour ramps by altitude (blue -> deep blue -> black, stars fade in), plus billboard layers of parallax passing the egg (clouds, a voxel Earth, a satellite, a Moon, purple lightning planes, a glitch checker). A speed-line shader and a trail give the sensation of speed. I found no open example of altitude-keyed skies for three.js in the search (the search returned only floating-origin and precision threads); so this layer is NEW CODE, said so, built from the original's own seen zones. Our Snipe sky.js (23 lines) and ep_ragdoll shaders are the nearest.
 - Doubles in JS cover 1e12 light years of display numbers; format with K/M/B/T/Qa/Qi suffixes (the original does the same).
 
