@@ -1,0 +1,13 @@
+{"n": 1, "wall": "steal_hold", "clean": "pass", "planted": "fail(expected)"}
+{"n": 2, "wall": "carry_slow", "clean": "pass", "planted": "fail(expected)"}
+{"n": 3, "wall": "carry_hud", "clean": "pass", "planted": "fail(expected)"}
+{"n": 4, "wall": "guard_wakes_and_gates", "clean": "pass", "planted": "fail(expected)"}
+{"n": 5, "wall": "home_line_safe", "clean": "pass", "planted": "fail(expected)"}
+{"n": 6, "wall": "treadmill_trains", "clean": "pass", "planted": "fail(expected)"}
+{"n": 7, "wall": "pan_bonk", "clean": "pass", "planted": "fail(expected)"}
+{"n": 8, "wall": "rival_steals_back", "clean": "pass", "planted": "fail(expected)"}
+{"n": 9, "wall": "hatch_flow", "clean": "pass", "planted": "fail(expected)"}
+{"n": 10, "wall": "cash_pops", "clean": "pass", "planted": "fail(expected)"}
+{"n": 11, "wall": "look_floor", "clean": "pass", "planted": "fail(expected)"}
+{"n": 12, "wall": "no_tpose", "clean": "pass", "planted": "fail(expected)"}
+{"n": 13, "wall": "phone", "clean": "pass", "planted": "fail(expected)", "note": "hud_offscreen plant: DropButton x=956 of 797; viewport was Studio's 797x621 window, not a device emulator"}

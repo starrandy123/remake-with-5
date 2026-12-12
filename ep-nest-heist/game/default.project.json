@@ -1,0 +1,22 @@
+{
+  "name": "NestHeist",
+  "tree": {
+    "$className": "DataModel",
+    "Lighting": {
+      "$properties": {
+        "Technology": "Future"
+      }
+    },
+    "ReplicatedStorage": {
+      "NestHeist": { "$path": "src/shared" }
+    },
+    "ServerScriptService": {
+      "NestHeist": { "$path": "src/server" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "NestHeist": { "$path": "src/client" }
+      }
+    }
+  }
+}

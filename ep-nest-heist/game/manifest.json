@@ -1,0 +1,135 @@
+[
+ {
+  "file": "src/shared/ArmPose.luau",
+  "service": "ReplicatedStorage",
+  "folder": "NestHeist",
+  "name": "ArmPose",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/shared/Config.luau",
+  "service": "ReplicatedStorage",
+  "folder": "NestHeist",
+  "name": "Config",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/shared/Gate.luau",
+  "service": "ReplicatedStorage",
+  "folder": "NestHeist",
+  "name": "Gate",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Art.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Art",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Egg.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Egg",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Flop.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Flop",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Hatch.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Hatch",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Hootie.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Hootie",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Main.server.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Main",
+  "class": "Script"
+ },
+ {
+  "file": "src/server/Pan.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Pan",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Plants.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Plants",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Probe.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Probe",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Scrambles.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Scrambles",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Sfx.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Sfx",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Speed.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Speed",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Treadmill.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Treadmill",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/Util.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "Util",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/server/WorldBuilder.luau",
+  "service": "ServerScriptService",
+  "folder": "NestHeist",
+  "name": "WorldBuilder",
+  "class": "ModuleScript"
+ },
+ {
+  "file": "src/client/Hud.client.luau",
+  "service": "StarterPlayer/StarterPlayerScripts",
+  "folder": "NestHeist",
+  "name": "Hud",
+  "class": "LocalScript"
+ }
+]
