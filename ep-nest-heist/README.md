@@ -8,8 +8,9 @@ The loop: run the treadmill to get fast, sneak down the lane to a nest guarded b
 
 1. Install Roblox Studio and sign in.
 2. Open `NestHeist.rbxl` (this folder) in Studio. Do not run it through other converters: it is a byte copy of the saved place and a round trip through lune loses data.
-3. Press Play. Walk with W/A/S/D, hold E on a prompt, press 1 for the pan.
-4. Optional: Explorer > Lighting > Properties > Technology > Future (not set in the file, see limits).
+3. The owl, eggs and nests are generated assets that will probably not load from our account: make your own first with the prompt in `PROMPTS.md`.
+4. Press Play. Walk with W/A/S/D, hold E on a prompt, press 1 for the pan.
+5. Optional: Explorer > Lighting > Properties > Technology > Future (not set in the file, see limits).
 
 ## Connect Claude Code to Roblox Studio's MCP
 
@@ -48,14 +49,14 @@ Scripts: all Luau was written by Claude through script and execute_luau tools an
 - The generated pan and chick were rejected (a tiny two-handled pot; a brown block) and rebuilt from parts.
 - One guard and one scripted rival. Real players stealing from each other (multiplayer) is NOT proven.
 - Lighting is not set to Future in the file; set it by hand for depth.
-- `generate_mesh` and `generate_animation` save their assets to the logged-in Roblox account (the swing clip's id is in `game/src/shared/Config.luau`); the mesh and texture assets in the place belong to the original builder's account and may not load for you.
+- `generate_mesh` and `generate_animation` save their assets to the logged-in Roblox account (the swing clip's id is in `game/src/shared/Config.luau`); the owl, egg, nest and pan-swing assets belong to the original builder's account. Fetched signed out on 11 Dec 2026, Roblox refused them (403), so expect them to be missing in your copy until you make your own (PROMPTS.md has the exact prompts). The yard, fence, treadmill, rival and all the game code are in the file itself.
 - Billboards (name tags, "z z z", "+$") did not show in the MCP's own screen_capture or video; they did show in a screen recording of the Studio window.
 - Sounds are community audio played by asset id (credited in `game/SOURCES.md`); not heard by ear during the build, and licences not read per asset.
 - A real touch hold on the prompt was not injected; the phone layout was checked in Studio's device emulator (portrait and landscape) by a wall.
-- Known open: a wall (`rival_steals_back`) was flaky in some orderings before the final fix round; the fence was patched with invisible walls.
+- The fence has gaps between its sections, closed with invisible walls.
 
 ## Files
 
 - `NestHeist.rbxl`: the place (byte copy; 33 scripts, 22 of them our game and tests).
 - `game/`: Luau source (`src/`), tests (`tests/`), tools, Rojo `default.project.json`, `SOURCES.md` (every system's documentation source and every audio asset by id).
-- `PROMPTS.md`: the generator prompts and a distilled build guide.
+- `PROMPTS.md`: the generator prompts, word for word, and a distilled build guide.

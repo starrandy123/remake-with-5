@@ -1,24 +1,30 @@
 # Prompts
 
-## A. Generator prompts (real, as recorded in the probe log)
+## A. Generator prompts (verbatim, copied from the session's own tool calls)
 
-Each was sent to Studio's MCP tool of that name. The arguments (triangle count, size) are the ones logged; the prose is exactly what was typed. Only these were recorded; other generator inputs were not kept.
+Each went to the Studio MCP tool of that name. These are the first-round calls that made or tried every generated piece.
 
 | Tool | Prompt | Arguments |
 |---|---|---|
-| generate_mesh | `speckled cream egg` | 3000 triangles, size 3x4x3 |
-| generate_mesh | `straw bird nest` | 3000 triangles |
-| generate_mesh | `cartoon cast-iron frying pan` | 2000 triangles, size 2x0.6x5 (came out 0.89x0.6x0.90) |
-| generate_mesh | `round chubby cartoon owl, big eyes` | 5000 triangles |
-| generate_mesh | `chunky golden baby chick` | 4000 triangles |
-| generate_procedural_model | `low white picket fence section` | |
-| generate_procedural_model | `treadmill with a screen` | |
-| generate_material | `dry golden straw and hay` | category Organic, base Fabric |
-| generate_scene | `farm plot, fenced yard, straw nest on mossy hill, 60x60` | second try with useMeshGen=false; both failed |
-| generate_animation | `pan swing overhead, down hard` | 2 s |
-| generate_animation | `run in place` | 2 s loop |
+| generate_mesh | `a large speckled cream egg, smooth glossy shell with soft brown freckles` | maxTriangles 3000, size 3 x 4 x 3, segmentation none |
+| generate_mesh | `a straw bird nest` | maxTriangles 3000, size 5 x 2 x 5, segmentation none |
+| generate_mesh | `a round chubby cartoon owl with big eyes` | maxTriangles 5000, size 3 x 4 x 3, segmentation none |
+| generate_mesh | `a cartoon cast-iron frying pan` | maxTriangles 2000, size 2 x 0.6 x 5, segmentation none (rejected) |
+| generate_mesh | `a chunky golden baby chick` | maxTriangles 4000, size 2 x 2.5 x 2, segmentation none (rejected) |
+| generate_procedural_model | `a low white picket fence section` | |
+| generate_procedural_model | `a treadmill with a screen` | |
+| generate_material | `dry golden straw and hay, woven loose strands` | pattern Organic, base Fabric |
+| generate_scene | `a small farm plot with a fenced yard and a straw nest on a mossy hill` | box 60 x 30 x 60; second try with useMeshGen false; both failed |
+| generate_animation | `a person stands in place and swings a frying pan overhead with both hands, then brings it down hard in front of them` | duration 2 |
+| generate_animation | `a person runs in place at a steady jogging pace, arms pumping, staying in the same spot, seamless loop` | duration 2 |
 
-Note: the log's prompt column is a recording of the call text; if a prompt looks abbreviated it is as logged, not reconstructed.
+### Make your own owl, egg, nest and swing
+
+Roblox keeps generated assets on the account that made them, so ours will probably be invisible in your copy (see the limits in README.md). With Claude connected to Studio and `NestHeist.rbxl` open, ask:
+
+> Look at ServerStorage.Assets. Generate the egg, the nest and the owl again with generate_mesh, using the prompts in PROMPTS.md, and swap each new mesh and texture into the matching asset, keeping its name, size and structure. Then generate the pan swing with generate_animation and put the new id in the shared Config module. Press Play and show me the nests.
+
+We wrote this prompt for you and have not run it ourselves on a second account. The generators will save the new assets to your own Roblox account.
 
 ## B. The build, as a prompt sequence (a GUIDE distilled from our briefs, NOT a verbatim transcript)
 
